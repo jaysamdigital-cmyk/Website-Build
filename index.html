@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jaspacreative | Design, motion and websites</title>
+  <meta name="description" content="Jaspacreative is an independent creative studio for brand identity, motion design and websites.">
+  <meta property="og:title" content="Jaspacreative">
+  <meta property="og:description" content="Brand identity, motion design and websites from an independent UK studio.">
+  <meta name="theme-color" content="#1D1B2E">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- 1. Header and nav -->
+  <header class="site-header">
+    <nav class="nav" aria-label="Main">
+      <a class="nav-mark" href="#top">
+        <img src="favicon.svg" alt="" width="34" height="34">
+        <span>Jaspacreative</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#work">Work</a></li>
+        <li><a href="#websites">Websites</a></li>
+        <li><a href="#studio">Studio</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a class="nav-cta" href="#contact">Start a project</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- 2. Hero: split layout, headline beside stacked image panels -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <h1 id="hero-title" class="hero-title">Design that people remember.</h1>
+        <p class="hero-lede">Jaspacreative is an independent studio making brand identities, motion graphics and websites for small businesses and makers.</p>
+        <div class="hero-actions">
+          <a class="btn btn-solid" href="#contact">Start a project</a>
+          <a class="btn btn-line" href="#work">See the work</a>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <!-- Placeholder art. Swap for photos: <img src="images/hero-1.jpg" alt="..."> -->
+        <div class="panel panel-a">
+          <svg viewBox="0 0 400 300" preserveAspectRatio="none">
+            <rect width="400" height="300" fill="#E8A93A"/>
+            <path class="band" fill="#C2352B" d="M0 90 C90 60 200 120 300 90 S380 70 400 80 V300 H0 Z"/>
+            <path class="band" fill="#ECEEF2" d="M0 160 C120 180 240 140 400 162 V300 H0 Z"/>
+            <path class="band" fill="#4E6B5C" d="M0 172 C120 192 240 152 400 174 V300 H0 Z"/>
+            <path class="band" fill="#1D1B2E" d="M0 240 C120 222 260 262 400 236 V300 H0 Z"/>
+          </svg>
+        </div>
+        <div class="panel panel-b">
+          <svg viewBox="0 0 400 300" preserveAspectRatio="none">
+            <rect width="400" height="300" fill="#1D1B2E"/>
+            <path class="band" fill="#4E6B5C" d="M0 70 C110 40 240 100 400 66 V300 H0 Z"/>
+            <path class="band" fill="#E8A93A" d="M0 150 C140 124 260 176 400 146 V300 H0 Z"/>
+            <path class="band" fill="#C2352B" d="M0 220 C100 242 280 200 400 226 V300 H0 Z"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Intro band -->
+    <section class="intro" aria-label="Introduction">
+      <div class="wrap"><p class="intro-line">Part designer, part animator, fully hands-on from first sketch to launch.</p></div>
+    </section>
+
+    <!-- 4. Work gallery, grouped by category -->
+    <section class="work" id="work" aria-labelledby="work-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="work-title" class="section-title">Selected work</h2>
+          <p class="section-lede">Projects are grouped by the kind of job they do. Case studies are being added.</p>
+        </div>
+
+        <div class="filters" role="group" aria-label="Filter work">
+          <button type="button" class="filter is-active" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="filter" data-filter="brand" aria-pressed="false">Brand identity</button>
+          <button type="button" class="filter" data-filter="motion" aria-pressed="false">Motion</button>
+          <button type="button" class="filter" data-filter="social" aria-pressed="false">Social</button>
+        </div>
+
+        <ul class="gallery">
+          <li class="tile" data-cat="brand">
+            <div class="thumb t1"></div>
+            <h3>Brand identity project</h3>
+            <p>Logo, colour and type system. Add the client and a one-line result.</p>
+          </li>
+          <li class="tile" data-cat="motion">
+            <div class="thumb t2"></div>
+            <h3>Title sequence</h3>
+            <p>Animated opener for a film or event. Link to the video here.</p>
+          </li>
+          <li class="tile" data-cat="social">
+            <div class="thumb t3"></div>
+            <h3>Social content kit</h3>
+            <p>Templates and short-form video for a launch campaign.</p>
+          </li>
+          <li class="tile" data-cat="motion">
+            <div class="thumb t4"></div>
+            <h3>Product film</h3>
+            <p>Short product explainer. Swap in a still and a Vimeo or YouTube link.</p>
+          </li>
+          <li class="tile" data-cat="brand">
+            <div class="thumb t5"></div>
+            <h3>Packaging and print</h3>
+            <p>Labels, posters or menus built from the brand system.</p>
+          </li>
+          <li class="tile" data-cat="social">
+            <div class="thumb t6"></div>
+            <h3>Animated logo</h3>
+            <p>A logo sting for reels, ads and video intros.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 5. Showreel feature -->
+    <section class="reel" aria-labelledby="reel-title">
+      <div class="wrap reel-grid">
+        <a class="reel-frame" href="#contact" aria-label="Showreel coming soon. Enquire about motion design">
+          <span class="play" aria-hidden="true"></span>
+        </a>
+        <div>
+          <h2 id="reel-title" class="section-title">Showreel</h2>
+          <p class="section-lede">A minute of recent motion work. Link the frame to your reel once it is uploaded.</p>
+          <a class="btn btn-light" href="#contact">Enquire about motion design</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Website work -->
+    <section class="websites" id="websites" aria-labelledby="websites-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="websites-title" class="section-title">Websites</h2>
+          <p class="section-lede">Concept sites by type of business. Each one can link to a live demo.</p>
+        </div>
+        <ul class="site-groups">
+          <li><h3>Shops and drops</h3><p>Product pages, launches and simple online stores.</p></li>
+          <li><h3>Food and drink</h3><p>Menus, bookings and opening hours that are easy to find.</p></li>
+          <li><h3>Studios and makers</h3><p>Portfolios that let the work speak first.</p></li>
+          <li><h3>Health and fitness</h3><p>Classes, timetables and sign-ups in a few taps.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 7. Studio intro -->
+    <section class="studio" id="studio" aria-labelledby="studio-title">
+      <div class="wrap studio-grid">
+        <div class="studio-photo" role="img" aria-label="Studio photo placeholder"></div>
+        <div>
+          <h2 id="studio-title" class="section-title">A small studio, on purpose.</h2>
+          <p class="studio-copy">You work directly with the person doing the design. No account managers, no handoffs, and a clear quote before anything starts.</p>
+          <a class="btn btn-solid" href="#contact">Work with us</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Pricing summary -->
+    <section class="pricing" id="pricing" aria-labelledby="pricing-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="pricing-title" class="section-title">Work with us</h2>
+          <p class="section-lede">Starting points for the most common jobs. Every project gets a fixed quote.</p>
+        </div>
+        <ul class="price-grid">
+          <li class="price">
+            <h3>Brand identity</h3>
+            <p class="amount">From £&#8212;</p>
+            <p>Logo, colours, type and a short guide for using them.</p>
+          </li>
+          <li class="price">
+            <h3>Motion design</h3>
+            <p class="amount">From £&#8212;</p>
+            <p>Logo animations, titles, explainers and social video.</p>
+          </li>
+          <li class="price">
+            <h3>Websites</h3>
+            <p class="amount">From £&#8212;</p>
+            <p>Design and build, with optional monthly care and updates.</p>
+          </li>
+          <li class="price">
+            <h3>Social content</h3>
+            <p class="amount">Quoted per project</p>
+            <p>Template kits and regular content for your channels.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 9. Contact: three-step process, then the form -->
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap contact-grid">
+        <div>
+          <h2 id="contact-title" class="section-title">Start a project</h2>
+          <ol class="steps">
+            <li><h3>Send the details</h3><p>Tell us what you need and when.</p></li>
+            <li><h3>Get a quote</h3><p>A fixed price and timeline within two working days.</p></li>
+            <li><h3>Get started</h3><p>We book you in and start with a short kick-off call.</p></li>
+          </ol>
+        </div>
+
+        <form class="enquiry" id="enquiry" novalidate>
+          <div class="field">
+            <label for="f-name">Name</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="f-email">Email</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="f-biz">Business or website <span class="opt">(optional)</span></label>
+            <input id="f-biz" name="business" type="text" autocomplete="organization">
+          </div>
+          <div class="field">
+            <label for="f-service">What do you need?</label>
+            <select id="f-service" name="service">
+              <option>Brand identity</option>
+              <option>Motion design</option>
+              <option>Website</option>
+              <option>Website care plan</option>
+              <option>Social content</option>
+              <option>Not sure yet</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-msg">About the project</label>
+            <textarea id="f-msg" name="message" rows="5" required></textarea>
+          </div>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+          <button class="btn btn-solid" type="submit">Send enquiry</button>
+          <p class="form-note">This opens your email app with the details filled in.</p>
+        </form>
+      </div>
+    </section>
+
+    <!-- 10. Closing call to action -->
+    <section class="closer" aria-labelledby="closer-title">
+      <svg class="strata" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
+        <path fill="#E8A93A" d="M0 40 C240 0 480 80 720 40 S1200 0 1440 30 V220 H0 Z"/>
+        <path fill="#C2352B" d="M0 100 C300 70 560 130 820 100 S1260 60 1440 92 V220 H0 Z"/>
+        <path fill="#ECEEF2" d="M0 146 C260 170 600 122 900 142 S1300 170 1440 136 V220 H0 Z"/>
+        <path fill="#4E6B5C" d="M0 158 C260 182 600 134 900 154 S1300 182 1440 148 V220 H0 Z"/>
+        <path fill="#1D1B2E" d="M0 200 C320 184 640 214 960 196 S1320 180 1440 194 V220 H0 Z"/>
+      </svg>
+      <div class="closer-body">
+        <div class="wrap">
+          <h2 id="closer-title" class="closer-title">Let's make something people remember.</h2>
+          <div class="hero-actions">
+            <a class="btn btn-light" href="#contact">Start a project</a>
+            <a class="closer-email" href="mailto:hello@jaspacreative.com">hello@jaspacreative.com</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 11. About and footer -->
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <p class="footer-mark">Jaspacreative</p>
+        <p class="footer-bio">An independent design and motion studio in the UK. Add a two-line bio here.</p>
+      </div>
+      <nav aria-label="Footer">
+        <ul class="footer-links">
+          <li><a href="#work">Work</a></li>
+          <li><a href="#websites">Websites</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <ul class="footer-links">
+        <li><a href="#" data-placeholder>Instagram</a></li>
+        <li><a href="#" data-placeholder>LinkedIn</a></li>
+      </ul>
+    </div>
+    <div class="wrap footer-row">
+      <p>&copy; <span id="year">2026</span> Jaspacreative</p>
+      <a href="#top">Back to top</a>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
