@@ -24,6 +24,28 @@ window.JASPA = {
     { t: "Night train", s: "Music video", img: "assets/img/jason/train.jpg", w: 1600, h: 911, alt: "Train speeding past a graffiti wall" },
     { t: "Marble and red", s: "3D still", img: "assets/img/jason/marble.jpg", w: 1600, h: 900, alt: "Marble face under glossy red sculpted forms" }
   ],
+  projects: [
+    { t: "Nightwire", s: "HUD and compositing",
+      line: "A drone rescue told entirely through the pilot's screen. Aerial footage is tracked and composited with a heads-up display designed as one system: survey grid, relief scan, lock-on and a live light readout.",
+      tags: ["Motion tracking", "Interface design", "Compositing"],
+      frames: [["nightwire", "Area survey", "Aerial city shot under a blue heads-up display"], ["scan", "Surface scan", "Rooftops from above with a wireframe relief scan in a lens"], ["optical", "Optical link", "Car on a road locked in a target box reading Target acquired"], ["topo", "Sector 07", "Topographic contour map with lime target readouts"]] },
+    { t: "KINGZ", s: "Title sequence",
+      line: "A street title sequence: a stone statue tagged with dripping type, glitch cards that shout the tagline, and a CG piece that sprays itself onto a brick wall before a train tears past.",
+      tags: ["Typography", "Glitch titles", "3D", "Edit"],
+      frames: [["kingz", "Statue", "Stone statue with yellow dripping KINGZ lettering"], ["kingz-glitch", "Coming", "RGB glitch title card reading Coming"], ["graffiti-close", "The wall", "Yellow graffiti letters spraying across a blue brick wall"], ["train", "Night train", "Train speeding past a graffiti wall"]] },
+    { t: "Idea, design, build", s: "Brand film",
+      line: "Three tools of the trade, one colour and three words. Each object is dipped in lime and lit on black, so the brand colour carries the whole film.",
+      tags: ["3D", "Lighting", "Brand film"],
+      frames: [["idea", "Idea", "Light bulb dipped in lime paint on black"], ["design", "Design", "Pens dipped in lime paint in a black cup"], ["build", "Build", "Laptop coated in lime paint"]] },
+    { t: "Characters", s: "3D character work",
+      line: "Glossy characters made for loud brands: a blue head with gold grillz, an armoured samurai with neon seams and a marble bust under melting red.",
+      tags: ["Modelling", "Look development", "Animation"],
+      frames: [["grillz", "Grillz", "Glossy blue 3D face with gold grillz"], ["profile", "Profile", "Glossy blue 3D head in profile against magenta"], ["samurai", "Samurai", "Armoured robot samurai with lime neon edges"], ["marble", "Marble and red", "Marble face under glossy red sculpted forms"]] },
+    { t: "Phillips Digital", s: "Identity in motion",
+      line: "One studio name, many treatments: pixel posters, an ASCII data scan, flat red geometry and dot-matrix type. The identity flexes for every format and still reads as one brand.",
+      tags: ["Identity", "Motion design", "Product render"],
+      frames: [["sneaker", "Pixel sneaker", "Pixel-art high-top sneaker poster in lime and charcoal"], ["ascii", "File 07", "Car rendered as green ASCII and dither blocks"], ["geometry", "Geometry", "Flat red scene of cube, ring and octahedron on a grid"], ["pixel-type", "Type", "Phillips Digital set in yellow dot-matrix type on black"]] }
+  ],
   services: [
     { id: "brand", name: "Brand identity", short: "Identity",
       line: "Logos, colour, type and a brand guide your whole team can follow, with every colour pairing checked for contrast.",

@@ -67,6 +67,25 @@ p{margin:0}
 .film{overflow:hidden;margin:-1vh 0 2vh}
 .film div{display:flex;gap:14px;width:max-content;will-change:transform}
 .film img{height:clamp(120px,16vw,240px);width:auto;border-radius:16px;box-shadow:0 0 0 1.5px var(--ink);display:block}
+/* selected projects */
+.proj{padding-top:16vh;padding-bottom:6vh}
+.pj{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start;padding:9vh 0;border-top:1.5px solid var(--ink)}
+.pj:nth-of-type(even){grid-template-columns:minmax(0,1fr) minmax(0,1.55fr)}.pj:nth-of-type(even) .lead{order:2}
+.lead{position:relative;border-radius:26px;overflow:hidden;background:#000;aspect-ratio:16/9;box-shadow:0 0 0 1.5px var(--ink)}
+.lead img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:opacity .5s}
+.lead .cap{position:absolute;left:14px;top:14px;background:var(--bg);color:var(--ink);font-size:13px;font-weight:600;padding:4px 11px;border-radius:999px}
+.pj .no{font:800 clamp(16px,1.4vw,22px) Anybody;font-stretch:120%;color:var(--gt)}
+.pj h3{font:800 clamp(40px,5vw,84px)/.92 Anybody;font-stretch:115%;text-transform:uppercase;margin:12px 0 6px;letter-spacing:-.01em}
+.pj .kind{color:var(--mute);font-weight:600}
+.pj .line{margin:22px 0}
+.pj .tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0 0 26px}
+.pj .tags li{font-size:13px;font-weight:600;padding:5px 12px;border-radius:999px;box-shadow:inset 0 0 0 1.5px var(--ink)}
+.thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.thumbs button{padding:0;border:0;border-radius:12px;overflow:hidden;cursor:pointer;background:#000;aspect-ratio:16/10;box-shadow:0 0 0 1.5px var(--ink);transition:transform .3s cubic-bezier(.3,1.6,.5,1),box-shadow .3s}
+.thumbs button:hover{transform:translateY(-3px) rotate(-2deg)}
+.thumbs button[aria-pressed=true]{box-shadow:0 0 0 3px var(--gilt)}
+.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+@media (max-width:900px){.pj,.pj:nth-of-type(even){grid-template-columns:1fr}.pj:nth-of-type(even) .lead{order:0}}
 /* stacked services */
 .svc{padding:16vh 0 0}
 .sh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:22px;margin-bottom:8vh}
@@ -168,7 +187,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><path id="ringp" d="M100 100 m-68 0 a68 68 0 1 1 136 0 a68 68 0 1 1 -136 0"/></defs></svg>
 <header class="nav"><div class="wrap">
  <a class="logo" href="#top" aria-label="Jaspa Creative, home"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="96" fill="#161512"/><text x="100" y="140" text-anchor="middle" font-family="Cormorant Garamond,serif" font-style="italic" font-size="120" fill="#B08D57">J</text></svg>Jaspa</a>
- <nav class="pill" aria-label="Main"><a href="#services">Services</a><a href="#reel">Reel</a><a href="#work">Work</a><a href="#process">Process</a><a class="go" href="#contact">Start a project</a></nav>
+ <nav class="pill" aria-label="Main"><a href="#services">Services</a><a href="#reel">Reel</a><a href="#projects">Projects</a><a href="#work">Work</a><a href="#process">Process</a><a class="go" href="#contact">Start a project</a></nav>
 </div></header>
 
 <main id="main">
@@ -198,6 +217,11 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
   <div class="t wrap"><h2 id="r-t">The <span class="soft">reel.</span></h2><p>Frames from recent motion and 3D work by <b>Jason</b>.<span class="count" id="rc"></span></p><button class="play" type="button" data-reel><i aria-hidden="true"></i>Watch the showreel</button></div>
   <div class="track" id="track" aria-label="Motion reel, scroll sideways"></div>
  </div>
+</section>
+
+<section class="proj wrap" id="projects" aria-labelledby="pr-t">
+ <div class="sh"><h2 id="pr-t">Selected <span class="soft">projects.</span></h2><p>Five pieces by <b>Jason</b>, shown frame by frame. Pick a frame to see it large.</p></div>
+ <div id="pjs"></div>
 </section>
 
 <section class="wheel" id="work" aria-labelledby="w-t">
@@ -234,11 +258,11 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
 <dialog class="sr" id="sr" aria-label="Jaspa Creative showreel"><div class="fr" id="srf"></div><button class="x" type="button" id="srx" aria-label="Close showreel">×</button></dialog>
 <footer><div class="wrap"><span>© 2026 Jaspa Creative</span><span>Brand · Design · 3D · Motion · Web · Marketing</span></div></footer>
 
-<script src="assets/content.js?v=6"></script>
+<script src="assets/content.js?v=7"></script>
 <script src="assets/lib/gsap.min.js"></script>
 <script src="assets/lib/ScrollTrigger.min.js"></script>
 <script src="assets/lib/lenis.min.js"></script>
-<script src="assets/kit.js?v=6"></script>
+<script src="assets/kit.js?v=7"></script>
 <script>
 {
 const J=window.JASPA,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -255,8 +279,19 @@ $$("[data-reel]").forEach(b=>b.addEventListener("click",()=>{srf.innerHTML='<ifr
 $("#srx").addEventListener("click",()=>sr.close());
 sr.addEventListener("click",e=>{if(e.target===sr)sr.close()});
 sr.addEventListener("close",()=>{srf.innerHTML=""});
-const FILM=["idea","samurai","design","sneaker","grillz","kingz","graffiti","nightwire","studio","profile","matrix","glass","kingz-glitch","build","topo","gold-case","train","marble","hand"];
+const FILM=["idea","samurai","design","sneaker","grillz","kingz","graffiti","nightwire","studio","profile","matrix","glass","kingz-glitch","build","topo","gold-case","train","marble","hand","scan","optical","ascii","geometry","graffiti-close","xray"];
 $("#film").innerHTML=[0,1].map(()=>FILM.map(n=>`<img src="assets/img/jason/sm/${n}.jpg" alt="" loading="lazy" decoding="async">`).join("")).join("");
+const P=J.projects,src=n=>`assets/img/jason/${n}.jpg`;
+$("#pjs").innerHTML=P.map((p,i)=>`<article class="pj" aria-labelledby="pj${i}">
+ <figure class="lead" data-view style="margin:0"><img src="${src(p.frames[0][0])}" alt="${K.esc(p.frames[0][2])}" loading="lazy" decoding="async"><figcaption class="cap">${K.esc(p.frames[0][1])}</figcaption></figure>
+ <div><span class="no">${String(i+1).padStart(2,"0")} / ${String(P.length).padStart(2,"0")}</span><h3 id="pj${i}">${K.esc(p.t)}</h3><span class="kind">${K.esc(p.s)}</span>
+  <p class="line">${K.esc(p.line)}</p><ul class="tags">${p.tags.map(t=>`<li>${K.esc(t)}</li>`).join("")}</ul>
+  <div class="thumbs" role="group" aria-label="${K.esc(p.t)} frames">${p.frames.map((f,j)=>`<button type="button" aria-pressed="${j===0}" aria-label="Show ${K.esc(f[1])}" data-f="${j}"><img src="assets/img/jason/sm/${f[0]}.jpg" alt="" loading="lazy" decoding="async"></button>`).join("")}</div></div></article>`).join("");
+$$(".pj").forEach((el,i)=>{const im=el.querySelector(".lead img"),cap=el.querySelector(".cap");
+ el.querySelectorAll(".thumbs button").forEach(b=>b.addEventListener("click",()=>{const f=P[i].frames[+b.dataset.f];
+  el.querySelectorAll(".thumbs button").forEach(x=>x.setAttribute("aria-pressed",x===b));
+  const go=()=>{im.src=src(f[0]);im.alt=f[2];cap.textContent=f[1];im.style.opacity=1};
+  if(K.reduced)return go();im.style.opacity=0;setTimeout(go,250)}))});
 const W=J.work;
 $("#orb").innerHTML=W.map(w=>`<figure data-view>${K.media(w)}<figcaption>${K.esc(w.t)}</figcaption></figure>`).join("");
 $("#rail").innerHTML=W.map(w=>`<figure>${K.media(w)}</figure>`).join("");
@@ -312,6 +347,11 @@ if(!K.reduced){
   tl.to(tr,{x:()=>-dist(),ease:"none"},0);
   $$("#track figure img,#track figure video").forEach(m=>tl.fromTo(m,{xPercent:-5},{xPercent:5,ease:"none"},0));
   return()=>{reel.style.height=""}}});
+ // Projects: each lead frame opens from a slit and drifts inside its window.
+ $$(".pj").forEach(el=>{const l=el.querySelector(".lead"),im=l.querySelector("img");
+  gsap.fromTo(l,{clipPath:"inset(42% 8% 42% 8% round 26px)"},{clipPath:"inset(0% 0% 0% 0% round 26px)",duration:1.4,ease:"expo.out",scrollTrigger:{trigger:el,start:"top 78%"}});
+  gsap.fromTo(im,{yPercent:-4},{yPercent:4,ease:"none",scrollTrigger:{trigger:el,start:"top bottom",end:"bottom top",scrub:true}});
+  gsap.from(el.querySelectorAll(".no,h3,.kind,.line,.tags li,.thumbs button"),{y:28,autoAlpha:0,duration:.9,ease:"expo.out",stagger:.05,scrollTrigger:{trigger:el,start:"top 72%"}})});
  // The work wheel turns with the page.
  ScrollTrigger.matchMedia({"(min-width:901px)":()=>{ScrollTrigger.create({trigger:".wheel",start:"top bottom",end:"bottom top",scrub:.6,onUpdate:s=>{wr=-s.progress*Math.PI*1.4+.6;place(wr)}})}});
  // Process stickers pop in with a spring.
