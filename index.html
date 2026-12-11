@@ -63,6 +63,10 @@ p{margin:0}
 .vm{background:var(--ink);color:var(--bg);overflow:hidden;padding:18px 0;transform:rotate(-1.6deg) scale(1.04);margin:4vh 0}
 .vm div{display:inline-flex;gap:36px;white-space:nowrap;font:800 clamp(40px,6vw,96px)/1 Anybody;text-transform:uppercase;will-change:transform}
 .vm span.o{color:transparent;-webkit-text-stroke:1.5px var(--bg)}
+/* film strip of Jason's frames */
+.film{overflow:hidden;margin:-1vh 0 2vh}
+.film div{display:flex;gap:14px;width:max-content;will-change:transform}
+.film img{height:clamp(120px,16vw,240px);width:auto;border-radius:16px;box-shadow:0 0 0 1.5px var(--ink);display:block}
 /* stacked services */
 .svc{padding:16vh 0 0}
 .sh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:22px;margin-bottom:8vh}
@@ -182,6 +186,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
 </section>
 
 <div class="vm" aria-hidden="true"><div id="vm"></div></div>
+<div class="film" aria-hidden="true"><div id="film"></div></div>
 
 <section class="svc wrap" id="services" aria-labelledby="s-t">
  <div class="sh"><h2 id="s-t">What we <span class="soft">make.</span></h2><p>Nine services that share one studio, one standard and one brand file, so everything you put out looks like it came from the same place.</p></div>
@@ -250,6 +255,8 @@ $$("[data-reel]").forEach(b=>b.addEventListener("click",()=>{srf.innerHTML='<ifr
 $("#srx").addEventListener("click",()=>sr.close());
 sr.addEventListener("click",e=>{if(e.target===sr)sr.close()});
 sr.addEventListener("close",()=>{srf.innerHTML=""});
+const FILM=["samurai", "grillz", "graffiti", "studio", "matrix", "glass", "gold-case", "train", "marble", "hand", "tv", "pixel-type"];
+$("#film").innerHTML=[0,1].map(()=>FILM.map(n=>`<img src="assets/img/jason/sm/${n}.jpg" alt="" loading="lazy" decoding="async">`).join("")).join("");
 const W=J.work;
 $("#orb").innerHTML=W.map(w=>`<figure data-view>${K.media(w)}<figcaption>${K.esc(w.t)}</figcaption></figure>`).join("");
 $("#rail").innerHTML=W.map(w=>`<figure>${K.media(w)}</figure>`).join("");
@@ -284,10 +291,11 @@ if(!K.reduced){
   .to("#stk",{scale:1,rotate:-12,duration:.9,ease:"back.out(2.4)"},"-=.7")
   .to("#lede,#acts",{autoAlpha:1,y:0,duration:1,stagger:.1},"-=.8");
  // Ring spin and marquee both follow scroll velocity; type stretches when you scroll fast.
- let rot=0,v=0,mx=0;const ring=$("#ring"),vm=$("#vm"),cb=$("#cbig");
+ let rot=0,v=0,mx=0,fx=-1;const film=$("#film");fx=-film.scrollWidth/2||-2000;const ring=$("#ring"),vm=$("#vm"),cb=$("#cbig");
  ScrollTrigger.create({onUpdate:s=>{v=gsap.utils.clamp(-60,60,s.getVelocity()/60)}});
  gsap.ticker.add(()=>{v*=.93;const sp=.25+Math.abs(v)*.5;rot+=sp*(v<0?-1:1);ring.style.transform=`rotate(${rot}deg)`;cb.style.transform=`rotate(${-rot*.5}deg)`;
   mx-=1.2+Math.abs(v)*.9;const hw2=vm.scrollWidth/2;if(mx<-hw2)mx+=hw2;vm.style.transform=`translateX(${mx}px) skewX(${-v*.25}deg)`;
+  fx+=.8+Math.abs(v)*.7;const fh=film.scrollWidth/2;if(fx>0)fx-=fh;film.style.transform=`translateX(${fx}px)`;
   vm.style.fontStretch=(100+Math.min(Math.abs(v)*1.6,50))+"%"});
  // Seal drifts off as the hero leaves.
  gsap.to("#seal",{yPercent:30,scale:.85,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:true}});
