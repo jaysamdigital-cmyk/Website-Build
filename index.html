@@ -3,361 +3,169 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jaspa Creative | Brand, motion and web studio</title>
-<meta name="description" content="Jaspa Creative is an independent studio for brand identity, graphic design, 3D, motion, websites, SEO, ads and automation.">
+<title>Jaspa Digital: creative digital marketing agency</title>
+<meta name="claude:search" content="A one-page website for Jaspa Digital, a creative digital marketing agency. A photoreal hero shows a barren floating island above the clouds, and moving the pointer softly reveals a living, blossoming version of the same scene. Below are a film strip and a sideways-scrolling reel of motion and 3D frames, a showreel player, five selected projects with frame galleries, services, the studio and an enquiry form, in warm orange and brown tones. A marketing agency landing page.">
+<meta name="description" content="Jaspa Digital is a digital marketing agency combining brand, websites, content and paid ads with results you can measure.">
+<meta name="theme-color" content="#1C120D">
+<meta property="og:title" content="Jaspa Digital">
+<meta property="og:description" content="Creative craft and measurable marketing: brand, websites, content and paid ads.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Jaspa Creative | Brands people can't scroll past">
-<meta property="og:description" content="Identity, graphics, 3D, motion, websites and campaigns from one independent studio.">
-<meta property="og:image" content="/og.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#F4F1EA">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,500..900&family=Cormorant+Garamond:ital,wght@1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-/* VOICE  confident and playful; a studio with energy that still knows its craft
-   IDEA   logo 07, the orbit seal: a hallmark that spins; everything on the page orbits or stacks like stickers
-   PICTURE the seal at poster scale, its ring of letters turning with your scroll, the core cycling through services
-   COLOUR paper #F4F1EA, ink #161512, gilt #B08D57; service cards in the pack's forest, oxblood, navy and ink
-   TYPE   Anybody (variable width, stretched by scroll speed), Cormorant italic for the one soft word, Inter text
-   LAYOUT headline left, seal right, overlapping; services stack one per screen; phone: seal above headline */
-:root{color-scheme:light;--bg:#F4F1EA;--ink:#161512;--mute:#57534A;--gilt:#B08D57;--gt:#7A5F33;--forest:#1F3A2E;--ox:#5A1F24;--navy:#18233A;--rule:#DCD5C6}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:80px;overflow-x:clip}
-body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-a{color:inherit}img,video{display:block;max-width:100%;height:auto}
-h1,h2,h3{font-family:Anybody,"Arial Narrow",sans-serif;font-weight:800;font-stretch:100%;margin:0;line-height:.92;letter-spacing:-.02em;text-transform:uppercase}
-.soft{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:500;text-transform:none;letter-spacing:-.01em}
-p{margin:0}
-.wrap{max-width:1360px;margin:0 auto;padding:0 max(4vw,16px)}
-.mask{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.06em;margin-bottom:-.06em}.ch,.wd{display:inline-block}
-:focus-visible{outline:3px solid var(--gilt);outline-offset:3px}
-.skip{position:absolute;left:12px;top:-60px;background:var(--ink);color:var(--bg);padding:10px 14px;z-index:99}.skip:focus{top:12px}
-.nav{position:fixed;inset:14px 0 auto;z-index:30;pointer-events:none}
-.nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.pill{pointer-events:auto;display:flex;align-items:center;gap:4px;background:var(--ink);color:var(--bg);border-radius:999px;padding:6px}
-.pill a{text-decoration:none;font-size:14.5px;padding:9px 16px;border-radius:999px;white-space:nowrap;transition:background-color .3s,color .3s}
-.pill a:hover{background:var(--bg);color:var(--ink)}
-.pill .go{background:var(--gilt);color:var(--ink)}
-.logo{pointer-events:auto;display:flex;align-items:center;gap:10px;text-decoration:none;font:800 18px Anybody,sans-serif;font-stretch:130%;text-transform:uppercase;background:var(--bg);padding:8px 16px 8px 8px;border-radius:999px;box-shadow:0 0 0 1.5px var(--ink)}
-.logo svg{width:34px;height:34px}
-/* hero */
-.hero{min-height:100svh;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:2vw;padding:110px 0 6vh;position:relative}
-.hero h1{font-size:clamp(56px,9.4vw,168px);position:relative;z-index:2}
-.hero h1 .soft{color:var(--gt);font-size:.92em;display:inline-block;line-height:1}
-.hero .lede{max-width:40ch;font-size:18px;color:var(--mute);margin-top:30px}
-.acts{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:0 28px;border-radius:999px;background:var(--ink);color:var(--bg);text-decoration:none;font:600 16px Inter;border:0;cursor:pointer;transition:transform .25s cubic-bezier(.3,1.6,.5,1),background-color .3s}
-.btn:hover{transform:translateY(-3px) rotate(-2deg);background:var(--forest)}.btn:active{transform:scale(.96)}
-.btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}.btn.line:hover{background:var(--ink);color:var(--bg)}
-.seal{position:relative;width:min(44vw,640px);aspect-ratio:1;justify-self:center}
-.seal svg{width:100%;height:100%;overflow:visible}
-.seal .ring{transform-origin:50% 50%}
-.seal .ring text{font:600 10.4px Inter;letter-spacing:4.6px;fill:var(--ink)}
-.core{position:absolute;inset:25%;border-radius:50%;background:var(--ink);display:grid;place-items:center;color:var(--bg);overflow:hidden}
-.core .j{font:italic 500 clamp(60px,9vw,150px)/1 "Cormorant Garamond",serif;color:var(--gilt);margin-top:-.12em}
-.core .slot{position:absolute;bottom:17%;height:1.3em;overflow:hidden;font:700 clamp(11px,1vw,14px)/1.3 Inter;letter-spacing:.24em;text-transform:uppercase}
-.core .slot div{transition:transform .7s cubic-bezier(.7,0,.2,1)}
-.sticker{position:absolute;right:2%;bottom:6%;width:28%;aspect-ratio:1;border-radius:50%;background:var(--gilt);color:var(--ink);display:grid;place-items:center;text-align:center;font:800 clamp(12px,1.2vw,17px)/1.05 Anybody;font-stretch:120%;text-transform:uppercase;transform:rotate(-12deg);box-shadow:0 0 0 1.5px var(--ink)}
-/* velocity marquee */
-.vm{background:var(--ink);color:var(--bg);overflow:hidden;padding:18px 0;transform:rotate(-1.6deg) scale(1.04);margin:4vh 0}
-.vm div{display:inline-flex;gap:36px;white-space:nowrap;font:800 clamp(40px,6vw,96px)/1 Anybody;text-transform:uppercase;will-change:transform}
-.vm span.o{color:transparent;-webkit-text-stroke:1.5px var(--bg)}
-/* film strip of Jason's frames */
-.film{overflow:hidden;margin:-1vh 0 2vh}
-.film div{display:flex;gap:14px;width:max-content;will-change:transform}
-.film img{height:clamp(120px,16vw,240px);width:auto;border-radius:16px;box-shadow:0 0 0 1.5px var(--ink);display:block}
-/* selected projects */
-.proj{padding-top:16vh;padding-bottom:6vh}
-.pj{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start;padding:9vh 0;border-top:1.5px solid var(--ink)}
-.pj:nth-of-type(even){grid-template-columns:minmax(0,1fr) minmax(0,1.55fr)}.pj:nth-of-type(even) .lead{order:2}
-.lead{position:relative;border-radius:26px;overflow:hidden;background:#000;aspect-ratio:16/9;box-shadow:0 0 0 1.5px var(--ink)}
-.lead img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:opacity .5s}
-.lead .cap{position:absolute;left:14px;top:14px;background:var(--bg);color:var(--ink);font-size:13px;font-weight:600;padding:4px 11px;border-radius:999px}
-.pj .no{font:800 clamp(16px,1.4vw,22px) Anybody;font-stretch:120%;color:var(--gt)}
-.pj h3{font:800 clamp(40px,5vw,84px)/.92 Anybody;font-stretch:115%;text-transform:uppercase;margin:12px 0 6px;letter-spacing:-.01em}
-.pj .kind{color:var(--mute);font-weight:600}
-.pj .line{margin:22px 0}
-.pj .tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0 0 26px}
-.pj .tags li{font-size:13px;font-weight:600;padding:5px 12px;border-radius:999px;box-shadow:inset 0 0 0 1.5px var(--ink)}
-.thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.thumbs button{padding:0;border:0;border-radius:12px;overflow:hidden;cursor:pointer;background:#000;aspect-ratio:16/10;box-shadow:0 0 0 1.5px var(--ink);transition:transform .3s cubic-bezier(.3,1.6,.5,1),box-shadow .3s}
-.thumbs button:hover{transform:translateY(-3px) rotate(-2deg)}
-.thumbs button[aria-pressed=true]{box-shadow:0 0 0 3px var(--gilt)}
-.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
-@media (max-width:900px){.pj,.pj:nth-of-type(even){grid-template-columns:1fr}.pj:nth-of-type(even) .lead{order:0}}
-/* stacked services */
-.svc{padding:16vh 0 0}
-.sh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:22px;margin-bottom:8vh}
-.sh h2,.wheel h2,.steps h2,.contact h2{font-size:clamp(48px,7.6vw,128px)}
-.sh p{max-width:40ch;color:var(--mute)}
-.stack{display:grid;gap:3vh;padding-bottom:10vh}
-.card{position:sticky;top:12vh;min-height:76vh;border-radius:34px;padding:clamp(22px,3.2vw,48px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,48px);color:#F4F1EA;transform-origin:50% 0;overflow:hidden}
-.card:nth-child(4n+1){background:var(--forest)}.card:nth-child(4n+2){background:var(--ox)}.card:nth-child(4n+3){background:var(--navy)}.card:nth-child(4n+4){background:var(--ink)}
-.card::after{content:"";position:absolute;inset:0;background:#000;opacity:var(--dim,0);pointer-events:none}
-.card .tp{display:flex;flex-direction:column;justify-content:space-between;gap:24px}
-.card .tag{display:inline-flex;align-self:flex-start;align-items:center;gap:10px;font:600 13px Inter;letter-spacing:.16em;text-transform:uppercase;border:1px solid rgb(244 241 234/.4);border-radius:999px;padding:7px 14px}
-.card .tag i{width:8px;height:8px;border-radius:50%;background:var(--gilt)}
-.card h3{font-size:clamp(40px,5.4vw,92px);font-stretch:85%}
-.card p{max-width:38ch;font-size:17.5px;opacity:.9}
-.card ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
-.card li{font-size:14px;background:rgb(244 241 234/.12);border-radius:999px;padding:8px 14px}
-.card .m{border-radius:22px;overflow:hidden;background:#F4F2EC;position:relative;min-height:300px}
-.card .m img,.card .m video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.card[data-fit] .m img{object-fit:contain}
-.card .m img[src*="brand-kit"],.card .m img[src*="report"],.card .m img[src*="email"]{object-position:top}
-/* showreel player */
-.play{display:inline-flex;align-items:center;gap:12px}
-.play i{width:34px;height:34px;border-radius:50%;background:var(--gilt);display:grid;place-items:center;flex:none}
-.play i::before{content:"";margin-left:3px;border-left:11px solid var(--ink);border-top:7px solid transparent;border-bottom:7px solid transparent}
-.reel .play{color:var(--bg);border:1.5px solid rgb(244 241 234/.4);border-radius:999px;padding:7px 20px 7px 7px;font-weight:600;background:none;font-size:16px;cursor:pointer}
-.reel .play:hover{border-color:var(--gilt)}
-dialog.sr{border:0;padding:0;background:transparent;width:min(92vw,1400px);max-width:none;max-height:none}
-dialog.sr::backdrop{background:rgb(10 10 9/.92)}
-dialog.sr .fr{aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:#000}
-dialog.sr iframe{width:100%;height:100%;border:0;display:block}
-dialog.sr .x{position:fixed;top:18px;right:18px;width:52px;height:52px;border-radius:50%;border:0;background:var(--bg);color:var(--ink);font:600 26px/1 Inter;cursor:pointer}
-/* motion reel: pinned sideways scroll */
-.reel{background:var(--ink);color:var(--bg);position:relative}
-.reel .st{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:5vh}
-.reel .t{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:18px}
-.reel h2{font-size:clamp(48px,7.6vw,128px)}
-.reel .t p{max-width:36ch;opacity:.8}
-.reel .t b{color:var(--gilt);font-weight:600}
-.track{display:flex;gap:2.4vw;padding:0 max(4vw,16px);will-change:transform;width:max-content}
-.track figure{margin:0;flex:none;height:56vh;position:relative;border-radius:22px;overflow:hidden;background:#000}
-.track figure img,.track figure video{height:100%;width:auto;display:block;transform:scale(1.12);will-change:transform}
-.track figcaption{position:absolute;left:14px;bottom:14px;display:flex;gap:8px;align-items:center;font-size:13px;font-weight:600}
-.track figcaption span{background:var(--bg);color:var(--ink);padding:4px 11px;border-radius:999px}
-.track figcaption i{font-style:normal;background:rgb(22 21 18/.75);color:var(--bg);padding:4px 11px;border-radius:999px}
-.reel .count{display:block;margin-top:8px;font:800 clamp(16px,1.4vw,22px) Anybody;font-stretch:120%;color:var(--gilt)}
-/* wheel */
-.wheel{height:300vh;position:relative}
-.wheel .st{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;grid-template-rows:auto 1fr}
-.wheel .t{padding-top:14vh;text-align:center;position:relative;z-index:3}
-.wheel .t p{color:var(--mute);margin-top:12px}
-.orb{position:absolute;left:50%;top:115%;width:0;height:0}
-.orb figure{position:absolute;left:0;top:0;margin:0;width:clamp(150px,17vw,250px);border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 0 0 1.5px var(--ink),0 20px 40px -20px rgb(0 0 0/.35)}
-.orb figure img,.orb figure video{width:100%;aspect-ratio:4/5;object-fit:cover}
-.orb figcaption{position:absolute;left:8px;bottom:8px;background:var(--bg);font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px}
-.rail{display:none}
-/* steps */
-.steps{padding:16vh 0 10vh}
-.sgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:7vh}
-.st4{border-radius:50%;aspect-ratio:1;display:grid;place-content:center;text-align:center;padding:16%;box-shadow:0 0 0 1.5px var(--ink)}
-.st4:nth-child(1){background:var(--gilt)}.st4:nth-child(2){background:#fff}.st4:nth-child(3){background:var(--forest);color:var(--bg)}.st4:nth-child(4){background:var(--ink);color:var(--bg)}
-.st4 h3{font-size:clamp(26px,2.6vw,42px);font-stretch:120%;margin-bottom:10px}
-.st4 p{font-size:14.5px;line-height:1.45}
-/* contact */
-.contact{background:var(--ink);color:var(--bg);border-radius:40px 40px 0 0;padding:14vh 0 6vh;position:relative;overflow:hidden}
-.contact h2 .soft{color:var(--gilt)}
-.cbig{position:absolute;right:-12vw;top:-12vw;width:44vw;opacity:.14;pointer-events:none}
-.cbig text{font:600 10.4px Inter;letter-spacing:4.6px;fill:var(--bg)}
-.cg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;margin-top:7vh;position:relative}
-.cg>div p{opacity:.8;max-width:38ch;margin-bottom:18px}
-.mail{font:800 clamp(20px,2.3vw,34px)/1.15 Anybody;font-stretch:90%;color:var(--gilt);text-decoration:none;overflow-wrap:anywhere}
-form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-form .full{grid-column:1/-1}
-label{font-size:13.5px;display:grid;gap:6px;opacity:.9}
-input,select,textarea{font:16px Inter;color:var(--bg);background:transparent;border:1.5px solid rgb(244 241 234/.35);border-radius:16px;padding:12px 14px;min-height:50px}
-select option{color:var(--ink)}
-input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gilt)}
-.contact .btn{background:var(--gilt);color:var(--ink)}.contact .btn:hover{background:var(--bg)}
-.msg{font-size:14px;color:var(--gilt);min-height:1.4em}
-footer{background:var(--ink);color:#bdb6a8;font-size:13px;padding:30px 0 34px}
-footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border-top:1px solid #333;padding-top:22px}
-.cur{position:fixed;left:-44px;top:-44px;width:88px;height:88px;border-radius:50%;background:var(--gilt);color:var(--ink);display:grid;place-items:center;font:800 13px Anybody;text-transform:uppercase;pointer-events:none;z-index:60;transform:scale(0);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
-.cur::after{content:"View"}
-.cur.on{transform:scale(1)}
-@media (max-width:900px){
- .hero{grid-template-columns:1fr;padding-top:96px}.seal{width:min(86vw,460px);order:-1}
- .pill a:not(.go){display:none}
- .card{grid-template-columns:1fr;position:relative;top:auto;min-height:0}.card .m{min-height:240px}
- .reel .st{position:relative;height:auto;padding:12vh 0 10vh}.track{width:auto;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.track figure{height:auto;width:82vw;aspect-ratio:16/10;scroll-snap-align:center}.track figure img,.track figure video{width:100%;height:100%;object-fit:cover;transform:none!important}
- .wheel{height:auto}.wheel .st{position:relative;height:auto;padding-bottom:8vh}.orb{display:none}
- .rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:24px max(4vw,16px) 8px}.rail figure{flex:none;width:62vw;scroll-snap-align:start;margin:0;border-radius:18px;overflow:hidden;box-shadow:0 0 0 1.5px var(--ink)}.rail img,.rail video{width:100%;aspect-ratio:4/5;object-fit:cover}
- .sgrid{grid-template-columns:1fr 1fr}.cg,form{grid-template-columns:1fr}
-}
-@media (max-width:480px){.sgrid{grid-template-columns:1fr;justify-items:center}.st4{width:min(84vw,320px)}}
-@media (prefers-reduced-motion:reduce){.btn,.cur{transition:none}}
-</style>
+<meta property="og:image" content="og.jpg">
+<link rel="icon" href="assets/icons/favicon.ico" sizes="48x48">
+<link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css?v=13">
 </head>
-<body>
+<body data-tone="dark">
 <a class="skip" href="#main">Skip to content</a>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><path id="ringp" d="M100 100 m-68 0 a68 68 0 1 1 136 0 a68 68 0 1 1 -136 0"/></defs></svg>
-<header class="nav"><div class="wrap">
- <a class="logo" href="#top" aria-label="Jaspa Creative, home"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="96" fill="#161512"/><text x="100" y="140" text-anchor="middle" font-family="Cormorant Garamond,serif" font-style="italic" font-size="120" fill="#B08D57">J</text></svg>Jaspa</a>
- <nav class="pill" aria-label="Main"><a href="#services">Services</a><a href="#reel">Reel</a><a href="#projects">Projects</a><a href="#work">Work</a><a href="#process">Process</a><a class="go" href="#contact">Start a project</a></nav>
-</div></header>
+
+<header class="top" id="top">
+  <a class="brand" href="#main" aria-label="Jaspa Digital, back to top">
+    <svg viewBox="50 48 686 222" aria-hidden="true">
+      <path fill="currentColor" d="M116.88 63.12H213.12V85.62H116.88ZM190.62 63.12H213.12V199.38H190.62ZM213.12 199.38A66.25 66.25 0 0 1 80.62 199.38L103.12 199.38A43.75 43.75 0 0 0 190.62 199.38Z"/>
+      <path class="gold" d="M76.88 54.38L96.88 74.38L76.88 94.38L56.88 74.38Z"/>
+      <path fill="currentColor" d="M361 82H372V152H361ZM372 152A25 25 0 0 1 322 152L333 152A14 14 0 0 0 361 152ZM406 182L432.79 82L459.59 182L448.2 182L432.79 103.25L417.39 182ZM416.72 142H448.87V151.9H416.72ZM521.34 137.5A27.75 27.75 0 1 1 545.37 95.87L535.85 101.37A16.75 16.75 0 1 0 521.34 126.5ZM521.34 126.5A27.75 27.75 0 1 1 497.31 168.12L506.83 162.62A16.75 16.75 0 1 0 521.34 137.5ZM583.09 82H594.09V182H583.09ZM583.09 82H613.09V93H583.09ZM583.09 129H613.09V140H583.09ZM613.09 82A29 29 0 0 1 613.09 140L613.09 129A18 18 0 0 0 613.09 93ZM676.09 182L702.88 82L729.68 182L718.29 182L702.88 103.25L687.48 182ZM686.81 142H718.96V151.9H686.81Z"/>
+      <text class="gold" x="323" y="246" font-family="Jost, sans-serif" font-size="46" font-weight="500" letter-spacing="15.5">DIGITAL</text>
+    </svg>
+  </a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main">
+    <a href="#work">Work</a>
+    <a href="#reel">Reel</a>
+    <a href="#services">Services</a>
+    <a href="#studio">Studio</a>
+    <a href="#contact">Contact</a>
+    <a class="nav-cta" href="#contact">Book a call</a>
+  </nav>
+</header>
 
 <main id="main">
-<section class="hero wrap" id="top" aria-labelledby="h1">
- <div>
-  <h1 id="h1">Brands people can't <span class="soft">scroll past.</span></h1>
-  <p class="lede" id="lede">Jaspa Creative makes identities, graphics, 3D, motion, websites and campaigns for businesses that want to be noticed and remembered.</p>
-  <div class="acts" id="acts"><a class="btn mag" href="#contact">Start a project</a><button class="btn line mag play" type="button" data-reel><i aria-hidden="true"></i>Watch the showreel</button></div>
- </div>
- <div class="seal" id="seal" aria-hidden="true">
-  <svg viewBox="0 0 200 200"><g class="ring" id="ring"><text><textPath href="#ringp">JASPA CREATIVE · STUDIO · MMXXVI ·</textPath></text></g></svg>
-  <div class="core"><span class="j">J</span><div class="slot"><div id="slot"></div></div></div>
-  <div class="sticker" id="stk">Nine<br>services<br>one studio</div>
- </div>
-</section>
+  <section class="hero" data-tone="dark" aria-labelledby="hero-title">
+    <div class="hero-frame">
+      <div class="hero-scene" id="hero-scene" aria-hidden="true">
+        <div class="scene-media" id="scene-media">
+          <img class="scene-img" src="assets/hero/island.webp" srcset="assets/hero/island-1280.webp 1280w, assets/hero/island.webp 2560w" sizes="100vw" alt="" width="2560" height="1440" fetchpriority="high" decoding="async">
+          <canvas class="vivid-layer" id="vivid-layer"></canvas>
+        </div>
+        <div class="sun"></div>
+        <div class="mist m1"></div>
+        <div class="mist m2"></div>
+        <canvas class="motes" id="motes"></canvas>
+      </div>
+      <div class="hero-grain" aria-hidden="true"></div>
+      <div class="hero-shade" aria-hidden="true"></div>
 
-<div class="vm" aria-hidden="true"><div id="vm"></div></div>
-<div class="film" aria-hidden="true"><div id="film"></div></div>
+      <div class="hero-content">
+        <h1 id="hero-title" class="kinetic" aria-label="Jaspa Digital">
+          <span class="word" aria-hidden="true"><span class="logo-j"><svg viewBox="56.88 54.38 163.24 218.25"><path class="jd" d="M76.88 54.38L96.88 74.38L76.88 94.38L56.88 74.38Z"/><path fill="currentColor" stroke="currentColor" stroke-width="14" stroke-linejoin="miter" d="M116.88 63.12H213.12V85.62H116.88ZM190.62 63.12H213.12V199.38H190.62ZM213.12 199.38A66.25 66.25 0 0 1 80.62 199.38L103.12 199.38A43.75 43.75 0 0 0 190.62 199.38Z"/></svg></span><span>A</span><span>S</span><span>P</span><span>A</span></span>
+        </h1>
+        <div class="hero-side">
+          <p class="hero-lede">Creative that moves, marketing that proves it. Jaspa Digital makes brands, websites and campaigns people notice, then measures them against the numbers that matter to your business.</p>
+          <a class="pill-cta" href="#contact">Book a free consultation<span class="pill-arrow" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></a>
+          <button class="play-cta" type="button" data-showreel><span class="play-dot" aria-hidden="true"></span>Watch the showreel</button>
+        </div>
+      </div>
+    </div>
+  </section>
 
-<section class="svc wrap" id="services" aria-labelledby="s-t">
- <div class="sh"><h2 id="s-t">What we <span class="soft">make.</span></h2><p>Nine services that share one studio, one standard and one brand file, so everything you put out looks like it came from the same place.</p></div>
- <div class="stack" id="stack"></div>
-</section>
-
-<section class="reel" id="reel" aria-labelledby="r-t">
- <div class="st">
-  <div class="t wrap"><h2 id="r-t">The <span class="soft">reel.</span></h2><p>Frames from recent motion and 3D work by <b>Jason</b>.<span class="count" id="rc"></span></p><button class="play" type="button" data-reel><i aria-hidden="true"></i>Watch the showreel</button></div>
-  <div class="track" id="track" aria-label="Motion reel, scroll sideways"></div>
- </div>
-</section>
-
-<section class="proj wrap" id="projects" aria-labelledby="pr-t">
- <div class="sh"><h2 id="pr-t">Selected <span class="soft">projects.</span></h2><p>Five pieces by <b>Jason</b>, shown frame by frame. Pick a frame to see it large.</p></div>
- <div id="pjs"></div>
-</section>
-
-<section class="wheel" id="work" aria-labelledby="w-t">
- <div class="st">
-  <div class="t wrap"><h2 id="w-t">Fresh from <span class="soft">the studio.</span></h2><p id="note"></p></div>
-  <div class="orb" id="orb"></div>
-  <div class="rail" id="rail" aria-label="Sample work, scroll sideways"></div>
- </div>
-</section>
-
-<section class="steps wrap" id="process" aria-labelledby="p-t">
- <h2 id="p-t">Four steps, <span class="soft">no mystery.</span></h2>
- <div class="sgrid" id="sgrid"></div>
-</section>
-
-<section class="contact" id="contact" aria-labelledby="c-t">
- <svg class="cbig" id="cbig" viewBox="0 0 200 200" aria-hidden="true"><text><textPath href="#ringp">LET'S MAKE SOMETHING · JASPA CREATIVE ·</textPath></text></svg>
- <div class="wrap">
-  <h2 id="c-t">Your <span class="soft">turn.</span></h2>
-  <div class="cg">
-   <div><p>Tell us what you're launching and when. We reply within two working days with ideas, questions and a rough budget.</p><a class="mail" id="mail" href="#contact"></a></div>
-   <form id="f" novalidate>
-    <label for="o-name">Name<input id="o-name" required autocomplete="name"></label>
-    <label for="o-email">Email<input id="o-email" type="email" required autocomplete="email"></label>
-    <label class="full" for="o-need">What do you need?<select id="o-need"></select></label>
-    <label class="full" for="o-msg">Tell us more<textarea id="o-msg" rows="3"></textarea></label>
-    <div class="full"><button class="btn" type="submit">Send it</button></div>
-    <p class="msg full" id="msg" role="status"></p>
-   </form>
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>Brand identity</span><span>Motion graphics</span><span>3D</span><span>Websites</span><span>Social content</span><span>Paid search</span><span>Paid social</span><span>SEO</span>
+      <span>Brand identity</span><span>Motion graphics</span><span>3D</span><span>Websites</span><span>Social content</span><span>Paid search</span><span>Paid social</span><span>SEO</span>
+    </div>
   </div>
- </div>
-</section>
+
+  <div class="film" aria-hidden="true"><div class="film-track" id="film"></div></div>
+
+  <section class="work" id="work" data-tone="dark" aria-labelledby="work-title">
+    <div class="section-head">
+      <h2 id="work-title" class="reveal">Selected work</h2>
+      <div class="filters reveal" role="group" aria-label="Filter work by category" id="filters"></div>
+    </div>
+    <p class="sample-note reveal">Motion and 3D by Jason at Phillips Digital. Pick a frame to see it large.</p>
+    <div class="projects" id="projects"></div>
+  </section>
+
+  <section class="reel" id="reel" data-tone="dark" aria-labelledby="reel-title">
+    <div class="reel-pin">
+      <div class="section-head reel-head">
+        <div>
+          <h2 id="reel-title">The reel</h2>
+          <p class="reel-count" id="reel-count"></p>
+        </div>
+        <button class="play-cta on-dark" type="button" data-showreel><span class="play-dot" aria-hidden="true"></span>Watch the showreel</button>
+      </div>
+      <div class="reel-track" id="reel-track" role="list" aria-label="Motion reel"></div>
+    </div>
+  </section>
+
+  <section class="services" id="services" data-tone="light" aria-labelledby="services-title">
+    <div class="section-head">
+      <h2 id="services-title" class="reveal">What we do</h2>
+      <p class="reveal">Four practices that share one team, so the brand, the website and the ads all pull in the same direction.</p>
+    </div>
+    <div class="service-list" id="service-list"></div>
+  </section>
+
+  <section class="studio" id="studio" data-tone="light" aria-labelledby="studio-title">
+    <div class="studio-mark reveal" aria-hidden="true">
+      <img src="assets/jaspa-symbol-reversed.svg" alt="" width="256" height="256">
+    </div>
+    <div class="studio-copy">
+      <h2 id="studio-title" class="reveal">A studio that answers to results</h2>
+      <p class="reveal">Jaspa Digital pairs designers and marketers in one small team. The people who shape your brand also set up the tracking, read the numbers and decide what to change next month.</p>
+      <p class="reveal">The name comes from jasper, a stone whose colour only shows once it is cut and polished. That is the job: find what is already strong about a business, then make it impossible to miss.</p>
+      <ul class="team reveal" id="team"></ul>
+      <p class="sample-note reveal">Team names are placeholders. Add real names, roles and photos in <code>js/content.js</code>.</p>
+    </div>
+  </section>
+
+  <section class="proof" id="proof" data-tone="light" aria-labelledby="proof-title" hidden>
+    <h2 id="proof-title" class="reveal">Clients and kind words</h2>
+    <ul class="clients" id="clients"></ul>
+    <div class="quotes" id="quotes"></div>
+  </section>
+
+  <section class="contact" id="contact" data-tone="dark" aria-labelledby="contact-title">
+    <div class="contact-copy">
+      <h2 id="contact-title" class="reveal">Tell us what you want to grow</h2>
+      <p class="reveal">Share a little about the project. We reply within two working days with a few questions and a time to talk.</p>
+      <p class="reveal direct">Prefer email? <a id="contact-email" href="#">hello@jaspadigital.com</a></p>
+      <p class="reveal" id="booking-wrap" hidden><a class="btn ghost" id="booking" href="#" target="_blank" rel="noopener">Book a call</a></p>
+    </div>
+    <form class="enquiry reveal" id="enquiry" novalidate>
+      <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required></div>
+      <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+      <div class="field"><label for="f-company">Business</label><input id="f-company" name="company" autocomplete="organization"></div>
+      <div class="field"><label for="f-service">What do you need?</label><select id="f-service" name="service"></select></div>
+      <div class="field wide"><label for="f-message">About the project</label><textarea id="f-message" name="message" rows="5" placeholder="What are you working on, and what would success look like?" required></textarea></div>
+      <div class="field wide actions">
+        <button class="btn" type="submit">Send enquiry</button>
+        <p class="hint">Opens your email app with the message ready to send.</p>
+      </div>
+      <p class="status wide" id="form-status" role="status" aria-live="polite"></p>
+    </form>
+  </section>
 </main>
-<dialog class="sr" id="sr" aria-label="Jaspa Creative showreel"><div class="fr" id="srf"></div><button class="x" type="button" id="srx" aria-label="Close showreel">×</button></dialog>
-<footer><div class="wrap"><span>© 2026 Jaspa Creative</span><span>Brand · Design · 3D · Motion · Web · Marketing</span></div></footer>
 
-<script src="assets/content.js?v=7"></script>
-<script src="assets/lib/gsap.min.js"></script>
-<script src="assets/lib/ScrollTrigger.min.js"></script>
-<script src="assets/lib/lenis.min.js"></script>
-<script src="assets/kit.js?v=7"></script>
-<script>
-{
-const J=window.JASPA,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-$("#vm").innerHTML=[0,1].map(()=>J.services.map((s,i)=>`<span${i%2?' class="o"':""}>${K.esc(s.short)}</span>`).join("")).join("");
-$("#slot").innerHTML=J.services.map(s=>`<p>${K.esc(s.short)}</p>`).join("")+`<p>${K.esc(J.services[0].short)}</p>`;
-$("#stack").innerHTML=J.services.map((s,i)=>`<article class="card"${["design","auto","seo"].includes(s.id)?" data-fit":""}>
- <div class="tp"><span class="tag"><i></i>${i+1} of ${J.services.length}</span><div><h3>${K.esc(s.name)}</h3><p style="margin-top:18px">${K.esc(s.line)}</p></div><ul>${s.items.map(t=>`<li>${K.esc(t)}</li>`).join("")}</ul></div>
- <div class="m" data-view>${K.media(s)}</div></article>`).join("");
-$("#track").innerHTML=J.reel.map(w=>`<figure data-view>${K.media(w)}<figcaption><span>${K.esc(w.t)}</span><i>${K.esc(w.s)}</i></figcaption></figure>`).join("");
-$("#rc").textContent=String(J.reel.length).padStart(2,"0")+" pieces";
-// Showreel: Vimeo loads only when someone asks for it.
-const sr=$("#sr"),srf=$("#srf");
-$$("[data-reel]").forEach(b=>b.addEventListener("click",()=>{srf.innerHTML='<iframe src="https://player.vimeo.com/video/1251326157?autoplay=1&title=0&byline=0&portrait=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="Jaspa Creative showreel"></iframe>';sr.showModal()}));
-$("#srx").addEventListener("click",()=>sr.close());
-sr.addEventListener("click",e=>{if(e.target===sr)sr.close()});
-sr.addEventListener("close",()=>{srf.innerHTML=""});
-const FILM=["idea","samurai","design","sneaker","grillz","kingz","graffiti","nightwire","studio","profile","matrix","glass","kingz-glitch","build","topo","gold-case","train","marble","hand","scan","optical","ascii","geometry","graffiti-close","xray"];
-$("#film").innerHTML=[0,1].map(()=>FILM.map(n=>`<img src="assets/img/jason/sm/${n}.jpg" alt="" loading="lazy" decoding="async">`).join("")).join("");
-const P=J.projects,src=n=>`assets/img/jason/${n}.jpg`;
-$("#pjs").innerHTML=P.map((p,i)=>`<article class="pj" aria-labelledby="pj${i}">
- <figure class="lead" data-view style="margin:0"><img src="${src(p.frames[0][0])}" alt="${K.esc(p.frames[0][2])}" loading="lazy" decoding="async"><figcaption class="cap">${K.esc(p.frames[0][1])}</figcaption></figure>
- <div><span class="no">${String(i+1).padStart(2,"0")} / ${String(P.length).padStart(2,"0")}</span><h3 id="pj${i}">${K.esc(p.t)}</h3><span class="kind">${K.esc(p.s)}</span>
-  <p class="line">${K.esc(p.line)}</p><ul class="tags">${p.tags.map(t=>`<li>${K.esc(t)}</li>`).join("")}</ul>
-  <div class="thumbs" role="group" aria-label="${K.esc(p.t)} frames">${p.frames.map((f,j)=>`<button type="button" aria-pressed="${j===0}" aria-label="Show ${K.esc(f[1])}" data-f="${j}"><img src="assets/img/jason/sm/${f[0]}.jpg" alt="" loading="lazy" decoding="async"></button>`).join("")}</div></div></article>`).join("");
-$$(".pj").forEach((el,i)=>{const im=el.querySelector(".lead img"),cap=el.querySelector(".cap");
- el.querySelectorAll(".thumbs button").forEach(b=>b.addEventListener("click",()=>{const f=P[i].frames[+b.dataset.f];
-  el.querySelectorAll(".thumbs button").forEach(x=>x.setAttribute("aria-pressed",x===b));
-  const go=()=>{im.src=src(f[0]);im.alt=f[2];cap.textContent=f[1];im.style.opacity=1};
-  if(K.reduced)return go();im.style.opacity=0;setTimeout(go,250)}))});
-const W=J.work;
-$("#orb").innerHTML=W.map(w=>`<figure data-view>${K.media(w)}<figcaption>${K.esc(w.t)}</figcaption></figure>`).join("");
-$("#rail").innerHTML=W.map(w=>`<figure>${K.media(w)}</figure>`).join("");
-$("#note").textContent=J.sampleNote;
-$("#sgrid").innerHTML=J.process.map(p=>`<div class="st4"><h3>${K.esc(p[0])}</h3><p>${K.esc(p[1])}</p></div>`).join("");
-$("#o-need").innerHTML=J.services.map(s=>`<option>${K.esc(s.name)}</option>`).join("")+"<option>Not sure yet</option>";
-$("#mail").textContent=J.email;
-K.form($("#f"),$("#msg"));K.autoVideos();
+<dialog class="showreel" id="showreel" aria-label="Jaspa Digital showreel">
+  <div class="showreel-frame" id="showreel-frame"></div>
+  <button class="showreel-close" type="button" id="showreel-close" aria-label="Close showreel">×</button>
+</dialog>
 
-// Work wheel: items placed round a big circle below the fold.
-const figs=$$("#orb figure"),N=figs.length;
-const orb=$("#orb");const place=rot=>{const R=Math.min(innerWidth*.62,880);orb.style.top=(innerHeight*.47+R)+"px";figs.forEach((f,i)=>{const a=(i/N)*Math.PI*2+rot-Math.PI/2;f.style.transform=`translate(${Math.cos(a)*R}px,${Math.sin(a)*R}px) translate(-50%,-50%) rotate(${a+Math.PI/2}rad)`})};
-place(0);addEventListener("resize",()=>place(wr));let wr=0;
+<footer class="foot" data-tone="dark">
+  <p class="foot-mark">Jaspa Digital</p>
+  <nav aria-label="Footer">
+    <a href="#work">Work</a><a href="#reel">Reel</a><a href="#services">Services</a><a href="#studio">Studio</a><a href="#contact">Contact</a>
+  </nav>
+  <p class="foot-small">© <span id="year">2026</span> Jaspa Digital</p>
+</footer>
 
-// Slot in the seal's core: cycles through the services.
-let si=0;const slot=$("#slot"),n=J.services.length;
-if(!K.reduced)setInterval(()=>{si++;slot.style.transition="transform .7s cubic-bezier(.7,0,.2,1)";slot.style.transform=`translateY(${-si*1.3}em)`;if(si===n)setTimeout(()=>{slot.style.transition="none";si=0;slot.style.transform="translateY(0)"},750)},1900);
-
-gsap.registerPlugin(ScrollTrigger);
-if(!K.reduced){
- K.smooth();K.magnetic(".mag");
- // "View" badge over media.
- if(K.fine){const c=document.createElement("div");c.className="cur";c.setAttribute("aria-hidden","true");document.body.append(c);
-  const x=gsap.quickTo(c,"x",{duration:.3}),y=gsap.quickTo(c,"y",{duration:.3});addEventListener("pointermove",e=>{x(e.clientX);y(e.clientY)});
-  document.addEventListener("pointerover",e=>c.classList.toggle("on",!!e.target.closest("[data-view]")))}
- // Entrance: seal spins in, words drop like stickers.
- const hw=K.split($("#h1"),"words");
- gsap.set(hw,{yPercent:120,rotate:6});gsap.set("#seal",{scale:.4,rotate:-120,autoAlpha:0});gsap.set("#stk",{scale:0});gsap.set("#lede,#acts",{autoAlpha:0,y:24});
- gsap.timeline({defaults:{ease:"expo.out"}})
-  .to("#seal",{scale:1,rotate:0,autoAlpha:1,duration:1.8})
-  .to(hw,{yPercent:0,rotate:0,duration:1.2,stagger:.08},"<.25")
-  .to("#stk",{scale:1,rotate:-12,duration:.9,ease:"back.out(2.4)"},"-=.7")
-  .to("#lede,#acts",{autoAlpha:1,y:0,duration:1,stagger:.1},"-=.8");
- // Ring spin and marquee both follow scroll velocity; type stretches when you scroll fast.
- let rot=0,v=0,mx=0,fx=-1;const film=$("#film");fx=-film.scrollWidth/2||-2000;const ring=$("#ring"),vm=$("#vm"),cb=$("#cbig");
- ScrollTrigger.create({onUpdate:s=>{v=gsap.utils.clamp(-60,60,s.getVelocity()/60)}});
- gsap.ticker.add(()=>{v*=.93;const sp=.25+Math.abs(v)*.5;rot+=sp*(v<0?-1:1);ring.style.transform=`rotate(${rot}deg)`;cb.style.transform=`rotate(${-rot*.5}deg)`;
-  mx-=1.2+Math.abs(v)*.9;const hw2=vm.scrollWidth/2;if(mx<-hw2)mx+=hw2;vm.style.transform=`translateX(${mx}px) skewX(${-v*.25}deg)`;
-  fx+=.8+Math.abs(v)*.7;const fh=film.scrollWidth/2;if(fx>0)fx-=fh;film.style.transform=`translateX(${fx}px)`;
-  vm.style.fontStretch=(100+Math.min(Math.abs(v)*1.6,50))+"%"});
- // Seal drifts off as the hero leaves.
- gsap.to("#seal",{yPercent:30,scale:.85,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:true}});
- // Headings stretch from narrow to normal width as they arrive.
- $$(".sh h2,.wheel h2,.steps h2,.contact h2").forEach(h=>gsap.fromTo(h,{fontStretch:"50%",autoAlpha:0},{fontStretch:"100%",autoAlpha:1,duration:1.4,ease:"expo.out",scrollTrigger:{trigger:h,start:"top 85%"}}));
- // Stacked cards: each one sinks back and dims as the next lands on it.
- const cards=$$(".card");
- ScrollTrigger.matchMedia({"(min-width:901px)":()=>cards.forEach((c,i)=>{if(i===cards.length-1)return;gsap.to(c,{scale:.9,"--dim":.45,ease:"none",scrollTrigger:{trigger:cards[i+1],start:"top bottom",end:"top 12%",scrub:true}})})});
- // Reel: the section pins and the strip slides sideways; each frame drifts inside its own window.
- ScrollTrigger.matchMedia({"(min-width:901px)":()=>{
-  const tr=$("#track"),reel=$("#reel"),dist=()=>Math.max(0,tr.scrollWidth-innerWidth),size=()=>{reel.style.height=`calc(100svh + ${dist()}px)`};
-  size();
-  const tl=gsap.timeline({scrollTrigger:{trigger:reel,start:"top top",end:()=>"+="+dist(),scrub:.8,invalidateOnRefresh:true,onRefreshInit:size}});
-  tl.to(tr,{x:()=>-dist(),ease:"none"},0);
-  $$("#track figure img,#track figure video").forEach(m=>tl.fromTo(m,{xPercent:-5},{xPercent:5,ease:"none"},0));
-  return()=>{reel.style.height=""}}});
- // Projects: each lead frame opens from a slit and drifts inside its window.
- $$(".pj").forEach(el=>{const l=el.querySelector(".lead"),im=l.querySelector("img");
-  gsap.fromTo(l,{clipPath:"inset(42% 8% 42% 8% round 26px)"},{clipPath:"inset(0% 0% 0% 0% round 26px)",duration:1.4,ease:"expo.out",scrollTrigger:{trigger:el,start:"top 78%"}});
-  gsap.fromTo(im,{yPercent:-4},{yPercent:4,ease:"none",scrollTrigger:{trigger:el,start:"top bottom",end:"bottom top",scrub:true}});
-  gsap.from(el.querySelectorAll(".no,h3,.kind,.line,.tags li,.thumbs button"),{y:28,autoAlpha:0,duration:.9,ease:"expo.out",stagger:.05,scrollTrigger:{trigger:el,start:"top 72%"}})});
- // The work wheel turns with the page.
- ScrollTrigger.matchMedia({"(min-width:901px)":()=>{ScrollTrigger.create({trigger:".wheel",start:"top bottom",end:"bottom top",scrub:.6,onUpdate:s=>{wr=-s.progress*Math.PI*1.4+.6;place(wr)}})}});
- // Process stickers pop in with a spring.
- gsap.from(".st4",{scale:0,rotate:-30,duration:1,ease:"back.out(1.8)",stagger:.12,scrollTrigger:{trigger:"#sgrid",start:"top 80%"}});
-}
-}
-</script>
+<script src="js/content.js?v=4"></script>
+<script src="js/site.js?v=11"></script>
 </body>
 </html>

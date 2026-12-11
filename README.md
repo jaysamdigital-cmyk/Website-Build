@@ -28,6 +28,8 @@ Import the repository at vercel.com (Framework Preset: **Other**, no build comma
 
 ## Credits
 
+- Floating island hero, layout, copy and icons: the Jaspa Digital site from the High-End Logo Concepts chat. Hero stills are AI-generated (FLUX.1-schnell); hero layout adapted from PrismaHero on 21st.dev (rahil1202).
+
 - Motion reel stills, the Laser Grid Reveal clip and the 3D product still in `assets/img/jason/` and `assets/vid/laser-grid.mp4`: Jason (Phillips Digital). Used with permission for this site. The "Selected projects" section groups these stills into five projects; its descriptions are written from what the frames show, so have Jason check them.
 - Showreel: embedded from Vimeo (video 1251326157). It loads only when a visitor presses "Watch the showreel".
 - Other samples: made in testing for Northfield Coffee, a fictional brand. Replace with client work before launch.
