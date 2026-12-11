@@ -234,11 +234,11 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
 <dialog class="sr" id="sr" aria-label="Jaspa Creative showreel"><div class="fr" id="srf"></div><button class="x" type="button" id="srx" aria-label="Close showreel">×</button></dialog>
 <footer><div class="wrap"><span>© 2026 Jaspa Creative</span><span>Brand · Design · 3D · Motion · Web · Marketing</span></div></footer>
 
-<script src="assets/content.js"></script>
+<script src="assets/content.js?v=6"></script>
 <script src="assets/lib/gsap.min.js"></script>
 <script src="assets/lib/ScrollTrigger.min.js"></script>
 <script src="assets/lib/lenis.min.js"></script>
-<script src="assets/kit.js"></script>
+<script src="assets/kit.js?v=6"></script>
 <script>
 {
 const J=window.JASPA,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -255,7 +255,7 @@ $$("[data-reel]").forEach(b=>b.addEventListener("click",()=>{srf.innerHTML='<ifr
 $("#srx").addEventListener("click",()=>sr.close());
 sr.addEventListener("click",e=>{if(e.target===sr)sr.close()});
 sr.addEventListener("close",()=>{srf.innerHTML=""});
-const FILM=["samurai","sneaker","grillz","kingz","graffiti","nightwire","studio","profile","matrix","glass","kingz-glitch","gold-case","train","marble","hand"];
+const FILM=["idea","samurai","design","sneaker","grillz","kingz","graffiti","nightwire","studio","profile","matrix","glass","kingz-glitch","build","topo","gold-case","train","marble","hand"];
 $("#film").innerHTML=[0,1].map(()=>FILM.map(n=>`<img src="assets/img/jason/sm/${n}.jpg" alt="" loading="lazy" decoding="async">`).join("")).join("");
 const W=J.work;
 $("#orb").innerHTML=W.map(w=>`<figure data-view>${K.media(w)}<figcaption>${K.esc(w.t)}</figcaption></figure>`).join("");

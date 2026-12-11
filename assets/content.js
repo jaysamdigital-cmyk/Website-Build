@@ -6,6 +6,10 @@ window.JASPA = {
   sampleNote: "Motion and 3D work by Jason. The other samples were made in testing for Northfield Coffee, a fictional brand.",
   reel: [
     { t: "Laser grid reveal", s: "Motion", video: "assets/vid/laser-grid.mp4", poster: "assets/vid/laser-grid.jpg", w: 864, h: 1080, alt: "Logo revealed by a sweeping laser grid" },
+    { t: "Idea", s: "Brand film", img: "assets/img/jason/idea.jpg", w: 1600, h: 897, alt: "Light bulb dipped in lime paint on black, captioned Idea" },
+    { t: "Design", s: "Brand film", img: "assets/img/jason/design.jpg", w: 1600, h: 897, alt: "Pens dipped in lime paint in a black cup, captioned Design" },
+    { t: "Build", s: "Brand film", img: "assets/img/jason/build.jpg", w: 1600, h: 897, alt: "Laptop coated in lime paint, captioned Build" },
+    { t: "Sector 07", s: "Data motion", img: "assets/img/jason/topo.jpg", w: 1600, h: 897, alt: "Topographic contour map with lime target readouts" },
     { t: "Grillz", s: "3D character", img: "assets/img/jason/grillz.jpg", w: 1600, h: 911, alt: "Glossy blue 3D face with gold grillz" },
     { t: "Pixel sneaker", s: "Motion design", img: "assets/img/jason/sneaker.jpg", w: 1600, h: 911, alt: "Pixel-art high-top sneaker poster in lime and charcoal" },
     { t: "KINGZ", s: "Title sequence", img: "assets/img/jason/kingz.jpg", w: 1600, h: 911, alt: "Stone statue with yellow dripping KINGZ lettering" },
