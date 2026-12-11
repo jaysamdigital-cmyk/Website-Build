@@ -1,297 +1,265 @@
 <!DOCTYPE html>
 <html lang="en-GB">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Jaspacreative | Design, motion and websites</title>
-  <meta name="description" content="Jaspacreative is an independent creative studio for brand identity, motion design and websites.">
-  <meta property="og:title" content="Jaspacreative">
-  <meta property="og:description" content="Brand identity, motion design and websites from an independent UK studio.">
-  <meta name="theme-color" content="#1D1B2E">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jaspa Creative | Brand, motion and web studio</title>
+<meta name="description" content="Jaspa Creative is an independent studio for brand identity, graphic design, 3D, motion, websites, SEO, ads and automation.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Jaspa Creative | Brands people can't scroll past">
+<meta property="og:description" content="Identity, graphics, 3D, motion, websites and campaigns from one independent studio.">
+<meta property="og:image" content="/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#F4F1EA">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,500..900&family=Cormorant+Garamond:ital,wght@1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  confident and playful; a studio with energy that still knows its craft
+   IDEA   logo 07, the orbit seal: a hallmark that spins; everything on the page orbits or stacks like stickers
+   PICTURE the seal at poster scale, its ring of letters turning with your scroll, the core cycling through services
+   COLOUR paper #F4F1EA, ink #161512, gilt #B08D57; service cards in the pack's forest, oxblood, navy and ink
+   TYPE   Anybody (variable width, stretched by scroll speed), Cormorant italic for the one soft word, Inter text
+   LAYOUT headline left, seal right, overlapping; services stack one per screen; phone: seal above headline */
+:root{color-scheme:light;--bg:#F4F1EA;--ink:#161512;--mute:#57534A;--gilt:#B08D57;--gt:#7A5F33;--forest:#1F3A2E;--ox:#5A1F24;--navy:#18233A;--rule:#DCD5C6}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}img,video{display:block;max-width:100%;height:auto}
+h1,h2,h3{font-family:Anybody,"Arial Narrow",sans-serif;font-weight:800;font-stretch:100%;margin:0;line-height:.92;letter-spacing:-.02em;text-transform:uppercase}
+.soft{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:500;text-transform:none;letter-spacing:-.01em}
+p{margin:0}
+.wrap{max-width:1360px;margin:0 auto;padding:0 max(4vw,16px)}
+.mask{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.06em;margin-bottom:-.06em}.ch,.wd{display:inline-block}
+:focus-visible{outline:3px solid var(--gilt);outline-offset:3px}
+.skip{position:absolute;left:12px;top:-60px;background:var(--ink);color:var(--bg);padding:10px 14px;z-index:99}.skip:focus{top:12px}
+.nav{position:fixed;inset:14px 0 auto;z-index:30;pointer-events:none}
+.nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.pill{pointer-events:auto;display:flex;align-items:center;gap:4px;background:var(--ink);color:var(--bg);border-radius:999px;padding:6px}
+.pill a{text-decoration:none;font-size:14.5px;padding:9px 16px;border-radius:999px;white-space:nowrap;transition:background-color .3s,color .3s}
+.pill a:hover{background:var(--bg);color:var(--ink)}
+.pill .go{background:var(--gilt);color:var(--ink)}
+.logo{pointer-events:auto;display:flex;align-items:center;gap:10px;text-decoration:none;font:800 18px Anybody,sans-serif;font-stretch:130%;text-transform:uppercase;background:var(--bg);padding:8px 16px 8px 8px;border-radius:999px;box-shadow:0 0 0 1.5px var(--ink)}
+.logo svg{width:34px;height:34px}
+/* hero */
+.hero{min-height:100svh;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:2vw;padding:110px 0 6vh;position:relative}
+.hero h1{font-size:clamp(56px,9.4vw,168px);position:relative;z-index:2}
+.hero h1 .soft{color:var(--gt);font-size:.92em;display:inline-block;line-height:1}
+.hero .lede{max-width:40ch;font-size:18px;color:var(--mute);margin-top:30px}
+.acts{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:0 28px;border-radius:999px;background:var(--ink);color:var(--bg);text-decoration:none;font:600 16px Inter;border:0;cursor:pointer;transition:transform .25s cubic-bezier(.3,1.6,.5,1),background-color .3s}
+.btn:hover{transform:translateY(-3px) rotate(-2deg);background:var(--forest)}.btn:active{transform:scale(.96)}
+.btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}.btn.line:hover{background:var(--ink);color:var(--bg)}
+.seal{position:relative;width:min(44vw,640px);aspect-ratio:1;justify-self:center}
+.seal svg{width:100%;height:100%;overflow:visible}
+.seal .ring{transform-origin:50% 50%}
+.seal .ring text{font:600 10.4px Inter;letter-spacing:4.6px;fill:var(--ink)}
+.core{position:absolute;inset:25%;border-radius:50%;background:var(--ink);display:grid;place-items:center;color:var(--bg);overflow:hidden}
+.core .j{font:italic 500 clamp(60px,9vw,150px)/1 "Cormorant Garamond",serif;color:var(--gilt);margin-top:-.12em}
+.core .slot{position:absolute;bottom:17%;height:1.3em;overflow:hidden;font:700 clamp(11px,1vw,14px)/1.3 Inter;letter-spacing:.24em;text-transform:uppercase}
+.core .slot div{transition:transform .7s cubic-bezier(.7,0,.2,1)}
+.sticker{position:absolute;right:2%;bottom:6%;width:28%;aspect-ratio:1;border-radius:50%;background:var(--gilt);color:var(--ink);display:grid;place-items:center;text-align:center;font:800 clamp(12px,1.2vw,17px)/1.05 Anybody;font-stretch:120%;text-transform:uppercase;transform:rotate(-12deg);box-shadow:0 0 0 1.5px var(--ink)}
+/* velocity marquee */
+.vm{background:var(--ink);color:var(--bg);overflow:hidden;padding:18px 0;transform:rotate(-1.6deg) scale(1.04);margin:4vh 0}
+.vm div{display:inline-flex;gap:36px;white-space:nowrap;font:800 clamp(40px,6vw,96px)/1 Anybody;text-transform:uppercase;will-change:transform}
+.vm span.o{color:transparent;-webkit-text-stroke:1.5px var(--bg)}
+/* stacked services */
+.svc{padding:16vh 0 0}
+.sh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:22px;margin-bottom:8vh}
+.sh h2,.wheel h2,.steps h2,.contact h2{font-size:clamp(48px,7.6vw,128px)}
+.sh p{max-width:40ch;color:var(--mute)}
+.stack{display:grid;gap:3vh;padding-bottom:10vh}
+.card{position:sticky;top:12vh;min-height:76vh;border-radius:34px;padding:clamp(22px,3.2vw,48px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,48px);color:#F4F1EA;transform-origin:50% 0;overflow:hidden}
+.card:nth-child(4n+1){background:var(--forest)}.card:nth-child(4n+2){background:var(--ox)}.card:nth-child(4n+3){background:var(--navy)}.card:nth-child(4n+4){background:var(--ink)}
+.card::after{content:"";position:absolute;inset:0;background:#000;opacity:var(--dim,0);pointer-events:none}
+.card .tp{display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.card .tag{display:inline-flex;align-self:flex-start;align-items:center;gap:10px;font:600 13px Inter;letter-spacing:.16em;text-transform:uppercase;border:1px solid rgb(244 241 234/.4);border-radius:999px;padding:7px 14px}
+.card .tag i{width:8px;height:8px;border-radius:50%;background:var(--gilt)}
+.card h3{font-size:clamp(40px,5.4vw,92px);font-stretch:85%}
+.card p{max-width:38ch;font-size:17.5px;opacity:.9}
+.card ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
+.card li{font-size:14px;background:rgb(244 241 234/.12);border-radius:999px;padding:8px 14px}
+.card .m{border-radius:22px;overflow:hidden;background:#F4F2EC;position:relative;min-height:300px}
+.card .m img,.card .m video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card[data-fit] .m img{object-fit:contain}
+.card .m img[src*="brand-kit"],.card .m img[src*="report"],.card .m img[src*="email"]{object-position:top}
+/* wheel */
+.wheel{height:300vh;position:relative}
+.wheel .st{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;grid-template-rows:auto 1fr}
+.wheel .t{padding-top:14vh;text-align:center;position:relative;z-index:3}
+.wheel .t p{color:var(--mute);margin-top:12px}
+.orb{position:absolute;left:50%;top:115%;width:0;height:0}
+.orb figure{position:absolute;left:0;top:0;margin:0;width:clamp(150px,17vw,250px);border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 0 0 1.5px var(--ink),0 20px 40px -20px rgb(0 0 0/.35)}
+.orb figure img,.orb figure video{width:100%;aspect-ratio:4/5;object-fit:cover}
+.orb figcaption{position:absolute;left:8px;bottom:8px;background:var(--bg);font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px}
+.rail{display:none}
+/* steps */
+.steps{padding:16vh 0 10vh}
+.sgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:7vh}
+.st4{border-radius:50%;aspect-ratio:1;display:grid;place-content:center;text-align:center;padding:16%;box-shadow:0 0 0 1.5px var(--ink)}
+.st4:nth-child(1){background:var(--gilt)}.st4:nth-child(2){background:#fff}.st4:nth-child(3){background:var(--forest);color:var(--bg)}.st4:nth-child(4){background:var(--ink);color:var(--bg)}
+.st4 h3{font-size:clamp(26px,2.6vw,42px);font-stretch:120%;margin-bottom:10px}
+.st4 p{font-size:14.5px;line-height:1.45}
+/* contact */
+.contact{background:var(--ink);color:var(--bg);border-radius:40px 40px 0 0;padding:14vh 0 6vh;position:relative;overflow:hidden}
+.contact h2 .soft{color:var(--gilt)}
+.cbig{position:absolute;right:-12vw;top:-12vw;width:44vw;opacity:.14;pointer-events:none}
+.cbig text{font:600 10.4px Inter;letter-spacing:4.6px;fill:var(--bg)}
+.cg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;margin-top:7vh;position:relative}
+.cg>div p{opacity:.8;max-width:38ch;margin-bottom:18px}
+.mail{font:800 clamp(20px,2.3vw,34px)/1.15 Anybody;font-stretch:90%;color:var(--gilt);text-decoration:none;overflow-wrap:anywhere}
+form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+form .full{grid-column:1/-1}
+label{font-size:13.5px;display:grid;gap:6px;opacity:.9}
+input,select,textarea{font:16px Inter;color:var(--bg);background:transparent;border:1.5px solid rgb(244 241 234/.35);border-radius:16px;padding:12px 14px;min-height:50px}
+select option{color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gilt)}
+.contact .btn{background:var(--gilt);color:var(--ink)}.contact .btn:hover{background:var(--bg)}
+.msg{font-size:14px;color:var(--gilt);min-height:1.4em}
+footer{background:var(--ink);color:#bdb6a8;font-size:13px;padding:30px 0 34px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border-top:1px solid #333;padding-top:22px}
+.cur{position:fixed;left:-44px;top:-44px;width:88px;height:88px;border-radius:50%;background:var(--gilt);color:var(--ink);display:grid;place-items:center;font:800 13px Anybody;text-transform:uppercase;pointer-events:none;z-index:60;transform:scale(0);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.cur::after{content:"View"}
+.cur.on{transform:scale(1)}
+@media (max-width:900px){
+ .hero{grid-template-columns:1fr;padding-top:96px}.seal{width:min(86vw,460px);order:-1}
+ .pill a:not(.go){display:none}
+ .card{grid-template-columns:1fr;position:relative;top:auto;min-height:0}.card .m{min-height:240px}
+ .wheel{height:auto}.wheel .st{position:relative;height:auto;padding-bottom:8vh}.orb{display:none}
+ .rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:24px max(4vw,16px) 8px}.rail figure{flex:none;width:62vw;scroll-snap-align:start;margin:0;border-radius:18px;overflow:hidden;box-shadow:0 0 0 1.5px var(--ink)}.rail img,.rail video{width:100%;aspect-ratio:4/5;object-fit:cover}
+ .sgrid{grid-template-columns:1fr 1fr}.cg,form{grid-template-columns:1fr}
+}
+@media (max-width:480px){.sgrid{grid-template-columns:1fr;justify-items:center}.st4{width:min(84vw,320px)}}
+@media (prefers-reduced-motion:reduce){.btn,.cur{transition:none}}
+</style>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><path id="ringp" d="M100 100 m-68 0 a68 68 0 1 1 136 0 a68 68 0 1 1 -136 0"/></defs></svg>
+<header class="nav"><div class="wrap">
+ <a class="logo" href="#top" aria-label="Jaspa Creative, home"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="96" fill="#161512"/><text x="100" y="140" text-anchor="middle" font-family="Cormorant Garamond,serif" font-style="italic" font-size="120" fill="#B08D57">J</text></svg>Jaspa</a>
+ <nav class="pill" aria-label="Main"><a href="#services">Services</a><a href="#work">Work</a><a href="#process">Process</a><a class="go" href="#contact">Start a project</a></nav>
+</div></header>
 
-  <!-- 1. Header and nav -->
-  <header class="site-header">
-    <nav class="nav" aria-label="Main">
-      <a class="nav-mark" href="#top">
-        <img src="favicon.svg" alt="" width="34" height="34">
-        <span>Jaspacreative</span>
-      </a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
-      <ul class="nav-links" id="nav-links">
-        <li><a href="#work">Work</a></li>
-        <li><a href="#websites">Websites</a></li>
-        <li><a href="#studio">Studio</a></li>
-        <li><a href="#pricing">Pricing</a></li>
-        <li><a class="nav-cta" href="#contact">Start a project</a></li>
-      </ul>
-    </nav>
-  </header>
+<main id="main">
+<section class="hero wrap" id="top" aria-labelledby="h1">
+ <div>
+  <h1 id="h1">Brands people can't <span class="soft">scroll past.</span></h1>
+  <p class="lede" id="lede">Jaspa Creative makes identities, graphics, 3D, motion, websites and campaigns for businesses that want to be noticed and remembered.</p>
+  <div class="acts" id="acts"><a class="btn mag" href="#contact">Start a project</a><a class="btn line mag" href="#services">See what we do</a></div>
+ </div>
+ <div class="seal" id="seal" aria-hidden="true">
+  <svg viewBox="0 0 200 200"><g class="ring" id="ring"><text><textPath href="#ringp">JASPA CREATIVE · STUDIO · MMXXVI ·</textPath></text></g></svg>
+  <div class="core"><span class="j">J</span><div class="slot"><div id="slot"></div></div></div>
+  <div class="sticker" id="stk">Nine<br>services<br>one studio</div>
+ </div>
+</section>
 
-  <main id="main">
-    <!-- 2. Hero: split layout, headline beside stacked image panels -->
-    <section class="hero" id="top" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <h1 id="hero-title" class="hero-title">Design that people remember.</h1>
-        <p class="hero-lede">Jaspacreative is an independent studio making brand identities, motion graphics and websites for small businesses and makers.</p>
-        <div class="hero-actions">
-          <a class="btn btn-solid" href="#contact">Start a project</a>
-          <a class="btn btn-line" href="#work">See the work</a>
-        </div>
-      </div>
+<div class="vm" aria-hidden="true"><div id="vm"></div></div>
 
-      <div class="hero-visual" aria-hidden="true">
-        <!-- Placeholder art. Swap for photos: <img src="images/hero-1.jpg" alt="..."> -->
-        <div class="panel panel-a">
-          <svg viewBox="0 0 400 300" preserveAspectRatio="none">
-            <rect width="400" height="300" fill="#E8A93A"/>
-            <path class="band" fill="#C2352B" d="M0 90 C90 60 200 120 300 90 S380 70 400 80 V300 H0 Z"/>
-            <path class="band" fill="#ECEEF2" d="M0 160 C120 180 240 140 400 162 V300 H0 Z"/>
-            <path class="band" fill="#4E6B5C" d="M0 172 C120 192 240 152 400 174 V300 H0 Z"/>
-            <path class="band" fill="#1D1B2E" d="M0 240 C120 222 260 262 400 236 V300 H0 Z"/>
-          </svg>
-        </div>
-        <div class="panel panel-b">
-          <svg viewBox="0 0 400 300" preserveAspectRatio="none">
-            <rect width="400" height="300" fill="#1D1B2E"/>
-            <path class="band" fill="#4E6B5C" d="M0 70 C110 40 240 100 400 66 V300 H0 Z"/>
-            <path class="band" fill="#E8A93A" d="M0 150 C140 124 260 176 400 146 V300 H0 Z"/>
-            <path class="band" fill="#C2352B" d="M0 220 C100 242 280 200 400 226 V300 H0 Z"/>
-          </svg>
-        </div>
-      </div>
-    </section>
+<section class="svc wrap" id="services" aria-labelledby="s-t">
+ <div class="sh"><h2 id="s-t">What we <span class="soft">make.</span></h2><p>Nine services that share one studio, one standard and one brand file, so everything you put out looks like it came from the same place.</p></div>
+ <div class="stack" id="stack"></div>
+</section>
 
-    <!-- 3. Intro band -->
-    <section class="intro" aria-label="Introduction">
-      <div class="wrap"><p class="intro-line">Part designer, part animator, fully hands-on from first sketch to launch.</p></div>
-    </section>
+<section class="wheel" id="work" aria-labelledby="w-t">
+ <div class="st">
+  <div class="t wrap"><h2 id="w-t">Fresh from <span class="soft">the studio.</span></h2><p id="note"></p></div>
+  <div class="orb" id="orb"></div>
+  <div class="rail" id="rail" aria-label="Sample work, scroll sideways"></div>
+ </div>
+</section>
 
-    <!-- 4. Work gallery, grouped by category -->
-    <section class="work" id="work" aria-labelledby="work-title">
-      <div class="wrap">
-        <div class="section-head">
-          <h2 id="work-title" class="section-title">Selected work</h2>
-          <p class="section-lede">Projects are grouped by the kind of job they do. Case studies are being added.</p>
-        </div>
+<section class="steps wrap" id="process" aria-labelledby="p-t">
+ <h2 id="p-t">Four steps, <span class="soft">no mystery.</span></h2>
+ <div class="sgrid" id="sgrid"></div>
+</section>
 
-        <div class="filters" role="group" aria-label="Filter work">
-          <button type="button" class="filter is-active" data-filter="all" aria-pressed="true">All</button>
-          <button type="button" class="filter" data-filter="brand" aria-pressed="false">Brand identity</button>
-          <button type="button" class="filter" data-filter="motion" aria-pressed="false">Motion</button>
-          <button type="button" class="filter" data-filter="social" aria-pressed="false">Social</button>
-        </div>
+<section class="contact" id="contact" aria-labelledby="c-t">
+ <svg class="cbig" id="cbig" viewBox="0 0 200 200" aria-hidden="true"><text><textPath href="#ringp">LET'S MAKE SOMETHING · JASPA CREATIVE ·</textPath></text></svg>
+ <div class="wrap">
+  <h2 id="c-t">Your <span class="soft">turn.</span></h2>
+  <div class="cg">
+   <div><p>Tell us what you're launching and when. We reply within two working days with ideas, questions and a rough budget.</p><a class="mail" id="mail" href="#contact"></a></div>
+   <form id="f" novalidate>
+    <label for="o-name">Name<input id="o-name" required autocomplete="name"></label>
+    <label for="o-email">Email<input id="o-email" type="email" required autocomplete="email"></label>
+    <label class="full" for="o-need">What do you need?<select id="o-need"></select></label>
+    <label class="full" for="o-msg">Tell us more<textarea id="o-msg" rows="3"></textarea></label>
+    <div class="full"><button class="btn" type="submit">Send it</button></div>
+    <p class="msg full" id="msg" role="status"></p>
+   </form>
+  </div>
+ </div>
+</section>
+</main>
+<footer><div class="wrap"><span>© 2026 Jaspa Creative</span><span>Brand · Design · 3D · Motion · Web · Marketing</span></div></footer>
 
-        <ul class="gallery">
-          <li class="tile" data-cat="brand">
-            <div class="thumb t1"></div>
-            <h3>Brand identity project</h3>
-            <p>Logo, colour and type system. Add the client and a one-line result.</p>
-          </li>
-          <li class="tile" data-cat="motion">
-            <div class="thumb t2"></div>
-            <h3>Title sequence</h3>
-            <p>Animated opener for a film or event. Link to the video here.</p>
-          </li>
-          <li class="tile" data-cat="social">
-            <div class="thumb t3"></div>
-            <h3>Social content kit</h3>
-            <p>Templates and short-form video for a launch campaign.</p>
-          </li>
-          <li class="tile" data-cat="motion">
-            <div class="thumb t4"></div>
-            <h3>Product film</h3>
-            <p>Short product explainer. Swap in a still and a Vimeo or YouTube link.</p>
-          </li>
-          <li class="tile" data-cat="brand">
-            <div class="thumb t5"></div>
-            <h3>Packaging and print</h3>
-            <p>Labels, posters or menus built from the brand system.</p>
-          </li>
-          <li class="tile" data-cat="social">
-            <div class="thumb t6"></div>
-            <h3>Animated logo</h3>
-            <p>A logo sting for reels, ads and video intros.</p>
-          </li>
-        </ul>
-      </div>
-    </section>
+<script src="assets/content.js"></script>
+<script src="assets/lib/gsap.min.js"></script>
+<script src="assets/lib/ScrollTrigger.min.js"></script>
+<script src="assets/lib/lenis.min.js"></script>
+<script src="assets/kit.js"></script>
+<script>
+{
+const J=window.JASPA,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+$("#vm").innerHTML=[0,1].map(()=>J.services.map((s,i)=>`<span${i%2?' class="o"':""}>${K.esc(s.short)}</span>`).join("")).join("");
+$("#slot").innerHTML=J.services.map(s=>`<p>${K.esc(s.short)}</p>`).join("")+`<p>${K.esc(J.services[0].short)}</p>`;
+$("#stack").innerHTML=J.services.map((s,i)=>`<article class="card"${["design","auto","seo"].includes(s.id)?" data-fit":""}>
+ <div class="tp"><span class="tag"><i></i>${i+1} of ${J.services.length}</span><div><h3>${K.esc(s.name)}</h3><p style="margin-top:18px">${K.esc(s.line)}</p></div><ul>${s.items.map(t=>`<li>${K.esc(t)}</li>`).join("")}</ul></div>
+ <div class="m" data-view>${K.media(s)}</div></article>`).join("");
+const W=J.work;
+$("#orb").innerHTML=W.map(w=>`<figure data-view>${K.media(w)}<figcaption>${K.esc(w.t)}</figcaption></figure>`).join("");
+$("#rail").innerHTML=W.map(w=>`<figure>${K.media(w)}</figure>`).join("");
+$("#note").textContent=J.sampleNote;
+$("#sgrid").innerHTML=J.process.map(p=>`<div class="st4"><h3>${K.esc(p[0])}</h3><p>${K.esc(p[1])}</p></div>`).join("");
+$("#o-need").innerHTML=J.services.map(s=>`<option>${K.esc(s.name)}</option>`).join("")+"<option>Not sure yet</option>";
+$("#mail").textContent=J.email;
+K.form($("#f"),$("#msg"));K.autoVideos();
 
-    <!-- 5. Showreel feature -->
-    <section class="reel" aria-labelledby="reel-title">
-      <div class="wrap reel-grid">
-        <a class="reel-frame" href="#contact" aria-label="Showreel coming soon. Enquire about motion design">
-          <span class="play" aria-hidden="true"></span>
-        </a>
-        <div>
-          <h2 id="reel-title" class="section-title">Showreel</h2>
-          <p class="section-lede">A minute of recent motion work. Link the frame to your reel once it is uploaded.</p>
-          <a class="btn btn-light" href="#contact">Enquire about motion design</a>
-        </div>
-      </div>
-    </section>
+// Work wheel: items placed round a big circle below the fold.
+const figs=$$("#orb figure"),N=figs.length;
+const orb=$("#orb");const place=rot=>{const R=Math.min(innerWidth*.62,880);orb.style.top=(innerHeight*.47+R)+"px";figs.forEach((f,i)=>{const a=(i/N)*Math.PI*2+rot-Math.PI/2;f.style.transform=`translate(${Math.cos(a)*R}px,${Math.sin(a)*R}px) translate(-50%,-50%) rotate(${a+Math.PI/2}rad)`})};
+place(0);addEventListener("resize",()=>place(wr));let wr=0;
 
-    <!-- 6. Website work -->
-    <section class="websites" id="websites" aria-labelledby="websites-title">
-      <div class="wrap">
-        <div class="section-head">
-          <h2 id="websites-title" class="section-title">Websites</h2>
-          <p class="section-lede">Concept sites by type of business. Each one can link to a live demo.</p>
-        </div>
-        <ul class="site-groups">
-          <li><h3>Shops and drops</h3><p>Product pages, launches and simple online stores.</p></li>
-          <li><h3>Food and drink</h3><p>Menus, bookings and opening hours that are easy to find.</p></li>
-          <li><h3>Studios and makers</h3><p>Portfolios that let the work speak first.</p></li>
-          <li><h3>Health and fitness</h3><p>Classes, timetables and sign-ups in a few taps.</p></li>
-        </ul>
-      </div>
-    </section>
+// Slot in the seal's core: cycles through the services.
+let si=0;const slot=$("#slot"),n=J.services.length;
+if(!K.reduced)setInterval(()=>{si++;slot.style.transition="transform .7s cubic-bezier(.7,0,.2,1)";slot.style.transform=`translateY(${-si*1.3}em)`;if(si===n)setTimeout(()=>{slot.style.transition="none";si=0;slot.style.transform="translateY(0)"},750)},1900);
 
-    <!-- 7. Studio intro -->
-    <section class="studio" id="studio" aria-labelledby="studio-title">
-      <div class="wrap studio-grid">
-        <div class="studio-photo" role="img" aria-label="Studio photo placeholder"></div>
-        <div>
-          <h2 id="studio-title" class="section-title">A small studio, on purpose.</h2>
-          <p class="studio-copy">You work directly with the person doing the design. No account managers, no handoffs, and a clear quote before anything starts.</p>
-          <a class="btn btn-solid" href="#contact">Work with us</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- 8. Pricing summary -->
-    <section class="pricing" id="pricing" aria-labelledby="pricing-title">
-      <div class="wrap">
-        <div class="section-head">
-          <h2 id="pricing-title" class="section-title">Work with us</h2>
-          <p class="section-lede">Starting points for the most common jobs. Every project gets a fixed quote.</p>
-        </div>
-        <ul class="price-grid">
-          <li class="price">
-            <h3>Brand identity</h3>
-            <p class="amount">From £&#8212;</p>
-            <p>Logo, colours, type and a short guide for using them.</p>
-          </li>
-          <li class="price">
-            <h3>Motion design</h3>
-            <p class="amount">From £&#8212;</p>
-            <p>Logo animations, titles, explainers and social video.</p>
-          </li>
-          <li class="price">
-            <h3>Websites</h3>
-            <p class="amount">From £&#8212;</p>
-            <p>Design and build, with optional monthly care and updates.</p>
-          </li>
-          <li class="price">
-            <h3>Social content</h3>
-            <p class="amount">Quoted per project</p>
-            <p>Template kits and regular content for your channels.</p>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- 9. Contact: three-step process, then the form -->
-    <section class="contact" id="contact" aria-labelledby="contact-title">
-      <div class="wrap contact-grid">
-        <div>
-          <h2 id="contact-title" class="section-title">Start a project</h2>
-          <ol class="steps">
-            <li><h3>Send the details</h3><p>Tell us what you need and when.</p></li>
-            <li><h3>Get a quote</h3><p>A fixed price and timeline within two working days.</p></li>
-            <li><h3>Get started</h3><p>We book you in and start with a short kick-off call.</p></li>
-          </ol>
-        </div>
-
-        <form class="enquiry" id="enquiry" novalidate>
-          <div class="field">
-            <label for="f-name">Name</label>
-            <input id="f-name" name="name" type="text" autocomplete="name" required>
-          </div>
-          <div class="field">
-            <label for="f-email">Email</label>
-            <input id="f-email" name="email" type="email" autocomplete="email" required>
-          </div>
-          <div class="field">
-            <label for="f-biz">Business or website <span class="opt">(optional)</span></label>
-            <input id="f-biz" name="business" type="text" autocomplete="organization">
-          </div>
-          <div class="field">
-            <label for="f-service">What do you need?</label>
-            <select id="f-service" name="service">
-              <option>Brand identity</option>
-              <option>Motion design</option>
-              <option>Website</option>
-              <option>Website care plan</option>
-              <option>Social content</option>
-              <option>Not sure yet</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="f-msg">About the project</label>
-            <textarea id="f-msg" name="message" rows="5" required></textarea>
-          </div>
-          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
-          <button class="btn btn-solid" type="submit">Send enquiry</button>
-          <p class="form-note">This opens your email app with the details filled in.</p>
-        </form>
-      </div>
-    </section>
-
-    <!-- 10. Closing call to action -->
-    <section class="closer" aria-labelledby="closer-title">
-      <svg class="strata" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
-        <path fill="#E8A93A" d="M0 40 C240 0 480 80 720 40 S1200 0 1440 30 V220 H0 Z"/>
-        <path fill="#C2352B" d="M0 100 C300 70 560 130 820 100 S1260 60 1440 92 V220 H0 Z"/>
-        <path fill="#ECEEF2" d="M0 146 C260 170 600 122 900 142 S1300 170 1440 136 V220 H0 Z"/>
-        <path fill="#4E6B5C" d="M0 158 C260 182 600 134 900 154 S1300 182 1440 148 V220 H0 Z"/>
-        <path fill="#1D1B2E" d="M0 200 C320 184 640 214 960 196 S1320 180 1440 194 V220 H0 Z"/>
-      </svg>
-      <div class="closer-body">
-        <div class="wrap">
-          <h2 id="closer-title" class="closer-title">Let's make something people remember.</h2>
-          <div class="hero-actions">
-            <a class="btn btn-light" href="#contact">Start a project</a>
-            <a class="closer-email" href="mailto:hello@jaspacreative.com">hello@jaspacreative.com</a>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- 11. About and footer -->
-  <footer class="site-footer">
-    <div class="wrap footer-grid">
-      <div>
-        <p class="footer-mark">Jaspacreative</p>
-        <p class="footer-bio">An independent design and motion studio in the UK. Add a two-line bio here.</p>
-      </div>
-      <nav aria-label="Footer">
-        <ul class="footer-links">
-          <li><a href="#work">Work</a></li>
-          <li><a href="#websites">Websites</a></li>
-          <li><a href="#pricing">Pricing</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-      </nav>
-      <ul class="footer-links">
-        <li><a href="#" data-placeholder>Instagram</a></li>
-        <li><a href="#" data-placeholder>LinkedIn</a></li>
-      </ul>
-    </div>
-    <div class="wrap footer-row">
-      <p>&copy; <span id="year">2026</span> Jaspacreative</p>
-      <a href="#top">Back to top</a>
-    </div>
-  </footer>
-
-  <script src="script.js" defer></script>
+gsap.registerPlugin(ScrollTrigger);
+if(!K.reduced){
+ K.smooth();K.magnetic(".mag");
+ // "View" badge over media.
+ if(K.fine){const c=document.createElement("div");c.className="cur";c.setAttribute("aria-hidden","true");document.body.append(c);
+  const x=gsap.quickTo(c,"x",{duration:.3}),y=gsap.quickTo(c,"y",{duration:.3});addEventListener("pointermove",e=>{x(e.clientX);y(e.clientY)});
+  document.addEventListener("pointerover",e=>c.classList.toggle("on",!!e.target.closest("[data-view]")))}
+ // Entrance: seal spins in, words drop like stickers.
+ const hw=K.split($("#h1"),"words");
+ gsap.set(hw,{yPercent:120,rotate:6});gsap.set("#seal",{scale:.4,rotate:-120,autoAlpha:0});gsap.set("#stk",{scale:0});gsap.set("#lede,#acts",{autoAlpha:0,y:24});
+ gsap.timeline({defaults:{ease:"expo.out"}})
+  .to("#seal",{scale:1,rotate:0,autoAlpha:1,duration:1.8})
+  .to(hw,{yPercent:0,rotate:0,duration:1.2,stagger:.08},"<.25")
+  .to("#stk",{scale:1,rotate:-12,duration:.9,ease:"back.out(2.4)"},"-=.7")
+  .to("#lede,#acts",{autoAlpha:1,y:0,duration:1,stagger:.1},"-=.8");
+ // Ring spin and marquee both follow scroll velocity; type stretches when you scroll fast.
+ let rot=0,v=0,mx=0;const ring=$("#ring"),vm=$("#vm"),cb=$("#cbig");
+ ScrollTrigger.create({onUpdate:s=>{v=gsap.utils.clamp(-60,60,s.getVelocity()/60)}});
+ gsap.ticker.add(()=>{v*=.93;const sp=.25+Math.abs(v)*.5;rot+=sp*(v<0?-1:1);ring.style.transform=`rotate(${rot}deg)`;cb.style.transform=`rotate(${-rot*.5}deg)`;
+  mx-=1.2+Math.abs(v)*.9;const hw2=vm.scrollWidth/2;if(mx<-hw2)mx+=hw2;vm.style.transform=`translateX(${mx}px) skewX(${-v*.25}deg)`;
+  vm.style.fontStretch=(100+Math.min(Math.abs(v)*1.6,50))+"%"});
+ // Seal drifts off as the hero leaves.
+ gsap.to("#seal",{yPercent:30,scale:.85,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:true}});
+ // Headings stretch from narrow to normal width as they arrive.
+ $$(".sh h2,.wheel h2,.steps h2,.contact h2").forEach(h=>gsap.fromTo(h,{fontStretch:"50%",autoAlpha:0},{fontStretch:"100%",autoAlpha:1,duration:1.4,ease:"expo.out",scrollTrigger:{trigger:h,start:"top 85%"}}));
+ // Stacked cards: each one sinks back and dims as the next lands on it.
+ const cards=$$(".card");
+ ScrollTrigger.matchMedia({"(min-width:901px)":()=>cards.forEach((c,i)=>{if(i===cards.length-1)return;gsap.to(c,{scale:.9,"--dim":.45,ease:"none",scrollTrigger:{trigger:cards[i+1],start:"top bottom",end:"top 12%",scrub:true}})})});
+ // The work wheel turns with the page.
+ ScrollTrigger.matchMedia({"(min-width:901px)":()=>{ScrollTrigger.create({trigger:".wheel",start:"top bottom",end:"bottom top",scrub:.6,onUpdate:s=>{wr=-s.progress*Math.PI*1.4+.6;place(wr)}})}});
+ // Process stickers pop in with a spring.
+ gsap.from(".st4",{scale:0,rotate:-30,duration:1,ease:"back.out(1.8)",stagger:.12,scrollTrigger:{trigger:"#sgrid",start:"top 80%"}});
+}
+}
+</script>
 </body>
 </html>

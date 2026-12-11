@@ -1,0 +1,63 @@
+/* Shared copy for every direction: one source, so the four mockups compare like for like.
+   Sample work: made by the studio's own skills for Northfield Coffee, a fictional test brand. */
+window.JASPA = {
+  name: "Jaspa Creative",
+  email: "hello@jaspacreative.com",
+  sampleNote: "Sample work shown here was made in testing for Northfield Coffee, a fictional brand.",
+  services: [
+    { id: "brand", name: "Brand identity", short: "Identity",
+      line: "Logos, colour, type and a brand guide your whole team can follow, with every colour pairing checked for contrast.",
+      items: ["Logo and identity systems", "Brand guidelines", "Tone of voice"],
+      img: "assets/img/brand-kit.jpg", w: 1200, h: 1783, alt: "Brand guide page with palette, tints, accessible pairings and type scale" },
+    { id: "design", name: "Graphic design and print", short: "Design",
+      line: "Social templates in every placement, print files with bleed and crop marks, and illustration drawn to your brief.",
+      items: ["Social graphics", "Print-ready cards and flyers", "Illustration"],
+      img: "assets/img/social-graphics.jpg", w: 1800, h: 350, alt: "One social post template laid out in five placements" },
+    { id: "3d", name: "3D and product visuals", short: "3D",
+      line: "Photoreal product renders, clean cut-outs for shop listings, animated 3D logos and models customers can spin on your site.",
+      items: ["Product renders", "3D logo stings", "Web and AR product viewers"],
+      video: "assets/vid/blender-logo.mp4", poster: "assets/vid/blender-logo.jpg", w: 960, h: 540, alt: "Animated 3D logo sting" },
+    { id: "motion", name: "Motion graphics and video", short: "Motion",
+      line: "Promos, explainers and captioned shorts, cut for each platform, with voice-over and sound mixed to the right loudness.",
+      items: ["Promos and ads", "Data explainers", "Shorts, captions and voice-over"],
+      video: "assets/vid/hyperframes-promo.mp4", poster: "assets/vid/hyperframes-promo.jpg", w: 1080, h: 1920, alt: "Vertical promo video" },
+    { id: "web", name: "Websites", short: "Web",
+      line: "Fast, accessible websites, designed, built, tested and hosted, with a contact form that actually reaches you.",
+      items: ["Design and build", "Speed and accessibility checks", "Hosting and forms"],
+      img: "assets/img/site.jpg", w: 1100, h: 688, alt: "Website home page with headline and product render" },
+    { id: "seo", name: "SEO and local search", short: "SEO",
+      line: "Technical audits, local listings that agree with each other, and a fix list ranked by what moves rankings first.",
+      items: ["Technical SEO audits", "Local SEO and listings", "Schema and site health"],
+      img: "assets/img/seo-audit.jpg", w: 1680, h: 1245, alt: "SEO audit table and local SEO scorecard" },
+    { id: "ads", name: "Ads and reporting", short: "Ads",
+      line: "Search and social campaigns built for your sign-off before a penny is spent, and a monthly report in plain English.",
+      items: ["Google and Meta ads", "Budget planning", "Monthly performance reports"],
+      img: "assets/img/report.jpg", w: 700, h: 991, alt: "Monthly performance report with KPIs and a revenue chart" },
+    { id: "email", name: "Email and social", short: "Email",
+      line: "Launch emails that render on every phone and inbox, and a content calendar that drops straight into your scheduler.",
+      items: ["Email campaigns", "Social calendars", "Scheduling"],
+      img: "assets/img/email-marketing.jpg", w: 1165, h: 1230, alt: "Launch email on desktop and mobile" },
+    { id: "auto", name: "Automation", short: "Automation",
+      line: "Website leads go straight into your CRM, your team gets a ping and the customer gets a reply, without anyone copying and pasting.",
+      items: ["Lead intake", "CRM and Slack alerts", "Weekly reports on autopilot"],
+      img: "assets/img/n8n-workflows.jpg", w: 1640, h: 797, alt: "Lead intake workflow from form to CRM, Slack and auto-reply" }
+  ],
+  work: [
+    { t: "3D product render", s: "3D", img: "assets/img/mug.jpg", w: 800, h: 800 },
+    { t: "Vertical promo", s: "Motion", video: "assets/vid/hyperframes-promo.mp4", poster: "assets/vid/hyperframes-promo.jpg", w: 1080, h: 1920 },
+    { t: "Website with 3D viewer", s: "Web", img: "assets/img/site.jpg", w: 1100, h: 688 },
+    { t: "Square feed promo", s: "Motion", video: "assets/vid/remotion-square.mp4", poster: "assets/vid/remotion-square.jpg", w: 1080, h: 1080 },
+    { t: "Instagram portrait", s: "Design", img: "assets/img/social.jpg", w: 640, h: 800 },
+    { t: "Captioned short", s: "Motion", video: "assets/vid/short.mp4", poster: "assets/vid/short.jpg", w: 1080, h: 1920 },
+    { t: "Illustration styles", s: "Design", img: "assets/img/illustration.jpg", w: 1800, h: 410 },
+    { t: "Data explainer", s: "Motion", video: "assets/vid/manim-explainer.mp4", poster: "assets/vid/manim-explainer.jpg", w: 1280, h: 720 },
+    { t: "Business card, print-ready", s: "Print", img: "assets/img/print-ready.jpg", w: 929, h: 669 },
+    { t: "Monthly report", s: "Reporting", img: "assets/img/report.jpg", w: 700, h: 991 }
+  ],
+  process: [
+    ["Listen", "A short call about the business, the customer and what has to change."],
+    ["Shape", "Two or three directions to react to, like this page, before anything is built."],
+    ["Make", "Design, motion and build in one studio, checked against your brand at every step."],
+    ["Launch", "Tested, measured and handed over, with a plan for what to do next."]
+  ]
+};
