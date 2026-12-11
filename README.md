@@ -25,3 +25,9 @@ Import the repository at vercel.com (Framework Preset: **Other**, no build comma
 - Confirm `hello@jaspacreative.com` in `assets/content.js` is the real inbox. The form opens the visitor's email app; add a form service or a Vercel function to receive enquiries directly.
 - Replace the Northfield Coffee samples with real client work.
 - Add Instagram and LinkedIn links, a privacy page, and analytics if wanted.
+
+## Credits
+
+- Motion reel stills, the Laser Grid Reveal clip and the 3D product still in `assets/img/jason/` and `assets/vid/laser-grid.mp4`: Jason (Phillips Digital). Used with permission for this site.
+- Showreel: embedded from Vimeo (video 1251326157). It loads only when a visitor presses "Watch the showreel".
+- Other samples: made in testing for Northfield Coffee, a fictional brand. Replace with client work before launch.

@@ -83,6 +83,31 @@ p{margin:0}
 .card .m img,.card .m video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .card[data-fit] .m img{object-fit:contain}
 .card .m img[src*="brand-kit"],.card .m img[src*="report"],.card .m img[src*="email"]{object-position:top}
+/* showreel player */
+.play{display:inline-flex;align-items:center;gap:12px}
+.play i{width:34px;height:34px;border-radius:50%;background:var(--gilt);display:grid;place-items:center;flex:none}
+.play i::before{content:"";margin-left:3px;border-left:11px solid var(--ink);border-top:7px solid transparent;border-bottom:7px solid transparent}
+.reel .play{color:var(--bg);border:1.5px solid rgb(244 241 234/.4);border-radius:999px;padding:7px 20px 7px 7px;font-weight:600;background:none;font-size:16px;cursor:pointer}
+.reel .play:hover{border-color:var(--gilt)}
+dialog.sr{border:0;padding:0;background:transparent;width:min(92vw,1400px);max-width:none;max-height:none}
+dialog.sr::backdrop{background:rgb(10 10 9/.92)}
+dialog.sr .fr{aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:#000}
+dialog.sr iframe{width:100%;height:100%;border:0;display:block}
+dialog.sr .x{position:fixed;top:18px;right:18px;width:52px;height:52px;border-radius:50%;border:0;background:var(--bg);color:var(--ink);font:600 26px/1 Inter;cursor:pointer}
+/* motion reel: pinned sideways scroll */
+.reel{background:var(--ink);color:var(--bg);position:relative}
+.reel .st{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:5vh}
+.reel .t{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:18px}
+.reel h2{font-size:clamp(48px,7.6vw,128px)}
+.reel .t p{max-width:36ch;opacity:.8}
+.reel .t b{color:var(--gilt);font-weight:600}
+.track{display:flex;gap:2.4vw;padding:0 max(4vw,16px);will-change:transform;width:max-content}
+.track figure{margin:0;flex:none;height:56vh;position:relative;border-radius:22px;overflow:hidden;background:#000}
+.track figure img,.track figure video{height:100%;width:auto;display:block;transform:scale(1.12);will-change:transform}
+.track figcaption{position:absolute;left:14px;bottom:14px;display:flex;gap:8px;align-items:center;font-size:13px;font-weight:600}
+.track figcaption span{background:var(--bg);color:var(--ink);padding:4px 11px;border-radius:999px}
+.track figcaption i{font-style:normal;background:rgb(22 21 18/.75);color:var(--bg);padding:4px 11px;border-radius:999px}
+.reel .count{display:block;margin-top:8px;font:800 clamp(16px,1.4vw,22px) Anybody;font-stretch:120%;color:var(--gilt)}
 /* wheel */
 .wheel{height:300vh;position:relative}
 .wheel .st{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;grid-template-rows:auto 1fr}
@@ -125,6 +150,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
  .hero{grid-template-columns:1fr;padding-top:96px}.seal{width:min(86vw,460px);order:-1}
  .pill a:not(.go){display:none}
  .card{grid-template-columns:1fr;position:relative;top:auto;min-height:0}.card .m{min-height:240px}
+ .reel .st{position:relative;height:auto;padding:12vh 0 10vh}.track{width:auto;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.track figure{height:auto;width:82vw;aspect-ratio:16/10;scroll-snap-align:center}.track figure img,.track figure video{width:100%;height:100%;object-fit:cover;transform:none!important}
  .wheel{height:auto}.wheel .st{position:relative;height:auto;padding-bottom:8vh}.orb{display:none}
  .rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:24px max(4vw,16px) 8px}.rail figure{flex:none;width:62vw;scroll-snap-align:start;margin:0;border-radius:18px;overflow:hidden;box-shadow:0 0 0 1.5px var(--ink)}.rail img,.rail video{width:100%;aspect-ratio:4/5;object-fit:cover}
  .sgrid{grid-template-columns:1fr 1fr}.cg,form{grid-template-columns:1fr}
@@ -138,7 +164,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><path id="ringp" d="M100 100 m-68 0 a68 68 0 1 1 136 0 a68 68 0 1 1 -136 0"/></defs></svg>
 <header class="nav"><div class="wrap">
  <a class="logo" href="#top" aria-label="Jaspa Creative, home"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="96" fill="#161512"/><text x="100" y="140" text-anchor="middle" font-family="Cormorant Garamond,serif" font-style="italic" font-size="120" fill="#B08D57">J</text></svg>Jaspa</a>
- <nav class="pill" aria-label="Main"><a href="#services">Services</a><a href="#work">Work</a><a href="#process">Process</a><a class="go" href="#contact">Start a project</a></nav>
+ <nav class="pill" aria-label="Main"><a href="#services">Services</a><a href="#reel">Reel</a><a href="#work">Work</a><a href="#process">Process</a><a class="go" href="#contact">Start a project</a></nav>
 </div></header>
 
 <main id="main">
@@ -146,7 +172,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
  <div>
   <h1 id="h1">Brands people can't <span class="soft">scroll past.</span></h1>
   <p class="lede" id="lede">Jaspa Creative makes identities, graphics, 3D, motion, websites and campaigns for businesses that want to be noticed and remembered.</p>
-  <div class="acts" id="acts"><a class="btn mag" href="#contact">Start a project</a><a class="btn line mag" href="#services">See what we do</a></div>
+  <div class="acts" id="acts"><a class="btn mag" href="#contact">Start a project</a><button class="btn line mag play" type="button" data-reel><i aria-hidden="true"></i>Watch the showreel</button></div>
  </div>
  <div class="seal" id="seal" aria-hidden="true">
   <svg viewBox="0 0 200 200"><g class="ring" id="ring"><text><textPath href="#ringp">JASPA CREATIVE · STUDIO · MMXXVI ·</textPath></text></g></svg>
@@ -160,6 +186,13 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
 <section class="svc wrap" id="services" aria-labelledby="s-t">
  <div class="sh"><h2 id="s-t">What we <span class="soft">make.</span></h2><p>Nine services that share one studio, one standard and one brand file, so everything you put out looks like it came from the same place.</p></div>
  <div class="stack" id="stack"></div>
+</section>
+
+<section class="reel" id="reel" aria-labelledby="r-t">
+ <div class="st">
+  <div class="t wrap"><h2 id="r-t">The <span class="soft">reel.</span></h2><p>Frames from recent motion and 3D work by <b>Jason</b>.<span class="count" id="rc"></span></p><button class="play" type="button" data-reel><i aria-hidden="true"></i>Watch the showreel</button></div>
+  <div class="track" id="track" aria-label="Motion reel, scroll sideways"></div>
+ </div>
 </section>
 
 <section class="wheel" id="work" aria-labelledby="w-t">
@@ -193,6 +226,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
  </div>
 </section>
 </main>
+<dialog class="sr" id="sr" aria-label="Jaspa Creative showreel"><div class="fr" id="srf"></div><button class="x" type="button" id="srx" aria-label="Close showreel">×</button></dialog>
 <footer><div class="wrap"><span>© 2026 Jaspa Creative</span><span>Brand · Design · 3D · Motion · Web · Marketing</span></div></footer>
 
 <script src="assets/content.js"></script>
@@ -208,6 +242,14 @@ $("#slot").innerHTML=J.services.map(s=>`<p>${K.esc(s.short)}</p>`).join("")+`<p>
 $("#stack").innerHTML=J.services.map((s,i)=>`<article class="card"${["design","auto","seo"].includes(s.id)?" data-fit":""}>
  <div class="tp"><span class="tag"><i></i>${i+1} of ${J.services.length}</span><div><h3>${K.esc(s.name)}</h3><p style="margin-top:18px">${K.esc(s.line)}</p></div><ul>${s.items.map(t=>`<li>${K.esc(t)}</li>`).join("")}</ul></div>
  <div class="m" data-view>${K.media(s)}</div></article>`).join("");
+$("#track").innerHTML=J.reel.map(w=>`<figure data-view>${K.media(w)}<figcaption><span>${K.esc(w.t)}</span><i>${K.esc(w.s)}</i></figcaption></figure>`).join("");
+$("#rc").textContent=String(J.reel.length).padStart(2,"0")+" pieces";
+// Showreel: Vimeo loads only when someone asks for it.
+const sr=$("#sr"),srf=$("#srf");
+$$("[data-reel]").forEach(b=>b.addEventListener("click",()=>{srf.innerHTML='<iframe src="https://player.vimeo.com/video/1251326157?autoplay=1&title=0&byline=0&portrait=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="Jaspa Creative showreel"></iframe>';sr.showModal()}));
+$("#srx").addEventListener("click",()=>sr.close());
+sr.addEventListener("click",e=>{if(e.target===sr)sr.close()});
+sr.addEventListener("close",()=>{srf.innerHTML=""});
 const W=J.work;
 $("#orb").innerHTML=W.map(w=>`<figure data-view>${K.media(w)}<figcaption>${K.esc(w.t)}</figcaption></figure>`).join("");
 $("#rail").innerHTML=W.map(w=>`<figure>${K.media(w)}</figure>`).join("");
@@ -254,6 +296,14 @@ if(!K.reduced){
  // Stacked cards: each one sinks back and dims as the next lands on it.
  const cards=$$(".card");
  ScrollTrigger.matchMedia({"(min-width:901px)":()=>cards.forEach((c,i)=>{if(i===cards.length-1)return;gsap.to(c,{scale:.9,"--dim":.45,ease:"none",scrollTrigger:{trigger:cards[i+1],start:"top bottom",end:"top 12%",scrub:true}})})});
+ // Reel: the section pins and the strip slides sideways; each frame drifts inside its own window.
+ ScrollTrigger.matchMedia({"(min-width:901px)":()=>{
+  const tr=$("#track"),reel=$("#reel"),dist=()=>Math.max(0,tr.scrollWidth-innerWidth),size=()=>{reel.style.height=`calc(100svh + ${dist()}px)`};
+  size();
+  const tl=gsap.timeline({scrollTrigger:{trigger:reel,start:"top top",end:()=>"+="+dist(),scrub:.8,invalidateOnRefresh:true,onRefreshInit:size}});
+  tl.to(tr,{x:()=>-dist(),ease:"none"},0);
+  $$("#track figure img,#track figure video").forEach(m=>tl.fromTo(m,{xPercent:-5},{xPercent:5,ease:"none"},0));
+  return()=>{reel.style.height=""}}});
  // The work wheel turns with the page.
  ScrollTrigger.matchMedia({"(min-width:901px)":()=>{ScrollTrigger.create({trigger:".wheel",start:"top bottom",end:"bottom top",scrub:.6,onUpdate:s=>{wr=-s.progress*Math.PI*1.4+.6;place(wr)}})}});
  // Process stickers pop in with a spring.
