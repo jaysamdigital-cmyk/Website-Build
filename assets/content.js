@@ -7,15 +7,18 @@ window.JASPA = {
   reel: [
     { t: "Laser grid reveal", s: "Motion", video: "assets/vid/laser-grid.mp4", poster: "assets/vid/laser-grid.jpg", w: 864, h: 1080, alt: "Logo revealed by a sweeping laser grid" },
     { t: "Grillz", s: "3D character", img: "assets/img/jason/grillz.jpg", w: 1600, h: 911, alt: "Glossy blue 3D face with gold grillz" },
+    { t: "Pixel sneaker", s: "Motion design", img: "assets/img/jason/sneaker.jpg", w: 1600, h: 911, alt: "Pixel-art high-top sneaker poster in lime and charcoal" },
+    { t: "KINGZ", s: "Title sequence", img: "assets/img/jason/kingz.jpg", w: 1600, h: 911, alt: "Stone statue with yellow dripping KINGZ lettering" },
+    { t: "Nightwire", s: "HUD and compositing", img: "assets/img/jason/nightwire.jpg", w: 1600, h: 911, alt: "Aerial city shot with a blue heads-up display overlay" },
+    { t: "Profile", s: "3D character", img: "assets/img/jason/profile.jpg", w: 1600, h: 911, alt: "Glossy blue 3D head in profile against magenta" },
+    { t: "Coming for the Kingz", s: "Glitch titles", img: "assets/img/jason/kingz-glitch.jpg", w: 1600, h: 911, alt: "RGB glitch title card reading Coming" },
     { t: "Samurai intro", s: "3D animation", img: "assets/img/jason/samurai.jpg", w: 1600, h: 911, alt: "Armoured robot samurai with lime neon edges" },
     { t: "Graffiti wall", s: "3D motion", img: "assets/img/jason/graffiti.jpg", w: 1600, h: 911, alt: "Graffiti piece bursting out of a brick wall" },
     { t: "Studio explainer", s: "2D animation", img: "assets/img/jason/studio.jpg", w: 1600, h: 897, alt: "Flat red illustration of an animator keyframing a cube" },
     { t: "Code corridor", s: "3D scene", img: "assets/img/jason/matrix.jpg", w: 1600, h: 900, alt: "Green digital corridor with a figure under a beam of light" },
     { t: "Liquid glass", s: "3D motion", img: "assets/img/jason/glass.jpg", w: 1600, h: 897, alt: "Violet glass form against lime green" },
     { t: "Night train", s: "Music video", img: "assets/img/jason/train.jpg", w: 1600, h: 911, alt: "Train speeding past a graffiti wall" },
-    { t: "Marble and red", s: "3D still", img: "assets/img/jason/marble.jpg", w: 1600, h: 900, alt: "Marble face under glossy red sculpted forms" },
-    { t: "Static", s: "3D loop", img: "assets/img/jason/tv.jpg", w: 1600, h: 900, alt: "Old television full of green static" },
-    { t: "Pixel titles", s: "Kinetic type", img: "assets/img/jason/pixel-type.jpg", w: 1600, h: 897, alt: "Yellow pixel lettering on black" }
+    { t: "Marble and red", s: "3D still", img: "assets/img/jason/marble.jpg", w: 1600, h: 900, alt: "Marble face under glossy red sculpted forms" }
   ],
   services: [
     { id: "brand", name: "Brand identity", short: "Identity",

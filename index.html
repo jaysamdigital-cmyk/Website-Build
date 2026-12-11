@@ -255,7 +255,7 @@ $$("[data-reel]").forEach(b=>b.addEventListener("click",()=>{srf.innerHTML='<ifr
 $("#srx").addEventListener("click",()=>sr.close());
 sr.addEventListener("click",e=>{if(e.target===sr)sr.close()});
 sr.addEventListener("close",()=>{srf.innerHTML=""});
-const FILM=["samurai", "grillz", "graffiti", "studio", "matrix", "glass", "gold-case", "train", "marble", "hand", "tv", "pixel-type"];
+const FILM=["samurai","sneaker","grillz","kingz","graffiti","nightwire","studio","profile","matrix","glass","kingz-glitch","gold-case","train","marble","hand"];
 $("#film").innerHTML=[0,1].map(()=>FILM.map(n=>`<img src="assets/img/jason/sm/${n}.jpg" alt="" loading="lazy" decoding="async">`).join("")).join("");
 const W=J.work;
 $("#orb").innerHTML=W.map(w=>`<figure data-view>${K.media(w)}<figcaption>${K.esc(w.t)}</figcaption></figure>`).join("");
