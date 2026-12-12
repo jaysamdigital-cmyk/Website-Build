@@ -268,8 +268,9 @@
   let ticking = false;
   const onScroll = () => {
     const y = window.scrollY;
-    top.classList.toggle("scrolled", y > 40);
-    top.classList.toggle("hide", y > lastY && y > 400 && !top.classList.contains("open"));
+    const heroEl = document.querySelector(".hero");
+    top.classList.toggle("scrolled", y > (heroEl ? heroEl.offsetHeight - window.innerHeight - 20 : 40));
+    top.classList.toggle("hide", y > lastY && y > (heroEl ? heroEl.offsetHeight - window.innerHeight : 400) && !top.classList.contains("open"));
     lastY = y;
     if (!reduce.matches) {
       const vh = window.innerHeight;
@@ -286,44 +287,107 @@
   window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   onScroll();
 
-  /* ---------- dreamlike hero: floating dust motes and a gentle mouse parallax ---------- */
+  /* ---------- living hero: three stages of one island ----------
+     1. bare tree (base photo)   2. the pointer paints it back into leaf (see "the reveal" below)
+     3. scrolling through the pinned hero makes the island burst into blossom, with falling petals.
+     One particle canvas carries light motes, pollen thrown off by the pointer, and petals. */
   const hero = $(".hero");
   const scene = $("#hero-scene");
   const canvas = $("#motes");
   const ctx = canvas.getContext("2d");
-  let motes = [], heroVisible = true, W = 0, H = 0, dpr = 1;
+  const bloomImg = $("#bloom-layer");
+  const hint = $("#hero-hint");
+  const PETALS = ["#F7B6CF", "#F49AC1", "#FBD3E0", "#FFFFFF", "#F28DB5"];
+  let motes = [], sparks = [], petals = [], heroVisible = true, W = 0, H = 0, dpr = 1;
+  let bloomTarget = 0, bloom = 0, flash = 0, hiRes = false;
+  const rnd = (a, b) => a + Math.random() * (b - a);
   const resize = () => {
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     W = canvas.clientWidth; H = canvas.clientHeight;
     canvas.width = W * dpr; canvas.height = H * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const n = Math.round(Math.min(90, W * H / 14000));
+    const n = Math.round(Math.min(70, W * H / 18000));
     motes = Array.from({ length: n }, () => ({
-      x: Math.random() * W, y: Math.random() * H,
-      r: Math.random() * 1.8 + 0.4, vx: (Math.random() - 0.3) * 0.12, vy: -(Math.random() * 0.18 + 0.04),
-      a: Math.random() * 0.5 + 0.2, t: Math.random() * Math.PI * 2
+      x: Math.random() * W, y: Math.random() * H, r: rnd(.4, 1.8), vx: rnd(-.04, .1), vy: -rnd(.04, .2), a: rnd(.25, .7), t: rnd(0, 6.28)
     }));
+  };
+  const petal = (x, y, burst) => ({
+    x, y, s: rnd(3, 7.5), rot: rnd(0, 6.28), vr: rnd(-.05, .05), t: rnd(0, 6.28), c: PETALS[(Math.random() * PETALS.length) | 0],
+    vx: burst ? rnd(-2.2, 2.2) : rnd(.2, .9), vy: burst ? rnd(-2.6, -.4) : rnd(.5, 1.3), life: 1
+  });
+  // pollen (or petals, once in bloom) thrown off where the pointer paints
+  const emitAt = (cx, cy) => {
+    if (reduce.matches || sparks.length > 160) return;
+    const r = canvas.getBoundingClientRect();
+    const x = cx - r.left, y = cy - r.top;
+    if (bloom > .45) { if (petals.length < 220) petals.push(petal(x, y, true)); return; }
+    for (let i = 0; i < 2; i++) sparks.push({ x: x + rnd(-14, 14), y: y + rnd(-14, 14), vx: rnd(-.5, .5), vy: -rnd(.3, 1.2), r: rnd(.8, 2.2), life: 1, d: rnd(.008, .018), g: Math.random() < .6 });
   };
   const draw = () => {
     ctx.clearRect(0, 0, W, H);
+    // light motes drifting up
     for (const m of motes) {
-      m.t += 0.01; m.x += m.vx + Math.sin(m.t) * 0.08; m.y += m.vy;
+      m.t += .01; m.x += m.vx + Math.sin(m.t) * .08; m.y += m.vy;
       if (m.y < -10) { m.y = H + 10; m.x = Math.random() * W; }
       if (m.x > W + 10) m.x = -10;
+      const al = m.a * (.55 + .45 * Math.sin(m.t * 2));
       const g = ctx.createRadialGradient(m.x, m.y, 0, m.x, m.y, m.r * 4);
-      g.addColorStop(0, `rgba(255,214,160,${m.a * (0.6 + 0.4 * Math.sin(m.t * 2))})`);
-      g.addColorStop(1, "rgba(255,180,110,0)");
-      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(m.x, m.y, m.r * 4, 0, Math.PI * 2); ctx.fill();
+      g.addColorStop(0, `rgba(255,250,232,${al})`); g.addColorStop(1, "rgba(255,240,210,0)");
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(m.x, m.y, m.r * 4, 0, 6.283); ctx.fill();
+    }
+    // pollen from the pointer: a quick glow that rises and fades
+    for (let i = sparks.length - 1; i >= 0; i--) {
+      const p = sparks[i]; p.life -= p.d; p.x += p.vx; p.y += p.vy; p.vy *= .985;
+      if (p.life <= 0) { sparks.splice(i, 1); continue; }
+      const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 5);
+      g.addColorStop(0, p.g ? `rgba(214,255,150,${p.life})` : `rgba(255,248,214,${p.life})`); g.addColorStop(1, "rgba(200,255,160,0)");
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 5, 0, 6.283); ctx.fill();
+    }
+    // petals: more of them the further the island has bloomed
+    const want = Math.round(bloom * Math.min(90, W / 14));
+    let ambient = 0; for (const p of petals) if (!p.burst) ambient++;
+    if (ambient < want && Math.random() < .5) { const p = petal(rnd(-60, W * .9), -12, false); petals.push(p); }
+    for (let i = petals.length - 1; i >= 0; i--) {
+      const p = petals[i];
+      p.t += .03; p.rot += p.vr; p.vy = Math.min(p.vy + .03, 1.6); p.vx += (Math.sin(p.t) * .06 + .25 - p.vx) * .04;
+      p.x += p.vx; p.y += p.vy;
+      if (p.y > H + 20 || p.x > W + 20 || p.x < -80) { petals.splice(i, 1); continue; }
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.scale(1, .55 + .45 * Math.abs(Math.sin(p.t)));
+      ctx.globalAlpha = .9; ctx.fillStyle = p.c;
+      ctx.beginPath(); ctx.ellipse(0, 0, p.s, p.s * .62, 0, 0, 6.283); ctx.fill(); ctx.restore();
     }
   };
+  // scroll through the pinned hero sets how far the bloom has spread
+  const heroScroll = () => {
+    const r = hero.getBoundingClientRect();
+    const room = Math.max(1, r.height - window.innerHeight);
+    const p = Math.min(1, Math.max(0, -r.top / room));
+    const e = Math.min(1, Math.max(0, (p - .08) / .62));
+    bloomTarget = e * e * (3 - 2 * e);
+    hero.style.setProperty("--lift", Math.max(0, (p - .75) / .25).toFixed(3));
+    hint.classList.toggle("gone", p > .04);
+    if (p > 0 && !hiRes && window.innerWidth > 1100) { hiRes = true; bloomImg.src = bloomImg.dataset.full; }
+  };
+  const paint = () => {
+    bloom += (bloomTarget - bloom) * .08;
+    if (Math.abs(bloomTarget - bloom) < .0005) bloom = bloomTarget;
+    flash = Math.max(0, 1 - Math.abs(bloom - .35) / .25);
+    scene.style.setProperty("--bloom", bloom.toFixed(4));
+    scene.style.setProperty("--flash", flash.toFixed(3));
+  };
   new IntersectionObserver(([en]) => { heroVisible = en.isIntersecting; }).observe(hero);
-  const loop = () => { if (heroVisible && !reduce.matches) draw(); requestAnimationFrame(loop); };
-  if (!reduce.matches) {
+  const loop = () => { if (heroVisible) { paint(); draw(); } requestAnimationFrame(loop); };
+  if (reduce.matches) {
+    // calm version: no pinning or particles; the island is shown in leaf
+    hero.classList.add("still");
+    const base = $(".scene-img"); base.srcset = "assets/hero/leaf-1280.webp 1280w, assets/hero/leaf.webp 1672w"; base.src = "assets/hero/leaf.webp";
+  } else {
     resize(); window.addEventListener("resize", resize); requestAnimationFrame(loop);
+    window.addEventListener("scroll", heroScroll, { passive: true }); window.addEventListener("resize", heroScroll); heroScroll();
     hero.addEventListener("pointermove", (e) => {
       const r = hero.getBoundingClientRect();
-      scene.style.setProperty("--px", `${(((e.clientX - r.left) / r.width) - 0.5) * -18}px`);
-      scene.style.setProperty("--py", `${(((e.clientY - r.top) / r.height) - 0.5) * -12}px`);
+      scene.style.setProperty("--px", `${(((e.clientX - r.left) / r.width) - 0.5) * -22}px`);
+      scene.style.setProperty("--py", `${(((e.clientY - Math.max(r.top, 0)) / window.innerHeight) - 0.5) * -14}px`);
     });
     hero.addEventListener("pointerleave", () => { scene.style.setProperty("--px", "0px"); scene.style.setProperty("--py", "0px"); });
   }
@@ -337,14 +401,14 @@
     if (!media || !canvas) return;
     const ctx = canvas.getContext("2d");
     const img = media.querySelector("img");
-    const IW = 1536, IH = 864, MS = 4, STEP = 18;         // mask at a quarter size; a blob every 18 image px
+    const IW = 1672, IH = 941, MS = 4, STEP = 18;         // mask at a quarter size; a blob every 18 image px
     const calm = () => reduce.matches;
     const rand = (a, b) => a + Math.random() * (b - a);
     const OPEN = 600, HOLD = 2600, CLOSE = 1600;          // ms to swell open, stay, then shrink away
 
     const life = new Image();
     life.decoding = "async";
-    life.src = window.innerWidth > 900 ? "assets/hero/island-vivid.webp" : "assets/hero/island-vivid-1280.webp";
+    life.src = window.innerWidth > 900 ? "assets/hero/leaf.webp" : "assets/hero/leaf-1280.webp";
 
     const mask = document.createElement("canvas");
     mask.width = IW / MS; mask.height = IH / MS;
@@ -433,8 +497,8 @@
       return [(e.clientX - r.left) / r.width * IW, (e.clientY - r.top) / r.height * IH];
     };
     const hero = $(".hero");
-    hero.addEventListener("pointermove", (e) => { if (e.pointerType === "mouse" || e.pressure > 0) { const [x, y] = toImage(e); trail(x, y, performance.now()); } });
-    hero.addEventListener("pointerdown", (e) => { if (e.pointerType !== "mouse") { last = null; const [x, y] = toImage(e); blob(x, y, performance.now(), 1.5); } });
+    hero.addEventListener("pointermove", (e) => { if (e.pointerType === "mouse" || e.pressure > 0) { const [x, y] = toImage(e); trail(x, y, performance.now()); emitAt(e.clientX, e.clientY); } });
+    hero.addEventListener("pointerdown", (e) => { if (e.pointerType !== "mouse") { last = null; const [x, y] = toImage(e); blob(x, y, performance.now(), 1.5); for (let i = 0; i < 6; i++) emitAt(e.clientX, e.clientY); } });
     hero.addEventListener("pointerleave", () => { last = null; });
 
     let heroOn = true;
@@ -444,7 +508,7 @@
     // on arrival, one soft sweep across the island so visitors see the scene reacts
     const intro = () => {
       if (calm()) return;
-      const pts = [[470, 420], [580, 380], [690, 330], [780, 300], [880, 340], [990, 390], [1090, 430]];
+      const pts = [[430, 320], [520, 230], [620, 160], [740, 110], [860, 90], [980, 120], [1090, 180], [1190, 250], [1270, 320]];
       let i = 0; last = null;
       const step = () => {
         if (i >= pts.length) { last = null; return; }
