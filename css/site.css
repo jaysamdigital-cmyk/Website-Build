@@ -359,14 +359,15 @@ dialog.showreel::backdrop { background: rgba(12,6,3,.9); backdrop-filter: blur(6
 .hero-frame { position: sticky; top: 10px; height: calc(100svh - 20px); min-height: 0; background: #9CC3EA; }
 .hero.still { height: auto; }
 .hero.still .hero-frame { position: relative; top: 0; }
-.scene-media { animation: push 40s ease-in-out infinite alternate, float 11s ease-in-out infinite alternate; }
+.scene-media { animation: push2 40s ease-in-out infinite alternate, float 11s ease-in-out infinite alternate; }
+@keyframes push2 { from { transform: scale(1); } to { transform: scale(1.045) translate3d(-.5%, -.6%, 0); } }
 @keyframes float { from { translate: 0 -0.6%; } to { translate: 0 0.6%; } }
 /* stage 3: blossom spreads out from the canopy through a soft-edged circle */
 .bloom-layer { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; pointer-events: none;
   --r: calc(var(--bloom, 0) * 150%);
   -webkit-mask-image: radial-gradient(circle at 50% 26%, #000 calc(var(--r) - 14%), transparent var(--r));
           mask-image: radial-gradient(circle at 50% 26%, #000 calc(var(--r) - 14%), transparent var(--r));
-  transform: scale(calc(1.08 - var(--bloom, 0) * .08)); transform-origin: 50% 26%; }
+  transform: scale(calc(1.03 - var(--bloom, 0) * .03)); transform-origin: 50% 26%; }
 .bloom-flash { position: absolute; left: 50%; top: 26%; width: 120vmax; height: 120vmax; translate: -50% -50%; pointer-events: none; mix-blend-mode: screen;
   background: radial-gradient(closest-side, rgba(255,236,246,.85), rgba(255,200,226,.35) 30%, transparent 62%); opacity: var(--flash, 0); scale: calc(.4 + var(--bloom, 0)); }
 /* the photo's own sun sits top-left: glow and slow god rays from there */

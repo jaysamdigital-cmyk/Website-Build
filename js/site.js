@@ -366,7 +366,7 @@
     bloomTarget = e * e * (3 - 2 * e);
     hero.style.setProperty("--lift", Math.max(0, (p - .75) / .25).toFixed(3));
     hint.classList.toggle("gone", p > .04);
-    if (p > 0 && !hiRes && window.innerWidth > 1100) { hiRes = true; bloomImg.src = bloomImg.dataset.full; }
+    if (p > 0 && !hiRes && window.innerWidth * (window.devicePixelRatio || 1) > 1280) { hiRes = true; bloomImg.src = bloomImg.dataset.full; }
   };
   const paint = () => {
     bloom += (bloomTarget - bloom) * .08;
@@ -408,7 +408,7 @@
 
     const life = new Image();
     life.decoding = "async";
-    life.src = window.innerWidth > 900 ? "assets/hero/leaf.webp" : "assets/hero/leaf-1280.webp";
+    life.src = window.innerWidth * (window.devicePixelRatio || 1) > 1280 ? "assets/hero/leaf.webp" : "assets/hero/leaf-1280.webp";
 
     const mask = document.createElement("canvas");
     mask.width = IW / MS; mask.height = IH / MS;
@@ -417,11 +417,11 @@
     let dpr = 1, cw = 0, ch = 0, dirty = true;
     const layout = () => {
       const frame = media.parentElement.getBoundingClientRect();
-      const W = frame.width * 1.06, H = frame.height * 1.06;
+      const W = frame.width * 1.03, H = frame.height * 1.03;
       const mw = Math.max(W, H * IW / IH), mh = mw * IH / IW;
       const ox = window.innerWidth < 760 ? 0.52 : 0.5;
       Object.assign(media.style, { width: `${mw}px`, height: `${mh}px`, left: `${(frame.width - mw) * ox}px`, top: `${(frame.height - mh) * 0.55}px` });
-      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
       cw = canvas.width = Math.round(mw * dpr); ch = canvas.height = Math.round(mh * dpr);
       dirty = true;
     };
