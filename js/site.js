@@ -296,16 +296,17 @@
     const hero = $(".hero"), scene = $("#hero-scene"), isle = $("#isle"), hint = $("#hero-hint");
     const base = isle && isle.querySelector(".isle-img");
     if (!hero || !isle) return;
-    const N = 2000, MR = 640, K = MR / N;                 // paint masks at 640 px for the 2000 px frame
-    const big = () => Math.min(window.innerHeight, window.innerWidth * 1.3) * Math.min(window.devicePixelRatio || 1, 2) > 1300;
-    const src = (n) => `assets/hero/${n}-${big() ? 2000 : 1200}.webp`;
-    if (reduce.matches) { hero.classList.add("still"); base.srcset = "assets/hero/life-1200.webp 1200w, assets/hero/life-2000.webp 2000w"; base.src = src("life"); return; }
+    const N = 2000, MR = 1000, K = MR / N;                // paint masks at 1000 px for the 2000 px frame
+    const need = () => Math.min(window.innerHeight, window.innerWidth * 1.3) * Math.min(window.devicePixelRatio || 1, 2);
+    const src = (n) => `assets/hero/${n}-${need() > 2000 ? 3000 : need() > 1150 ? 2000 : 1200}.webp`;
+    if (reduce.matches) { hero.classList.add("still"); base.srcset = "assets/hero/life-1200.webp 1200w, assets/hero/life-2000.webp 2000w, assets/hero/life-3000.webp 3000w"; base.src = src("life"); return; }
 
     const rnd = (a, b) => a + Math.random() * (b - a);
     const layers = ["shape", "life"].map((n) => {
       const cv = $(`#paint-${n}`), img = new Image(), mask = document.createElement("canvas");
       img.decoding = "async"; img.src = src(n); mask.width = mask.height = MR;
-      return { cv, g: cv.getContext("2d"), img, mask, m: mask.getContext("2d") };
+      const g = cv.getContext("2d"); g.imageSmoothingQuality = "high";
+      return { cv, g, img, mask, m: mask.getContext("2d") };
     });
     const [SHAPE, LIFE] = layers;
 
@@ -313,7 +314,7 @@
     const stamps = Array.from({ length: 4 }, () => {
       const c = document.createElement("canvas"), S = 128; c.width = c.height = S;
       const x = c.getContext("2d"), gr = x.createRadialGradient(S / 2, S / 2, 0, S / 2, S / 2, S * .36);
-      gr.addColorStop(0, "rgba(0,0,0,1)"); gr.addColorStop(.6, "rgba(0,0,0,.75)"); gr.addColorStop(1, "rgba(0,0,0,0)");
+      gr.addColorStop(0, "rgba(0,0,0,1)"); gr.addColorStop(.72, "rgba(0,0,0,.95)"); gr.addColorStop(1, "rgba(0,0,0,0)");
       x.fillStyle = gr; x.beginPath(); x.ellipse(S / 2, S / 2, S * .38, S * .3, 0, 0, 6.283); x.fill();
       for (let i = 0; i < 260; i++) {
         const a = rnd(0, 6.283), r = S * (.18 + Math.random() ** .6 * .3);
@@ -332,9 +333,28 @@
     // brush radius: about 9% of the island, in frame pixels
     const R = () => N * (window.innerWidth < 760 ? .1 : .085);
 
+    /* passes: a coarse grid remembers how many separate strokes have crossed each spot. The first pass paints
+       the white island; colour only goes down on a later pass, so the two are never smeared together */
+    const G = 40, CELL = N / G, passes = new Float32Array(G * G), touched = new Float32Array(G * G);
+    const pass = (x, y, r, now) => {
+      let most = 0;
+      const c0 = Math.max(0, (x - r) / CELL | 0), c1 = Math.min(G - 1, (x + r) / CELL | 0);
+      const r0 = Math.max(0, (y - r) / CELL | 0), r1 = Math.min(G - 1, (y + r) / CELL | 0);
+      for (let j = r0; j <= r1; j++) for (let i = c0; i <= c1; i++) {
+        const k = j * G + i;
+        if (Math.hypot((i + .5) * CELL - x, (j + .5) * CELL - y) > r * .7) continue;
+        if (now - touched[k] > 450) passes[k]++;
+        touched[k] = now;
+      }
+      const k = Math.min(G - 1, Math.max(0, y / CELL | 0)) * G + Math.min(G - 1, Math.max(0, x / CELL | 0));
+      most = passes[k];
+      return most;
+    };
     const dab = (x, y, s = 1, angle = 0) => {
-      const r = R() * s * rnd(.85, 1.15) * K, st = stamps[(Math.random() * 4) | 0];
-      for (const [L, a] of [[SHAPE, .34], [LIFE, .1]]) {
+      const now = performance.now(), rr = R() * s * rnd(.85, 1.15), r = rr * K, st = stamps[(Math.random() * 4) | 0];
+      const n = pass(x, y, rr, now);
+      for (const [L, a] of [[SHAPE, .7], [LIFE, n >= 2 ? .55 : 0]]) {
+        if (!a) continue;
         L.m.save(); L.m.translate(x * K, y * K); L.m.rotate(angle + rnd(-.25, .25));
         L.m.globalAlpha = a; L.m.drawImage(st, -r, -r, r * 2, r * 2); L.m.restore();
       }
@@ -356,7 +376,7 @@
       pg.clearRect(0, 0, 32, 32); pg.drawImage(LIFE.mask, 0, 0, 32, 32);
       const d = pg.getImageData(0, 0, 32, 32).data; let t = 0;
       for (let i = 3; i < d.length; i += 4) t += d[i];
-      lit = Math.min(1, t / (d.length / 4) / 255 / .32);
+      lit = Math.min(1, t / (d.length / 4) / 255 / .45);
       scene.style.setProperty("--lit", lit.toFixed(3));
     };
     const alphaAt = (L, x, y) => L.m.getImageData(Math.min(MR - 1, Math.max(0, x * K | 0)), Math.min(MR - 1, Math.max(0, y * K | 0)), 1, 1).data[3] / 255;
@@ -378,7 +398,7 @@
       if (lit < .15) { SHAPE.m.globalAlpha = .012; SHAPE.m.fillRect(0, 0, MR, MR); }
       LIFE.m.globalCompositeOperation = SHAPE.m.globalCompositeOperation = "source-over"; LIFE.m.globalAlpha = SHAPE.m.globalAlpha = 1;
       dirty = true;
-      if (now - lastPaint > 22000) painted = false;
+      if (now - lastPaint > 22000) { painted = false; passes.fill(0); }
     };
 
     /* particles: drifting dust, and pollen thrown off the brush (white while sculpting, colour once alive) */
