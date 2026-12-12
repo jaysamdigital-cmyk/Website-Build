@@ -269,8 +269,8 @@
   const onScroll = () => {
     const y = window.scrollY;
     const heroEl = document.querySelector(".hero");
-    top.classList.toggle("scrolled", y > (heroEl ? heroEl.offsetHeight - window.innerHeight - 20 : 40));
-    top.classList.toggle("hide", y > lastY && y > (heroEl ? heroEl.offsetHeight - window.innerHeight : 400) && !top.classList.contains("open"));
+    top.classList.toggle("scrolled", y > Math.max(40, heroEl ? heroEl.offsetHeight - window.innerHeight - 20 : 0));
+    top.classList.toggle("hide", y > lastY && y > Math.max(400, heroEl ? heroEl.offsetHeight - window.innerHeight : 0) && !top.classList.contains("open"));
     lastY = y;
     if (!reduce.matches) {
       const vh = window.innerHeight;
@@ -287,239 +287,180 @@
   window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   onScroll();
 
-  /* ---------- living hero: three stages of one island ----------
-     1. bare tree (base photo)   2. the pointer paints it back into leaf (see "the reveal" below)
-     3. scrolling through the pinned hero makes the island burst into blossom, with falling petals.
-     One particle canvas carries light motes, pollen thrown off by the pointer, and petals. */
-  const hero = $(".hero");
-  const scene = $("#hero-scene");
-  const canvas = $("#motes");
-  const ctx = canvas.getContext("2d");
-  const bloomImg = $("#bloom-layer");
-  const hint = $("#hero-hint");
-  const PETALS = ["#F7B6CF", "#F49AC1", "#FBD3E0", "#FFFFFF", "#F28DB5"];
-  let motes = [], sparks = [], petals = [], heroVisible = true, W = 0, H = 0, dpr = 1;
-  let bloomTarget = 0, bloom = 0, flash = 0, hiRes = false;
-  const rnd = (a, b) => a + Math.random() * (b - a);
-  const resize = () => {
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
-    W = canvas.clientWidth; H = canvas.clientHeight;
-    canvas.width = W * dpr; canvas.height = H * dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const n = Math.round(Math.min(70, W * H / 18000));
-    motes = Array.from({ length: n }, () => ({
-      x: Math.random() * W, y: Math.random() * H, r: rnd(.4, 1.8), vx: rnd(-.04, .1), vy: -rnd(.04, .2), a: rnd(.25, .7), t: rnd(0, 6.28)
-    }));
-  };
-  const petal = (x, y, burst) => ({
-    x, y, s: rnd(3, 7.5), rot: rnd(0, 6.28), vr: rnd(-.05, .05), t: rnd(0, 6.28), c: PETALS[(Math.random() * PETALS.length) | 0],
-    vx: burst ? rnd(-2.2, 2.2) : rnd(.2, .9), vy: burst ? rnd(-2.6, -.4) : rnd(.5, 1.3), life: 1
-  });
-  // pollen (or petals, once in bloom) thrown off where the pointer paints
-  const emitAt = (cx, cy) => {
-    if (reduce.matches || sparks.length > 160) return;
-    const r = canvas.getBoundingClientRect();
-    const x = cx - r.left, y = cy - r.top;
-    if (bloom > .45) { if (petals.length < 220) petals.push(petal(x, y, true)); return; }
-    for (let i = 0; i < 2; i++) sparks.push({ x: x + rnd(-14, 14), y: y + rnd(-14, 14), vx: rnd(-.5, .5), vy: -rnd(.3, 1.2), r: rnd(.8, 2.2), life: 1, d: rnd(.008, .018), g: Math.random() < .6 });
-  };
-  const draw = () => {
-    ctx.clearRect(0, 0, W, H);
-    // light motes drifting up
-    for (const m of motes) {
-      m.t += .01; m.x += m.vx + Math.sin(m.t) * .08; m.y += m.vy;
-      if (m.y < -10) { m.y = H + 10; m.x = Math.random() * W; }
-      if (m.x > W + 10) m.x = -10;
-      const al = m.a * (.55 + .45 * Math.sin(m.t * 2));
-      const g = ctx.createRadialGradient(m.x, m.y, 0, m.x, m.y, m.r * 4);
-      g.addColorStop(0, `rgba(255,250,232,${al})`); g.addColorStop(1, "rgba(255,240,210,0)");
-      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(m.x, m.y, m.r * 4, 0, 6.283); ctx.fill();
-    }
-    // pollen from the pointer: a quick glow that rises and fades
-    for (let i = sparks.length - 1; i >= 0; i--) {
-      const p = sparks[i]; p.life -= p.d; p.x += p.vx; p.y += p.vy; p.vy *= .985;
-      if (p.life <= 0) { sparks.splice(i, 1); continue; }
-      const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 5);
-      g.addColorStop(0, p.g ? `rgba(214,255,150,${p.life})` : `rgba(255,248,214,${p.life})`); g.addColorStop(1, "rgba(200,255,160,0)");
-      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 5, 0, 6.283); ctx.fill();
-    }
-    // petals: more of them the further the island has bloomed
-    const want = Math.round(bloom * Math.min(90, W / 14));
-    let ambient = 0; for (const p of petals) if (!p.burst) ambient++;
-    if (ambient < want && Math.random() < .5) { const p = petal(rnd(-60, W * .9), -12, false); petals.push(p); }
-    for (let i = petals.length - 1; i >= 0; i--) {
-      const p = petals[i];
-      p.t += .03; p.rot += p.vr; p.vy = Math.min(p.vy + .03, 1.6); p.vx += (Math.sin(p.t) * .06 + .25 - p.vx) * .04;
-      p.x += p.vx; p.y += p.vy;
-      if (p.y > H + 20 || p.x > W + 20 || p.x < -80) { petals.splice(i, 1); continue; }
-      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.scale(1, .55 + .45 * Math.abs(Math.sin(p.t)));
-      ctx.globalAlpha = .9; ctx.fillStyle = p.c;
-      ctx.beginPath(); ctx.ellipse(0, 0, p.s, p.s * .62, 0, 0, 6.283); ctx.fill(); ctx.restore();
-    }
-  };
-  // scroll through the pinned hero sets how far the bloom has spread
-  const heroScroll = () => {
-    const r = hero.getBoundingClientRect();
-    const room = Math.max(1, r.height - window.innerHeight);
-    const p = Math.min(1, Math.max(0, -r.top / room));
-    const e = Math.min(1, Math.max(0, (p - .08) / .62));
-    bloomTarget = e * e * (3 - 2 * e);
-    hero.style.setProperty("--lift", Math.max(0, (p - .75) / .25).toFixed(3));
-    hint.classList.toggle("gone", p > .04);
-    if (p > 0 && !hiRes && window.innerWidth * (window.devicePixelRatio || 1) > 1280) { hiRes = true; bloomImg.src = bloomImg.dataset.full; }
-  };
-  const paint = () => {
-    bloom += (bloomTarget - bloom) * .08;
-    if (Math.abs(bloomTarget - bloom) < .0005) bloom = bloomTarget;
-    flash = Math.max(0, 1 - Math.abs(bloom - .35) / .25);
-    scene.style.setProperty("--bloom", bloom.toFixed(4));
-    scene.style.setProperty("--flash", flash.toFixed(3));
-  };
-  new IntersectionObserver(([en]) => { heroVisible = en.isIntersecting; }).observe(hero);
-  const loop = () => { if (heroVisible) { paint(); draw(); } requestAnimationFrame(loop); };
-  if (reduce.matches) {
-    // calm version: no pinning or particles; the island is shown in leaf
-    hero.classList.add("still");
-    const base = $(".scene-img"); base.srcset = "assets/hero/leaf-1280.webp 1280w, assets/hero/leaf.webp 1672w"; base.src = "assets/hero/leaf.webp";
-  } else {
-    resize(); window.addEventListener("resize", resize); requestAnimationFrame(loop);
-    window.addEventListener("scroll", heroScroll, { passive: true }); window.addEventListener("resize", heroScroll); heroScroll();
-    hero.addEventListener("pointermove", (e) => {
-      const r = hero.getBoundingClientRect();
-      scene.style.setProperty("--px", `${(((e.clientX - r.left) / r.width) - 0.5) * -22}px`);
-      scene.style.setProperty("--py", `${(((e.clientY - Math.max(r.top, 0)) / window.innerHeight) - 0.5) * -14}px`);
-    });
-    hero.addEventListener("pointerleave", () => { scene.style.setProperty("--px", "0px"); scene.style.setProperty("--py", "0px"); });
-  }
-
-  /* ---------- the reveal: a soft, slowly shape-shifting window opens onto a living parallel world ----------
-     Both photos share one 1536 x 864 composition. The pointer leaves a trail of organic blobs whose outlines
-     drift over time; they are blurred into one soft mask, then fade back after a few seconds. */
+  /* ---------- hero: paint the island back to life ----------
+     Three renders of one island share a 2000 x 2000 frame: roots (grey, bare), shape (white) and life (colour).
+     The pointer is a brush. Every dab adds a little to two paint masks: quickly to the white one, slowly to the
+     colour one, so the first strokes sculpt the tree in white and painting over it again brings it to life.
+     After a long pause the paint slowly dries away, so the island can be painted again. */
   (() => {
-    const media = $("#scene-media");
-    const canvas = $("#vivid-layer");
-    if (!media || !canvas) return;
-    const ctx = canvas.getContext("2d");
-    const img = media.querySelector("img");
-    const IW = 1672, IH = 941, MS = 4, STEP = 18;         // mask at a quarter size; a blob every 18 image px
-    const calm = () => reduce.matches;
-    const rand = (a, b) => a + Math.random() * (b - a);
-    const OPEN = 600, HOLD = 2600, CLOSE = 1600;          // ms to swell open, stay, then shrink away
+    const hero = $(".hero"), scene = $("#hero-scene"), isle = $("#isle"), hint = $("#hero-hint");
+    const base = isle && isle.querySelector(".isle-img");
+    if (!hero || !isle) return;
+    const N = 2000, MR = 640, K = MR / N;                 // paint masks at 640 px for the 2000 px frame
+    const big = () => Math.min(window.innerHeight, window.innerWidth * 1.3) * Math.min(window.devicePixelRatio || 1, 2) > 1300;
+    const src = (n) => `assets/hero/${n}-${big() ? 2000 : 1200}.webp`;
+    if (reduce.matches) { hero.classList.add("still"); base.srcset = "assets/hero/life-1200.webp 1200w, assets/hero/life-2000.webp 2000w"; base.src = src("life"); return; }
 
-    const life = new Image();
-    life.decoding = "async";
-    life.src = window.innerWidth * (window.devicePixelRatio || 1) > 1280 ? "assets/hero/leaf.webp" : "assets/hero/leaf-1280.webp";
+    const rnd = (a, b) => a + Math.random() * (b - a);
+    const layers = ["shape", "life"].map((n) => {
+      const cv = $(`#paint-${n}`), img = new Image(), mask = document.createElement("canvas");
+      img.decoding = "async"; img.src = src(n); mask.width = mask.height = MR;
+      return { cv, g: cv.getContext("2d"), img, mask, m: mask.getContext("2d") };
+    });
+    const [SHAPE, LIFE] = layers;
 
-    const mask = document.createElement("canvas");
-    mask.width = IW / MS; mask.height = IH / MS;
-    const m = mask.getContext("2d");
-
-    let dpr = 1, cw = 0, ch = 0, dirty = true;
-    const layout = () => {
-      const frame = media.parentElement.getBoundingClientRect();
-      const W = frame.width * 1.03, H = frame.height * 1.03;
-      const mw = Math.max(W, H * IW / IH), mh = mw * IH / IW;
-      const ox = window.innerWidth < 760 ? 0.52 : 0.5;
-      Object.assign(media.style, { width: `${mw}px`, height: `${mh}px`, left: `${(frame.width - mw) * ox}px`, top: `${(frame.height - mh) * 0.55}px` });
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      cw = canvas.width = Math.round(mw * dpr); ch = canvas.height = Math.round(mh * dpr);
-      dirty = true;
-    };
-    // blob radius set in screen pixels (about 11% of the short side), converted to image pixels
-    const radius = () => {
-      const px = Math.min(120, Math.max(60, Math.min(window.innerWidth, window.innerHeight) * 0.11));
-      return px * IW / (canvas.getBoundingClientRect().width || IW);
-    };
-
-    const blobs = [];
-    let last = null;
-    const blob = (x, y, now, s = 1) => {
-      blobs.push({ x, y, t: now, r: radius() * s * rand(0.85, 1.15), p1: rand(0, 6.28), p2: rand(0, 6.28), sp: rand(0.6, 1.2) });
-      if (blobs.length > 260) blobs.splice(0, blobs.length - 260);
-      dirty = true;
-    };
-    const trail = (x, y, now, s = 1) => {
-      if (!last) { blob(x, y, now, s); last = [x, y]; return; }
-      const d = Math.hypot(x - last[0], y - last[1]);
-      if (d < STEP) return;
-      const n = Math.min(20, Math.floor(d / STEP));
-      for (let i = 1; i <= n; i++) blob(last[0] + (x - last[0]) * i / n, last[1] + (y - last[1]) * i / n, now, s);
-      last = [x, y];
-    };
-
-    const size = (b, now) => {
-      if (calm()) return 1;
-      const age = now - b.t;
-      if (age < OPEN) { const t = age / OPEN; return 1 - (1 - t) ** 3; }
-      if (age < OPEN + HOLD) return 1;
-      const t = Math.min(1, (age - OPEN - HOLD) / CLOSE);
-      return 1 - t * t * (3 - 2 * t);
-    };
-
-    // an organic outline: a circle whose edge breathes with two slow waves
-    const shape = (b, r, now) => {
-      const time = calm() ? 0 : now * 0.001 * b.sp;
-      m.beginPath();
-      for (let i = 0; i <= 36; i++) {
-        const a = i / 36 * Math.PI * 2;
-        const k = 1 + 0.16 * Math.sin(3 * a + b.p1 + time * 1.3) + 0.09 * Math.sin(5 * a - b.p2 - time * 1.9);
-        const x = b.x / MS + Math.cos(a) * r * k, y = b.y / MS + Math.sin(a) * r * k;
-        i ? m.lineTo(x, y) : m.moveTo(x, y);
+    // brush stamps: a soft core with bristle speckle at the edge, so strokes read as paint, not as a spotlight
+    const stamps = Array.from({ length: 4 }, () => {
+      const c = document.createElement("canvas"), S = 128; c.width = c.height = S;
+      const x = c.getContext("2d"), gr = x.createRadialGradient(S / 2, S / 2, 0, S / 2, S / 2, S * .36);
+      gr.addColorStop(0, "rgba(0,0,0,1)"); gr.addColorStop(.6, "rgba(0,0,0,.75)"); gr.addColorStop(1, "rgba(0,0,0,0)");
+      x.fillStyle = gr; x.beginPath(); x.ellipse(S / 2, S / 2, S * .38, S * .3, 0, 0, 6.283); x.fill();
+      for (let i = 0; i < 260; i++) {
+        const a = rnd(0, 6.283), r = S * (.18 + Math.random() ** .6 * .3);
+        x.globalAlpha = rnd(.15, .6); x.beginPath();
+        x.arc(S / 2 + Math.cos(a) * r, S / 2 + Math.sin(a) * r * .82, rnd(.6, 2.6), 0, 6.283); x.fill();
       }
-      m.closePath(); m.fill();
+      return c;
+    });
+
+    let size = 0, dpr = 1, dirty = true, lastPaint = 0, last = null, lit = 0, painted = false;
+    const layout = () => {
+      size = isle.clientWidth; dpr = Math.min(window.devicePixelRatio || 1, 2);
+      for (const L of layers) { L.cv.width = L.cv.height = Math.round(size * dpr); }
+      dirty = true;
+    };
+    // brush radius: about 9% of the island, in frame pixels
+    const R = () => N * (window.innerWidth < 760 ? .1 : .085);
+
+    const dab = (x, y, s = 1, angle = 0) => {
+      const r = R() * s * rnd(.85, 1.15) * K, st = stamps[(Math.random() * 4) | 0];
+      for (const [L, a] of [[SHAPE, .34], [LIFE, .1]]) {
+        L.m.save(); L.m.translate(x * K, y * K); L.m.rotate(angle + rnd(-.25, .25));
+        L.m.globalAlpha = a; L.m.drawImage(st, -r, -r, r * 2, r * 2); L.m.restore();
+      }
+      lastPaint = performance.now(); dirty = true; painted = true;
+    };
+    const stroke = (x, y, s = 1) => {
+      if (!last) { dab(x, y, s); last = [x, y]; return 0; }
+      const d = Math.hypot(x - last[0], y - last[1]), gap = R() * s * .32;
+      if (d < gap) return 0;
+      const n = Math.min(24, Math.floor(d / gap)), ang = Math.atan2(y - last[1], x - last[0]);
+      for (let i = 1; i <= n; i++) dab(last[0] + (x - last[0]) * i / n, last[1] + (y - last[1]) * i / n, s, ang);
+      last = [x, y]; return n;
     };
 
-    const draw = (now) => {
-      if (!calm()) while (blobs.length && now - blobs[0].t > OPEN + HOLD + CLOSE) { blobs.shift(); dirty = true; }
-      if (!blobs.length && !dirty) return;            // blobs morph every frame while any are showing
-      dirty = false;
-      ctx.clearRect(0, 0, cw, ch);
-      if (!blobs.length || !life.complete || !life.naturalWidth) return;
+    // how much colour is on the island: drives the halo
+    const probe = document.createElement("canvas"); probe.width = probe.height = 32;
+    const pg = probe.getContext("2d", { willReadFrequently: true });
+    const measure = () => {
+      pg.clearRect(0, 0, 32, 32); pg.drawImage(LIFE.mask, 0, 0, 32, 32);
+      const d = pg.getImageData(0, 0, 32, 32).data; let t = 0;
+      for (let i = 3; i < d.length; i += 4) t += d[i];
+      lit = Math.min(1, t / (d.length / 4) / 255 / .32);
+      scene.style.setProperty("--lit", lit.toFixed(3));
+    };
+    const alphaAt = (L, x, y) => L.m.getImageData(Math.min(MR - 1, Math.max(0, x * K | 0)), Math.min(MR - 1, Math.max(0, y * K | 0)), 1, 1).data[3] / 255;
 
-      // soft mask: shapes drawn far off-canvas so only their blurred shadow lands on it (works in every browser)
-      const off = mask.width * 2;
-      m.clearRect(0, 0, mask.width, mask.height);
-      m.save();
-      m.translate(-off, 0);
-      m.shadowOffsetX = off; m.shadowBlur = 14; m.shadowColor = "#000"; m.fillStyle = "#000";
-      for (const b of blobs) { const s = size(b, now); if (s > 0.02) shape(b, b.r * s / MS, now); }
-      m.restore();
-
-      ctx.globalCompositeOperation = "source-over";
-      ctx.drawImage(life, 0, 0, cw, ch);
-      ctx.globalCompositeOperation = "destination-in";
-      ctx.drawImage(mask, 0, 0, cw, ch);
-      ctx.globalCompositeOperation = "source-over";
+    const render = () => {
+      for (const L of layers) {
+        L.g.clearRect(0, 0, L.cv.width, L.cv.height);
+        if (!L.img.complete || !L.img.naturalWidth) continue;
+        L.g.globalCompositeOperation = "source-over"; L.g.drawImage(L.img, 0, 0, L.cv.width, L.cv.height);
+        L.g.globalCompositeOperation = "destination-in"; L.g.drawImage(L.mask, 0, 0, L.cv.width, L.cv.height);
+      }
+    };
+    // after a long rest the paint dries away gently: colour first, then the white
+    const dry = (now) => {
+      if (!painted || now - lastPaint < 9000) return;
+      LIFE.m.globalCompositeOperation = SHAPE.m.globalCompositeOperation = "destination-out";
+      LIFE.m.fillStyle = SHAPE.m.fillStyle = "#000";
+      LIFE.m.globalAlpha = .012; LIFE.m.fillRect(0, 0, MR, MR);
+      if (lit < .15) { SHAPE.m.globalAlpha = .012; SHAPE.m.fillRect(0, 0, MR, MR); }
+      LIFE.m.globalCompositeOperation = SHAPE.m.globalCompositeOperation = "source-over"; LIFE.m.globalAlpha = SHAPE.m.globalAlpha = 1;
+      dirty = true;
+      if (now - lastPaint > 22000) painted = false;
     };
 
-    const toImage = (e) => {
-      const r = canvas.getBoundingClientRect();
-      return [(e.clientX - r.left) / r.width * IW, (e.clientY - r.top) / r.height * IH];
+    /* particles: drifting dust, and pollen thrown off the brush (white while sculpting, colour once alive) */
+    const pc = $("#motes"), px = pc.getContext("2d");
+    const FLOWERS = ["#F7B6CF", "#FFD45E", "#9BE15D", "#B48CFF", "#FF8A5B", "#FFFFFF", "#C9F27B"];
+    let W = 0, H = 0, motes = [], sparks = [];
+    const pSize = () => {
+      W = pc.clientWidth; H = pc.clientHeight; pc.width = W * dpr; pc.height = H * dpr; px.setTransform(dpr, 0, 0, dpr, 0, 0);
+      motes = Array.from({ length: Math.round(Math.min(60, W * H / 22000)) }, () => ({ x: rnd(0, W), y: rnd(0, H), r: rnd(.4, 1.5), vx: rnd(-.05, .08), vy: -rnd(.04, .16), a: rnd(.15, .5), t: rnd(0, 6.28) }));
     };
-    const hero = $(".hero");
-    hero.addEventListener("pointermove", (e) => { if (e.pointerType === "mouse" || e.pressure > 0) { const [x, y] = toImage(e); trail(x, y, performance.now()); emitAt(e.clientX, e.clientY); } });
-    hero.addEventListener("pointerdown", (e) => { if (e.pointerType !== "mouse") { last = null; const [x, y] = toImage(e); blob(x, y, performance.now(), 1.5); for (let i = 0; i < 6; i++) emitAt(e.clientX, e.clientY); } });
-    hero.addEventListener("pointerleave", () => { last = null; });
+    const pollen = (cx, cy, colour, n = 3) => {
+      if (sparks.length > 220) return;
+      const r = pc.getBoundingClientRect();
+      for (let i = 0; i < n; i++) sparks.push({ x: cx - r.left + rnd(-16, 16), y: cy - r.top + rnd(-16, 16), vx: rnd(-.8, .8), vy: -rnd(.3, 1.6), r: rnd(.8, 2.4), life: 1, d: rnd(.008, .02),
+        c: colour ? FLOWERS[(Math.random() * FLOWERS.length) | 0] : "#FFFFFF" });
+    };
+    const particles = () => {
+      px.clearRect(0, 0, W, H);
+      for (const m of motes) {
+        m.t += .01; m.x += m.vx + Math.sin(m.t) * .08; m.y += m.vy;
+        if (m.y < -10) { m.y = H + 10; m.x = rnd(0, W); } if (m.x > W + 10) m.x = -10;
+        px.globalAlpha = m.a * (.55 + .45 * Math.sin(m.t * 2)) * (.6 + lit * .6); px.fillStyle = "#FFF6E0";
+        px.beginPath(); px.arc(m.x, m.y, m.r, 0, 6.283); px.fill();
+      }
+      px.shadowBlur = 8;
+      for (let i = sparks.length - 1; i >= 0; i--) {
+        const p = sparks[i]; p.life -= p.d; p.x += p.vx; p.y += p.vy; p.vx *= .98; p.vy = p.vy * .985 - .004;
+        if (p.life <= 0) { sparks.splice(i, 1); continue; }
+        px.globalAlpha = p.life; px.fillStyle = px.shadowColor = p.c;
+        px.beginPath(); px.arc(p.x, p.y, p.r * (.6 + p.life * .4), 0, 6.283); px.fill();
+      }
+      px.shadowBlur = 0; px.globalAlpha = 1;
+    };
 
-    let heroOn = true;
-    new IntersectionObserver(([en]) => { heroOn = en.isIntersecting; }).observe(hero);
-    const tick = (now) => { if (heroOn) draw(now); requestAnimationFrame(tick); };
+    const toFrame = (e) => { const r = isle.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * N, (e.clientY - r.top) / r.height * N]; };
+    const brush = (e, s) => {
+      const [x, y] = toFrame(e);
+      if (x < -200 || y < -200 || x > N + 200 || y > N + 200) { last = null; return; }
+      if (stroke(x, y, s)) pollen(e.clientX, e.clientY, alphaAt(SHAPE, x, y) > .7, 2);
+      if (!hint.classList.contains("gone")) hint.classList.add("gone");
+    };
+    hero.addEventListener("pointermove", (e) => {
+      if (e.pointerType === "mouse" || e.pressure > 0) brush(e, 1);
+      const r = hero.getBoundingClientRect();
+      scene.style.setProperty("--px", `${(((e.clientX - r.left) / r.width) - .5) * -16}px`);
+      scene.style.setProperty("--py", `${(((e.clientY - r.top) / r.height) - .5) * -10}px`);
+    });
+    hero.addEventListener("pointerdown", (e) => { if (e.pointerType !== "mouse") { last = null; brush(e, 1.3); } });
+    hero.addEventListener("pointerleave", () => { last = null; scene.style.setProperty("--px", "0px"); scene.style.setProperty("--py", "0px"); });
 
-    // on arrival, one soft sweep across the island so visitors see the scene reacts
+    /* on arrival the brush paints one sweep through the canopy, and a second pass that starts to bring colour */
     const intro = () => {
-      if (calm()) return;
-      const pts = [[430, 320], [520, 230], [620, 160], [740, 110], [860, 90], [980, 120], [1090, 180], [1190, 250], [1270, 320]];
-      let i = 0; last = null;
-      const step = () => {
-        if (i >= pts.length) { last = null; return; }
-        trail(pts[i][0], pts[i][1], performance.now(), 0.9); i++;
-        setTimeout(step, 90);
+      const path = (t, lift) => [380 + 1240 * t, 560 - lift - 300 * Math.sin(Math.PI * t) + 70 * Math.sin(3 * Math.PI * t)];
+      const passes = [[0, 1, 0, 1.15], [1, 0, -40, 1.05], [.25, .8, 60, .95]];
+      let pi = 0, t0 = 0;
+      const step = (now) => {
+        if (pi >= passes.length) { last = null; return; }
+        const [a, b, lift, s] = passes[pi];
+        if (!t0) { t0 = now; last = null; }
+        const k = Math.min(1, (now - t0) / 1100), e = k < .5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2;
+        const [x, y] = path(a + (b - a) * e, lift);
+        if (stroke(x, y, s)) { const r = isle.getBoundingClientRect(); pollen(r.left + x / N * r.width, r.top + y / N * r.height, pi > 0, 2); }
+        if (k >= 1) { pi++; t0 = 0; }
+        requestAnimationFrame(step);
       };
-      setTimeout(step, 1400);
+      setTimeout(() => requestAnimationFrame(step), 1200);
     };
 
-    const start = () => { layout(); requestAnimationFrame(tick); intro(); };
-    window.addEventListener("resize", layout);
-    if (img.complete && img.naturalWidth) start(); else img.addEventListener("load", start, { once: true });
+    let on = true, frame = 0;
+    new IntersectionObserver(([en]) => { on = en.isIntersecting; }).observe(hero);
+    const tick = (now) => {
+      if (on) {
+        dry(now);
+        if (dirty) { dirty = false; render(); }
+        if (++frame % 20 === 0) measure();
+        particles();
+      }
+      requestAnimationFrame(tick);
+    };
+    const start = () => { layout(); pSize(); requestAnimationFrame(tick); intro(); };
+    window.addEventListener("resize", () => { layout(); pSize(); });
+    for (const L of layers) L.img.addEventListener("load", () => { dirty = true; });
+    if (base.complete && base.naturalWidth) start(); else base.addEventListener("load", start, { once: true });
   })();
 })();

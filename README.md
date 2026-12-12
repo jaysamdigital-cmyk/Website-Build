@@ -28,7 +28,7 @@ Import the repository at vercel.com (Framework Preset: **Other**, no build comma
 
 ## Credits
 
-- Floating island hero, layout, copy and icons: the Jaspa Digital site from the High-End Logo Concepts chat. Hero stills (bare, leaf and blossom island) were supplied by the client in December 2026; their source and licence still need recording. Hero layout adapted from PrismaHero on 21st.dev (rahil1202).
+- Floating island hero, layout, copy and icons: the Jaspa Digital site from the High-End Logo Concepts chat. Hero renders (grey roots, white shape and full-colour life island, 2000 px on black) were supplied by the client in December 2026; their source and licence still need recording. Hero layout adapted from PrismaHero on 21st.dev (rahil1202).
 
 - Motion reel stills, the Laser Grid Reveal clip and the 3D product still in `assets/img/jason/` and `assets/vid/laser-grid.mp4`: Jason (Phillips Digital). Used with permission for this site. The "Selected projects" section groups these stills into five projects; its descriptions are written from what the frames show, so have Jason check them.
 - Showreel: embedded from Vimeo (video 1251326157). It loads only when a visitor presses "Watch the showreel".

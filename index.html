@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jaspa Digital: creative digital marketing agency</title>
-<meta name="claude:search" content="A one-page website for Jaspa Digital, a creative digital marketing agency. A photoreal hero shows a floating island with a bare tree above bright clouds; moving the pointer paints the tree back into leaf, and scrolling makes the whole island burst into pink blossom and wildflowers with falling petals. Below are a film strip and a sideways-scrolling reel of motion and 3D frames, a showreel player, five selected projects with frame galleries, services, the studio and an enquiry form, in warm orange and brown tones. A marketing agency landing page.">
+<meta name="claude:search" content="A one-page website for Jaspa Digital, a creative digital marketing agency. The hero shows a floating island with a bare grey tree on black; moving the pointer paints it in, first as a white sculpture, then, with more strokes, into full colour with green leaves and wildflowers, throwing off pollen as you paint. Below are a film strip and a sideways-scrolling reel of motion and 3D frames, a showreel player, five selected projects with frame galleries, services, the studio and an enquiry form, in warm orange and brown tones. A marketing agency landing page.">
 <meta name="description" content="Jaspa Digital is a digital marketing agency combining brand, websites, content and paid ads with results you can measure.">
 <meta name="theme-color" content="#1C120D">
 <meta property="og:title" content="Jaspa Digital">
@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=14">
+<link rel="stylesheet" href="css/site.css?v=16">
 </head>
 <body data-tone="dark">
 <a class="skip" href="#main">Skip to content</a>
@@ -47,21 +47,17 @@
   <section class="hero" data-tone="dark" aria-labelledby="hero-title">
     <div class="hero-frame">
       <div class="hero-scene" id="hero-scene" aria-hidden="true">
-        <div class="scene-media" id="scene-media">
-          <img class="scene-img" src="assets/hero/bare.webp" srcset="assets/hero/bare-1280.webp 1280w, assets/hero/bare.webp 1672w" sizes="100vw" alt="" width="1672" height="941" fetchpriority="high" decoding="async">
-          <canvas class="vivid-layer" id="vivid-layer"></canvas>
-          <img class="bloom-layer" id="bloom-layer" src="assets/hero/bloom-1280.webp" data-full="assets/hero/bloom.webp" alt="" width="1672" height="941" decoding="async">
+        <div class="isle-glow"></div>
+        <div class="isle" id="isle">
+          <img class="isle-img" src="assets/hero/roots-2000.webp" srcset="assets/hero/roots-1200.webp 1200w, assets/hero/roots-2000.webp 2000w" sizes="min(100svh, 130vw)" alt="" width="2000" height="2000" fetchpriority="high" decoding="async">
+          <canvas class="paint-layer" id="paint-shape"></canvas>
+          <canvas class="paint-layer" id="paint-life"></canvas>
         </div>
-        <div class="sun"></div>
-        <div class="rays"></div>
-        <div class="mist m1"></div>
-        <div class="mist m2"></div>
         <canvas class="motes" id="motes"></canvas>
-        <div class="bloom-flash" id="bloom-flash"></div>
       </div>
       <div class="hero-grain" aria-hidden="true"></div>
       <div class="hero-shade" aria-hidden="true"></div>
-      <p class="hero-hint" id="hero-hint" aria-hidden="true"><span>Move to bring it back to life</span><span>Scroll to let it bloom</span></p>
+      <p class="hero-hint" id="hero-hint" aria-hidden="true"><span class="hint-mouse">Move to paint it back to life</span><span class="hint-touch">Drag to paint it back to life</span></p>
 
       <div class="hero-content">
         <h1 id="hero-title" class="kinetic" aria-label="Jaspa Digital">
@@ -170,6 +166,6 @@
 </footer>
 
 <script src="js/content.js?v=4"></script>
-<script src="js/site.js?v=12"></script>
+<script src="js/site.js?v=14"></script>
 </body>
 </html>
