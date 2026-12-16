@@ -1,0 +1,90 @@
+/* JASPA Creative design tokens. Tailwind reads these through @theme in globals.css.
+   Core colours appear on every page; each act sets its own --bg, --fg, --accent, --accent-2.
+   Contrast checked (WCAG AA): every act's --fg on --bg is 14.7:1 or better. Accents are for shapes,
+   never body text. Text on signal red uses ink (5.5:1); bone on red fails (3.1:1). */
+
+:root {
+  /* core */
+  --ink: #0b0b0c;
+  --bone: #f2efe9;
+  --volt: #d4ff3a;
+
+  /* act 0: hero, dark cinematic */
+  --hero-bg: #0b0b0c;
+  --hero-fg: #f2efe9;
+  --hero-accent: #ff5a1f;
+  --hero-accent-2: #3a3a3f;
+
+  /* act 1: brand, brutalist */
+  --brand-bg: #f2efe9;
+  --brand-fg: #0b0b0c;
+  --brand-accent: #ff3b1f;
+  --brand-accent-2: #2b3bff;
+
+  /* act 2: ads, neon tech */
+  --ads-bg: #05060a;
+  --ads-fg: #e6fffb;
+  --ads-accent: #00f0ff;
+  --ads-accent-2: #ff2bd6;
+
+  /* act 3: content, warm cinematic */
+  --content-bg: #0e0b08;
+  --content-fg: #f6ebdd;
+  --content-accent: #ffb547;
+  --content-accent-2: #7a4b2a;
+
+  /* act 4: web, soft dreamy */
+  --web-bg: #eee9ff;
+  --web-fg: #1a1630;
+  --web-accent: #ffd9c7;
+  --web-accent-2: #cff5e7;
+
+  /* fonts (set by next/font in app/layout.tsx) */
+  --font-body: var(--font-inter-tight), system-ui, sans-serif;
+  --font-serif: var(--font-instrument-serif), Georgia, serif;
+  --font-display: var(--font-anton), Impact, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+
+  /* type scale (fluid) */
+  --step--1: clamp(0.8125rem, 0.78rem + 0.15vw, 0.875rem);
+  --step-0: 1.0625rem; /* 17 px body */
+  --step-1: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --step-2: clamp(1.75rem, 1.4rem + 1.6vw, 2.75rem);
+  --step-3: clamp(2.5rem, 1.8rem + 3.4vw, 5rem);
+  --display: clamp(3rem, 1.6rem + 7vw, 10rem);   /* serif display, 48 px up */
+  --brutal: clamp(3rem, 0.5rem + 15vw, 18vw);    /* brutalist words, up to 18 vw */
+
+  /* spacing: 8 px scale */
+  --s-1: 8px;
+  --s-2: 16px;
+  --s-3: 24px;
+  --s-4: 32px;
+  --s-6: 48px;
+  --s-8: 64px;
+  --s-12: 96px;
+  --section-pad: max(15vh, 96px);
+
+  /* grid */
+  --gutter: 16px;
+  --cols: 4;
+  --max: 1440px;
+  --edge: 16px;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --gutter: 24px;
+    --cols: 12;
+    --edge: 32px;
+  }
+}
+
+/* each act maps its palette onto the shared names */
+.act-hero    { --bg: var(--hero-bg);    --fg: var(--hero-fg);    --accent: var(--hero-accent);    --accent-2: var(--hero-accent-2); }
+.act-brand   { --bg: var(--brand-bg);   --fg: var(--brand-fg);   --accent: var(--brand-accent);   --accent-2: var(--brand-accent-2); }
+.act-ads     { --bg: var(--ads-bg);     --fg: var(--ads-fg);     --accent: var(--ads-accent);     --accent-2: var(--ads-accent-2); }
+.act-content { --bg: var(--content-bg); --fg: var(--content-fg); --accent: var(--content-accent); --accent-2: var(--content-accent-2); }
+.act-web     { --bg: var(--web-bg);     --fg: var(--web-fg);     --accent: var(--web-accent);     --accent-2: var(--web-accent-2); }
+.act-proof,
+.act-signal  { --bg: var(--ink);        --fg: var(--bone);       --accent: var(--volt);           --accent-2: #3a3a3f; }
+.act-process { --bg: var(--bone);       --fg: var(--ink);        --accent: var(--ink);            --accent-2: #8a857c; }

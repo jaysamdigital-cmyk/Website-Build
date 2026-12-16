@@ -1,33 +1,69 @@
-# Jaspa Creative website
+# JASPA Creative website: "From dark to signal"
 
-A one-page static site (the "Orbit" direction): plain HTML, CSS and JavaScript, with no build step.
+One long scroll journey in five acts (brand, ads, content, web), then proof, process and the call to action.
+Next.js (App Router), TypeScript, Tailwind CSS 4, GSAP with ScrollTrigger and plugins, Lenis, Motion, React Three Fiber.
 
-## Files
+## Run it
 
-- `index.html`: the page, its styles and its animation script
-- `assets/content.js`: all services, sample work and process copy in one place
-- `assets/kit.js`: shared motion helpers (smooth scroll, text splitting, cursor, video playback, contact form)
-- `assets/lib/`: GSAP 3.12.5, ScrollTrigger and Lenis 1.1.13, self-hosted
-- `assets/img`, `assets/vid`: sample work made in testing for a fictional brand (Northfield Coffee)
-- `favicon.svg`, `og.jpg`, `robots.txt`, `vercel.json` (security headers, asset caching)
+```bash
+npm install
+npm run dev        # http://localhost:3000
+npm run build      # production build
+npm run lint       # type check
+```
 
-## Run it locally
+Node 20.9 or newer.
 
-Run `npx serve .` in this folder (videos and scripts need a local server, not a double-clicked file).
+## Edit the copy
 
-## Deploy on Vercel
+All words live in `content/`:
 
-Import the repository at vercel.com (Framework Preset: **Other**, no build command, default output directory). Every push to `main` redeploys.
+- `content/copy.ts`: every headline, line and button on the site, the email address and company details.
+- `content/services.ts`: the four services (nav, footer, structured data).
+- `content/cases.ts`: case studies.
+- `content/reel.ts`: frames in the Act 3 film reel.
 
-## Before launch
+Rules: UK English, short sentences, no em dashes, no invented results, clients or testimonials.
+Example data must stay labelled as example data on screen.
 
-- Swap the concept logo (seal with an italic J) for the final Jaspa Creative logo kit.
-- Confirm `hello@jaspacreative.com` in `assets/content.js` is the real inbox. The form opens the visitor's email app; add a form service or a Vercel function to receive enquiries directly.
-- Replace the Northfield Coffee samples with real client work.
-- Add Instagram and LinkedIn links, a privacy page, and analytics if wanted.
+## Add a case study
+
+1. Open `content/cases.ts` and fill in a slot (or add one): title, client, services, challenge, what we did, media.
+2. Set `placeholder: false`. The page then appears in the sitemap and in search.
+3. Only add `results` with real figures the client has agreed to publish.
+4. Put images in `public/media/work/<slug>/`.
+
+## Swap assets
+
+See `ASSETS.md` for every asset, its licence and what is still a placeholder.
+Video: H.264 MP4 plus WebM, 720p max, no audio, under 1.5 MB, with a poster image.
+
+## Booking
+
+Set `NEXT_PUBLIC_BOOKING_URL` to your Cal.com or Calendly link (in Vercel: Project, Settings, Environment Variables).
+Without it, the site shows the email address instead.
+
+## Structure
+
+```
+app/                 pages, layout (fonts, motion provider, nav, footer), sitemap, robots, OG image
+components/acts/     one folder per act
+components/ui/       nav, footer, logo, motion toggle
+content/             all copy and data
+lib/                 gsap.ts (plugins registered once), motion.ts (motion tokens), lenis.ts, useReducedMotion.ts
+styles/              tokens.css (colours, type, spacing), globals.css
+.claude/skills/      GSAP (MIT), frontend-design (Apache-2.0) and React view transitions (MIT) skills
+```
+
+## Reduced motion
+
+The site follows the OS setting, and the "Reduce motion" toggle in the nav overrides it (saved in the browser).
+Reduced motion turns off smooth scrolling, pinning, WebGL and autoplay. Nothing is hidden.
+
+## Deploying
+
+Pushes to a branch get a Vercel preview. Nothing goes to production without the owner's OK.
 
 ## Credits
 
-- Motion reel stills, the Laser Grid Reveal clip and the 3D product still in `assets/img/jason/` and `assets/vid/laser-grid.mp4`: Jason (Phillips Digital). Used with permission for this site. The "Selected projects" section groups these stills into five projects; its descriptions are written from what the frames show, so have Jason check them.
-- Showreel: embedded from Vimeo (video 1251326157). It loads only when a visitor presses "Watch the showreel".
-- Other samples: made in testing for Northfield Coffee, a fictional brand. Replace with client work before launch.
+Motion and 3D stills and the Laser Grid clip: Jason, Phillips Digital, used with permission. See `ASSETS.md`.
