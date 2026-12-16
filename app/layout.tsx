@@ -7,6 +7,8 @@ import { motionBootScript } from "@/lib/useReducedMotion";
 import { MotionProvider } from "@/components/ui/MotionProvider";
 import { Nav } from "@/components/ui/Nav";
 import { Footer } from "@/components/ui/Footer";
+import { Preloader } from "@/components/ui/Preloader";
+import { Hud } from "@/components/ui/Hud";
 
 const interTight = Inter_Tight({ subsets: ["latin"], display: "swap", variable: "--font-inter-tight" });
 const instrument = Instrument_Serif({ subsets: ["latin"], weight: "400", style: ["normal", "italic"], display: "swap", variable: "--font-instrument-serif" });
@@ -45,9 +47,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <a className="skip-link" href="#main">{nav.skip}</a>
         <MotionProvider>
+          <Preloader />
           <Nav />
           <main id="main">{children}</main>
           <Footer />
+          <Hud />
         </MotionProvider>
         <div className="grain" aria-hidden="true" />
       </body>

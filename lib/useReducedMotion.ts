@@ -13,4 +13,4 @@ export const useReducedMotion = () => useContext(MotionContext).reduced;
 export const useMotionPreference = () => useContext(MotionContext);
 
 /* Runs before hydration (inlined in <head>) so the first paint already knows the choice. */
-export const motionBootScript = `(function(){try{var p=localStorage.getItem("${MOTION_KEY}");var os=window.matchMedia("(prefers-reduced-motion: reduce)").matches;document.documentElement.dataset.motion=(p==="reduce"||(p!=="full"&&os))?"reduce":"full";}catch(e){}document.documentElement.classList.add("js");})();`;
+export const motionBootScript = `(function(){try{var p=localStorage.getItem("${MOTION_KEY}");var os=window.matchMedia("(prefers-reduced-motion: reduce)").matches;var r=(p==="reduce"||(p!=="full"&&os));document.documentElement.dataset.motion=r?"reduce":"full";if(!r&&!localStorage.getItem("jaspa-seen"))document.documentElement.classList.add("preload");}catch(e){}document.documentElement.classList.add("js");})();`;
