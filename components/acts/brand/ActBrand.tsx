@@ -1,9 +1,9 @@
 "use client";
 /* Act 1: bold brutalist. Desktop with full motion: one pinned stage (about 300 vh).
    1. The thread enters from the left, runs into the J's top bar and draws the mark.
-   2. STRATEGY, NAMING, IDENTITY, SYSTEMS land one per scroll beat, each a hard colour cut,
-      with outline echoes and a short motion smear.
-   3. The mark is applied: business card, shop sign, social avatar and packaging label slam into the grid.
+   2. STRATEGY, NAMING, IDENTITY, SYSTEMS: the particle field flows from shape to shape and forms each word,
+      with outline echoes, a viewfinder frame and a colour wash that glides between beats.
+   3. The letters fall onto a horizon grid and the mark is applied: card, sign, avatar and label swing in.
    Phones: no long pin, simple in-view slams. Reduced motion or no JS: the static layout, nothing hidden. */
 import { useLayoutEffect, useRef, useState } from "react";
 import { gsap, Flip, useGSAP } from "@/lib/gsap";
@@ -11,6 +11,7 @@ import { motionTokens } from "@/lib/motion";
 import { useReducedMotion } from "@/lib/useReducedMotion";
 import { brand } from "@/content/copy";
 import { Mark } from "@/components/ui/Logo";
+import { signal } from "@/lib/signal";
 
 const PANELS = ["red", "cobalt", "ink", "bone"] as const;
 const CELLS = [
@@ -67,53 +68,76 @@ export function ActBrand() {
 
     mm.add("(min-width: 768px)", () => {
       el.classList.add("is-staged");
+      el.dataset.theme = "dark";
+      el.setAttribute("data-field", "");
+      window.dispatchEvent(new Event("jaspa:staged"));
       const stage = el.querySelector(".brand-stage")!;
       const thread = el.querySelector(".thread-path")!;
       const panels = gsap.utils.toArray<HTMLElement>(".word-panel", el);
       const applied = el.querySelector(".applied-panel")!;
       const cells = gsap.utils.toArray<HTMLElement>(".applied-cell", el);
+      const glow = el.querySelector<HTMLElement>(".brand-glow")!;
+      const glows = ["rgba(255,77,36,.22)", "rgba(70,90,255,.3)", "rgba(212,255,58,.14)", "rgba(0,240,255,.16)"];
+      const fluid = "expo.out";
 
       gsap.set(panels, { autoAlpha: 0 });
       gsap.set(applied, { autoAlpha: 0 });
       gsap.set(thread, { drawSVG: "0% 0%", attr: { "stroke-width": 3 } });
       gsap.set(el.querySelector(".mark-dot-big"), { scale: 0, rotation: -90, transformOrigin: "50% 50%" });
+      gsap.set(glow, { autoAlpha: 0 });
 
       const tl = gsap.timeline({
         defaults: { ease: "none" },
-        scrollTrigger: { trigger: stage, start: "top top", end: "+=320%", pin: true, scrub: 0.6, anticipatePin: 1 },
+        scrollTrigger: { trigger: stage, start: "top top", end: "+=420%", pin: true, scrub: 1.2, anticipatePin: 1 },
       });
 
-      // 1. the thread draws the mark
-      tl.to(thread, { drawSVG: `0% ${LEAD * 100}%`, duration: 0.6, ease: "power2.inOut" })
-        .to(thread, { drawSVG: "0% 100%", attr: { "stroke-width": 18 }, duration: 0.7, ease: "power3.inOut" })
-        .to(thread, { drawSVG: `${LEAD * 100}% 100%`, duration: 0.4, ease: "power4.inOut" }, "-=0.25")
-        .to(el.querySelector(".mark-dot-big"), { scale: 1, rotation: 0, duration: 0.25, ease }, "-=0.2")
-        .to({}, { duration: 0.3 });
+      // 1. the thread bends into the J (particles; the SVG draw is the fallback without WebGL)
+      tl.fromTo(signal, { brand: 0 }, { brand: 1, duration: 1.2, ease: "sine.inOut" }, 0)
+        .fromTo(el.querySelector(".stage-head"), { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: fluid }, 0.2)
+        .to(thread, { drawSVG: `0% ${LEAD * 100}%`, duration: 0.5, ease: "power2.inOut" }, 0)
+        .to(thread, { drawSVG: "0% 100%", attr: { "stroke-width": 18 }, duration: 0.5, ease: "power3.inOut" }, 0.4)
+        .to(thread, { drawSVG: `${LEAD * 100}% 100%`, duration: 0.4, ease: "power3.inOut" }, 0.75)
+        .to(el.querySelector(".mark-dot-big"), { scale: 1, rotation: 0, duration: 0.3, ease: fluid }, 0.95)
+        .to({}, { duration: 0.4 });
 
-      // 2. one word per beat, each a hard cut to a new colour
+      // 2. each word: the field flows into its letters, the outline echoes and the frame glide in
       panels.forEach((p, i) => {
         const main = p.querySelector(".w-main")!;
         const echoes = p.querySelectorAll(".w-echo");
+        const brackets = p.querySelector(".brackets")!;
+        const count = p.querySelector(".w-count")!;
         const at = tl.duration();
-        tl.set(p, { autoAlpha: 1 }, at);
-        if (i > 0) tl.set(panels[i - 1], { autoAlpha: 0 }, at);
-        else tl.set(el.querySelector(".mark-panel"), { autoAlpha: 0 }, at);
-        tl.fromTo(main, { yPercent: 105, skewY: 7, filter: "blur(14px)" }, { yPercent: 0, skewY: 0, filter: "blur(0px)", duration: duration, ease }, at)
-          .fromTo(echoes, { yPercent: 0, autoAlpha: 0 }, { yPercent: (k) => (k ? 112 : -112), autoAlpha: 1, duration: duration * 1.4, ease: "power3.out" }, at + 0.08)
-          .fromTo(p.querySelector(".brackets"), { scale: 1.25, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.25, ease }, at + 0.05)
-          .to(echoes, { yPercent: (k) => (k ? 150 : -150), autoAlpha: 0.35, duration: 0.55 }, at + 0.5)
-          .to({}, { duration: 0.15 });
+        const prev = i ? panels[i - 1] : el.querySelector(".mark-panel")!;
+        tl.to(signal, { brand: i + 2, duration: 1.1, ease: "sine.inOut" }, at)
+          .to(prev, { autoAlpha: 0, filter: "blur(10px)", scale: 0.96, duration: 0.4, ease: "power2.in" }, at)
+          .to(glow, { autoAlpha: 1, backgroundColor: glows[i], duration: 0.9, ease: "sine.inOut" }, at)
+          .set(p, { autoAlpha: 1, filter: "blur(0px)", scale: 1 }, at + 0.35)
+          .fromTo(main, { yPercent: 105, filter: "blur(14px)" }, { yPercent: 0, filter: "blur(0px)", duration: 0.7, ease: fluid }, at + 0.35)
+          .fromTo(echoes, { yPercent: 0, autoAlpha: 0, filter: "blur(8px)" }, { yPercent: (k) => (k ? 108 : -108), autoAlpha: 0.55, filter: "blur(0px)", duration: 0.8, ease: fluid }, at + 0.6)
+          .fromTo(brackets, { scale: 1.12, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.6, ease: fluid }, at + 0.55)
+          .fromTo(count, { autoAlpha: 0, x: -20 }, { autoAlpha: 1, x: 0, duration: 0.5, ease: fluid }, at + 0.7)
+          .to(echoes, { yPercent: (k) => (k ? 150 : -150), autoAlpha: 0.2, duration: 0.6 }, at + 1.2)
+          .to({}, { duration: 0.2 });
       });
 
-      // 3. the mark, applied
+      // 3. the letters fall away onto a horizon grid and the mark rises as real objects
       const at = tl.duration();
-      tl.set(applied, { autoAlpha: 1 }, at).set(panels[panels.length - 1], { autoAlpha: 0 }, at)
-        .fromTo(el.querySelector(".brand-line"), { yPercent: 100, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration, ease }, at);
-      const from = [{ yPercent: -140 }, { xPercent: 140 }, { yPercent: 140 }, { xPercent: -140 }];
-      cells.forEach((c, i) => tl.fromTo(c, from[i], { xPercent: 0, yPercent: 0, duration, ease }, at + 0.25 + i * 0.3));
-      tl.fromTo(el.querySelector(".shuffle"), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.2 }, ">").to({}, { duration: 0.4 });
+      tl.to(signal, { brand: 6, duration: 1.3, ease: "sine.inOut" }, at)
+        .to(panels[panels.length - 1], { autoAlpha: 0, filter: "blur(12px)", scale: 1.04, duration: 0.5, ease: "power2.in" }, at)
+        .to(glow, { autoAlpha: 0.6, backgroundColor: "rgba(212,255,58,.12)", duration: 1 }, at)
+        .set(applied, { autoAlpha: 1 }, at + 0.6)
+        .fromTo(el.querySelector(".brand-line"), { yPercent: 60, autoAlpha: 0, filter: "blur(12px)" }, { yPercent: 0, autoAlpha: 1, filter: "blur(0px)", duration: 0.8, ease: fluid }, at + 0.6);
+      cells.forEach((c, i) => tl.fromTo(c,
+        { rotateY: -75, rotateX: 18, z: -400, xPercent: 30, autoAlpha: 0, filter: "blur(10px)", transformPerspective: 1400, transformOrigin: "0% 50%" },
+        { rotateY: 0, rotateX: 0, z: 0, xPercent: 0, autoAlpha: 1, filter: "blur(0px)", duration: 0.9, ease: fluid }, at + 0.85 + i * 0.18));
+      tl.fromTo(el.querySelector(".shuffle"), { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.4, ease: fluid }, ">-0.3").to({}, { duration: 0.6 });
 
-      return () => el.classList.remove("is-staged");
+      return () => {
+        el.classList.remove("is-staged");
+        el.dataset.theme = "light";
+        el.removeAttribute("data-field");
+        signal.brand = 0;
+      };
     });
 
     mm.add("(max-width: 767px)", () => {
@@ -123,11 +147,6 @@ export function ActBrand() {
         gsap.from(c, { xPercent: i % 2 ? 110 : -110, duration, ease, scrollTrigger: { trigger: c, start: "top 90%", toggleActions: "play none none reverse" } }));
     });
 
-    // exit: the grid lines turn neon and flicker before the hard cut into Act 2
-    const exit = gsap.timeline({ scrollTrigger: { trigger: el, start: "bottom 70%", toggleActions: "play none none reverse" } });
-    exit.set(el, { "--line": "rgba(0,240,255,.55)" })
-      .to(el.querySelector(".brand-grid-lines"), { opacity: 0.2, duration: 0.18, ease: "steps(1)", repeat: 3, yoyo: true });
-
     return () => mm.revert();
   }, { scope: root, dependencies: [reduced], revertOnUpdate: true });
 
@@ -135,6 +154,7 @@ export function ActBrand() {
     <section ref={root} id="brand" className="act act-brand brand" aria-labelledby="brand-title" data-act="01" data-act-name="Brand and identity" data-theme="light">
       <div className="brand-grid-lines" aria-hidden="true"><div>{Array.from({ length: 12 }, (_, i) => <span key={i} />)}</div></div>
       <div className="brand-stage">
+        <div className="brand-glow" aria-hidden="true" />
         <div className="wrap stage-head">
           <h2 id="brand-title" className="brand-service">01 / {brand.service}</h2>
         </div>

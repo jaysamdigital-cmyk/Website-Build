@@ -3,24 +3,12 @@
    WebGL fades in behind it once loaded (static poster until then, and on low-memory phones).
    Scroll: line 2 rises in, the camera pushes into the field, the light gathers into the thread,
    then bone wipes out from the centre and Act 1 is underneath. */
-import dynamic from "next/dynamic";
-import { useEffect, useRef, useState } from "react";
+import { useRef } from "react";
 import { gsap, SplitText, useGSAP } from "@/lib/gsap";
 import { motionTokens } from "@/lib/motion";
 import { useReducedMotion } from "@/lib/useReducedMotion";
-import { heroState } from "@/lib/heroState";
+import { signal } from "@/lib/signal";
 import { hero } from "@/content/copy";
-
-const HeroScene = dynamic(() => import("@/components/three/HeroScene"), { ssr: false });
-
-const canRunWebGL = () => {
-  try {
-    const mem = (navigator as Navigator & { deviceMemory?: number }).deviceMemory;
-    if (mem !== undefined && mem < 4) return false;
-    const c = document.createElement("canvas");
-    return !!(c.getContext("webgl2") || c.getContext("webgl"));
-  } catch { return false; }
-};
 
 export const introReady = () => new Promise<void>((resolve) => {
   const w = window as Window & { __jaspaIntro?: boolean };
@@ -31,20 +19,9 @@ export const introReady = () => new Promise<void>((resolve) => {
 export function Hero() {
   const root = useRef<HTMLElement>(null);
   const reduced = useReducedMotion();
-  const [webgl, setWebgl] = useState(false);
-  const [sceneOn, setSceneOn] = useState(false);
-
-  useEffect(() => { setWebgl(!reduced && canRunWebGL()); }, [reduced]);
-
-  useEffect(() => {
-    if (reduced) return;
-    const move = (e: PointerEvent) => heroState.mouse.set((e.clientX / innerWidth) * 2 - 1, -((e.clientY / innerHeight) * 2 - 1));
-    window.addEventListener("pointermove", move, { passive: true });
-    return () => window.removeEventListener("pointermove", move);
-  }, [reduced]);
 
   useGSAP(() => {
-    if (reduced) { heroState.progress = 0; return; }
+    if (reduced) { signal.hero = 0; return; }
     const el = root.current!;
     const { ease, duration } = motionTokens.cinematic;
     const mm = gsap.matchMedia();
@@ -69,33 +46,30 @@ export function Hero() {
         defaults: { ease: "none" },
         scrollTrigger: {
           trigger: el, start: "top top", end: desktop ? "+=170%" : "+=90%", pin: true, scrub: 1,
-          onUpdate: (self) => { heroState.progress = Math.min(1, self.progress / 0.78); },
-          onLeave: () => { heroState.progress = 1; },
-          onLeaveBack: () => { heroState.progress = 0; },
+          onUpdate: (self) => { signal.hero = Math.min(1, self.progress / 0.8); },
+          onLeave: () => { signal.hero = 1; },
+          onLeaveBack: () => { signal.hero = 0; },
         },
       });
       tl.to(s2.lines, { yPercent: 0, duration: 0.16, ease: "power3.out" }, 0)
         .to(el.querySelector(".hero-intro"), { autoAlpha: 0, y: -20, duration: 0.12 }, 0.12)
         .to(el.querySelector(".scroll-cue"), { autoAlpha: 0, duration: 0.06 }, 0.02)
-        .to(el.querySelector(".hero-title"), { yPercent: -30, autoAlpha: 0, filter: "blur(12px)", duration: 0.2 }, 0.34)
+        .to([...s1.lines, ...s2.lines], { yPercent: -60, autoAlpha: 0, filter: "blur(16px)", scaleY: 1.3, duration: 0.22, stagger: 0.04, ease: "power2.in" }, 0.3)
         .to(el.querySelector(".hero-grid"), { scale: 1.6, autoAlpha: 0, duration: 0.5 }, 0.1)
         .to(el.querySelector(".hero-kicker"), { autoAlpha: 0, duration: 0.1 }, 0.4)
-        .fromTo(el.querySelector(".hero-wipe"), { clipPath: "inset(50% 0% 50% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.2, ease: "expo.in" }, 0.8);
+        .to({}, { duration: 0.2 }, 0.8);
+      // phones have no Act 1 stage, so the thread opens straight into the bone page
+      if (!desktop) tl.fromTo(el.querySelector(".hero-wipe"), { clipPath: "inset(50% 0% 50% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.2, ease: "expo.in" }, 0.8);
 
-      return () => { s1.revert(); s2.revert(); heroState.progress = 0; };
+      return () => { s1.revert(); s2.revert(); signal.hero = 0; };
     });
     return () => mm.revert();
   }, { scope: root, dependencies: [reduced], revertOnUpdate: true });
 
   return (
-    <section ref={root} className="act act-hero hero" aria-labelledby="hero-title" data-act="00" data-act-name="From dark" data-theme="dark">
+    <section ref={root} className="act act-hero hero" aria-labelledby="hero-title" data-act="00" data-act-name="From dark" data-theme="dark" data-field="">
       <div className="hero-poster" aria-hidden="true" />
       <div className="hero-grid" aria-hidden="true" />
-      {webgl ? (
-        <div className={`hero-scene${sceneOn ? " on" : ""}`} aria-hidden="true">
-          <HeroScene onReady={() => setSceneOn(true)} />
-        </div>
-      ) : null}
       <div className="wrap hero-inner">
         <p className="hero-kicker label hero-reveal">JASPA Creative / UK digital marketing</p>
         <h1 id="hero-title" className="hero-title">
