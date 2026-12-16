@@ -1,24 +1,24 @@
 import { web } from "@/content/copy";
 
-/* Act 4: soft and dreamy. Pastel mesh, glass cards, a browser mock-up and an illustrative search card. */
+/* Act 4: soft and dreamy. The signal draws a browser in pastel light; glass cards drift with the cursor. */
 export function ActWeb() {
   return (
-    <section id="web" className="act act-web web" aria-labelledby="web-title">
+    <section id="web" className="act act-web web" aria-labelledby="web-title" data-act="04" data-act-name="Web" data-theme="light" data-field="" data-form="10">
       <div className="wrap">
         <p className="label">{web.service}</p>
-        <h2 id="web-title" style={{ marginTop: 16 }}>{web.title}</h2>
-        <p className="web-sub">{web.sub}</p>
-        <p className="web-body">{web.body}</p>
+        <h2 id="web-title" style={{ marginTop: 16 }} data-reveal="lines">{web.title}</h2>
+        <p className="web-sub" data-reveal="up">{web.sub}</p>
+        <p className="web-body" data-reveal="up">{web.body}</p>
 
-        <div className="web-stage">
-          <div className="glass browser" aria-hidden="true">
+        <div className="web-stage" data-reveal="tilt">
+          <div className="glass browser" aria-hidden="true" data-float="1">
             <div className="browser-bar"><i /><i /><i /><span>yourbrand.co.uk</span></div>
             <div className="browser-body">
               <div className="mock-hero">Your brand, at home.</div>
               <div className="mock-row"><div /><div /><div /></div>
             </div>
           </div>
-          <figure className="glass search" style={{ margin: 0 }}>
+          <figure className="glass search" style={{ margin: 0 }} data-float="2">
             <div className="search-q"><span>{web.searchQuery}</span><span className="placeholder-flag" style={{ padding: "4px 8px" }}>{web.searchLabel}</span></div>
             <ol>
               <li className="you">{web.searchYou}</li>
@@ -28,7 +28,7 @@ export function ActWeb() {
           </figure>
         </div>
 
-        <div className="web-cols">
+        <div className="web-cols" data-reveal="up">
           <div />
           <div>
             <h3 className="get-title">{web.getTitle}</h3>

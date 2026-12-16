@@ -28,7 +28,7 @@ export function SignalBackdrop() {
 
   // the wrapper always renders: GSAP pins wrap the sections next to it, so React must never insert here later
   return (
-    <div className={`signal${on && ready ? " on" : ""}`} aria-hidden="true">
+    <div className={`signal-layer${on && ready ? " on" : ""}`} aria-hidden="true">
       {on ? <SignalField onReady={() => setReady(true)} /> : null}
     </div>
   );

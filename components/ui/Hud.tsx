@@ -18,7 +18,8 @@ export function Hud() {
     const num = root.current.querySelector(".hud-num")!;
     const total = "07"; // eight acts, 00 to 07
     const set = (s: HTMLElement) => {
-      document.documentElement.dataset.theme = s.dataset.theme ?? "dark";
+      // over the field every act is dark; without it the act sets its own theme
+      document.documentElement.dataset.theme = document.documentElement.classList.contains("has-field") && s.hasAttribute("data-field") ? "dark" : s.dataset.theme ?? "dark";
       num.textContent = `${s.dataset.act} / ${total}`;
       if (reduced) name.textContent = s.dataset.actName ?? "";
       else gsap.to(name, { duration: 0.5, scrambleText: { text: s.dataset.actName ?? "", chars: "01/<>_", speed: 0.6 }, overwrite: true });

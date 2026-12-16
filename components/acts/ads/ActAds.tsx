@@ -14,21 +14,22 @@ const WALL_ALT: Record<string, string> = {
   "kingz-glitch": "Glitched red and green lettering", ascii: "A car built from green pixel blocks",
 };
 
-/* Act 2: retro neon tech. A dark control room: feed, dashboard, creative wall. */
+/* Act 2: retro neon tech. A dark control room: feed, dashboard, creative wall.
+   Behind it the signal rises into neon columns; panels swing in and lean toward the cursor. */
 export function ActAds() {
   return (
-    <section id="ads" className="act act-ads ads" aria-labelledby="ads-title">
+    <section id="ads" className="act act-ads ads" aria-labelledby="ads-title" data-act="02" data-act-name="Paid social and ads" data-theme="dark" data-field="" data-form="8">
       <div className="ads-floor" aria-hidden="true" />
       <div className="wrap">
         <div className="ads-head">
           <p className="label" style={{ color: "var(--accent)" }}>{ads.service}</p>
-          <h2 id="ads-title" style={{ marginTop: 16 }}>{ads.title}</h2>
-          <p className="ads-sub">{ads.sub}</p>
-          <p className="ads-body muted">{ads.body}</p>
+          <h2 id="ads-title" style={{ marginTop: 16 }} data-reveal="lines">{ads.title}</h2>
+          <p className="ads-sub" data-reveal="up">{ads.sub}</p>
+          <p className="ads-body muted" data-reveal="up">{ads.body}</p>
         </div>
 
-        <div className="room">
-          <div className="panel">
+        <div className="room" data-reveal="tilt">
+          <div className="panel" data-tilt="">
             <h3 className="panel-title"><span>{ads.feedTitle}</span><span aria-hidden="true">REC</span></h3>
             <ul className="feed" style={{ listStyle: "none", margin: 0, padding: 0 }}>
               {ads.platforms.map((p, i) => (
@@ -41,24 +42,24 @@ export function ActAds() {
             </ul>
           </div>
 
-          <div className="panel">
+          <div className="panel" data-tilt="">
             <h3 className="panel-title"><span>{ads.dashTitle}</span><span className="example-flag">{ads.exampleLabel}</span></h3>
             <dl className="counters">
               {ads.counters.map((c) => (
                 <div key={c.label} className="counter">
                   <dt>{c.label}</dt>
-                  <dd>{c.prefix}{fmt(c.value)}{c.suffix}</dd>
+                  <dd>{c.prefix}<span data-count={c.value}>{fmt(c.value)}</span>{c.suffix}</dd>
                 </div>
               ))}
             </dl>
             <svg className="chart" viewBox="0 0 400 160" role="img" aria-label="Example chart: a line that climbs over twelve weeks">
               <path d="M0 140H400M0 100H400M0 60H400M0 20H400" stroke="rgba(230,255,251,.12)" />
-              <path className="chart-line" d="M0 138 L36 130 L72 132 L108 118 L144 112 L180 96 L216 100 L252 78 L288 70 L324 52 L360 40 L400 22" fill="none" stroke="var(--accent)" strokeWidth="2.5" />
+              <path className="chart-line" data-draw="" d="M0 138 L36 130 L72 132 L108 118 L144 112 L180 96 L216 100 L252 78 L288 70 L324 52 L360 40 L400 22" fill="none" stroke="var(--accent)" strokeWidth="2.5" />
             </svg>
             <p className="label muted" style={{ marginTop: 12 }}>{ads.exampleNote}</p>
           </div>
 
-          <div className="panel">
+          <div className="panel" data-tilt="">
             <h3 className="panel-title"><span>{ads.wallTitle}</span></h3>
             <ul className="wall" style={{ listStyle: "none", margin: 0, padding: 0 }}>
               {WALL.map((w) => (
@@ -68,7 +69,7 @@ export function ActAds() {
           </div>
         </div>
 
-        <div className="ads-cols">
+        <div className="ads-cols" data-reveal="up">
           <p className="muted credit">Creative shown is motion and 3D work by Phillips Digital, used as examples.</p>
           <div>
             <h3 className="get-title" style={{ color: "var(--accent)" }}>{ads.getTitle}</h3>

@@ -131,9 +131,9 @@ html[data-motion="reduce"] .grain { animation: none; }
 @media (prefers-reduced-motion: reduce) { html:not([data-motion="full"]) .grain { animation: none; } }
 
 /* ---------- the signal field (fixed behind the hero and Act 1) ---------- */
-.signal { position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0; transition: opacity 1.8s cubic-bezier(.16, 1, .3, 1); }
-.signal.on { opacity: 1; }
-.signal canvas { display: block; }
+.signal-layer { position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0; transition: opacity 1.8s cubic-bezier(.16, 1, .3, 1); }
+.signal-layer.on { opacity: 1; }
+.signal-layer canvas { display: block; }
 .act { z-index: 1; }
 html.has-field .hero { background: transparent; }
 html.has-field .hero-poster { background: radial-gradient(60% 45% at 50% 42%, rgba(255,90,31,.12), transparent 70%); }
@@ -160,3 +160,54 @@ html.has-field .is-staged .w-main { opacity: 0; }
 .is-staged .applied-cell { border-color: rgba(242,239,233,.18); will-change: transform; }
 .is-staged .cell-ink { --cbg: rgba(242,239,233,.06); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
 .is-staged .brand-cols { position: relative; z-index: 1; }
+
+/* ---------- acts 2 to 7 over the field: one dark, continuous space ---------- */
+.act { transition: background-color .8s ease, color .8s ease; }
+html.has-field .act-ads, html.has-field .act-content, html.has-field .act-web,
+html.has-field .act-proof, html.has-field .act-process, html.has-field .act-signal { background: transparent; }
+html.has-field .act-web { --bg: var(--ink); --fg: var(--bone); color: var(--bone); }
+html.has-field .act-process { --bg: var(--ink); --fg: var(--bone); --accent: var(--volt); --accent-2: rgba(242,239,233,.22); color: var(--bone); }
+html.has-field .ads-floor, html.has-field .beams { display: none; }
+html.has-field .ads::before { opacity: .5; }
+
+/* ads: glass control room */
+html.has-field .panel { background: rgba(5,6,10,.5); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+[data-tilt] { transform-style: preserve-3d; will-change: transform; }
+.chart-line { filter: drop-shadow(0 0 6px rgba(0,240,255,.7)); }
+
+/* content: the reel travels sideways on wide screens */
+.reel.is-h { overflow: hidden; }
+.reel.is-h .reel-track { overflow: visible; scroll-snap-type: none; width: max-content; padding-inline: 12vw; }
+.reel.is-h .frame { will-change: transform; }
+html.has-field .frame { background: rgba(5,4,3,.75); box-shadow: 0 40px 80px -30px rgba(255,181,71,.25); }
+
+/* web: dark glass over pastel light */
+html.has-field .web .glass { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.16); box-shadow: 0 40px 80px -40px rgba(207,245,231,.35); color: var(--bone); }
+html.has-field .web .browser-bar { border-color: rgba(255,255,255,.12); }
+html.has-field .web .browser-bar i { background: rgba(255,255,255,.3); }
+html.has-field .web .browser-bar span, html.has-field .web .search-q { background: rgba(255,255,255,.1); }
+html.has-field .web .mock-hero { color: var(--web-fg); }
+html.has-field .web .mock-row div { background: rgba(255,255,255,.1); }
+html.has-field .web .search li { background: rgba(255,255,255,.07); }
+html.has-field .web .search li.you { background: var(--web-accent-2); color: var(--web-fg); }
+[data-float] { will-change: transform; }
+
+/* proof: cards lean toward the cursor */
+.case-card { transition: box-shadow .4s ease; }
+.case-card:hover { box-shadow: 0 50px 90px -40px rgba(212,255,58,.35); }
+
+/* process: the line draws, steps light up as you pass */
+.steps-wrap { position: relative; }
+.steps-line { position: absolute; left: 6px; top: calc(var(--s-8) + 6px); bottom: 6px; width: 1px; background: var(--accent); transform-origin: top; transform: scaleY(1); box-shadow: 0 0 10px var(--accent); }
+html.js .steps-line { transform: scaleY(0); }
+html[data-motion="reduce"] .steps-line { transform: scaleY(1); }
+.steps li::before { transition: background .4s ease, box-shadow .4s ease, transform .4s cubic-bezier(.16,1,.3,1); }
+.steps li.lit::before { background: var(--volt); box-shadow: 0 0 14px var(--volt); transform: scale(1.35); }
+html.has-field .steps li p { color: color-mix(in srgb, var(--bone) 82%, var(--ink)); }
+
+/* signal: pinned, the field collapses into the point the button grows from */
+.signal[data-finale] { min-height: 100svh; }
+.signal-dot-target { display: inline-block; margin-top: var(--s-6); transform-origin: 50% 50%; }
+.signal-dot-target .btn-volt { margin-top: 0; box-shadow: 0 0 40px rgba(212,255,58,.45), 0 0 120px rgba(212,255,58,.25); }
+.steps-wrap .steps::before { display: none; }
+.footer { position: relative; z-index: 1; }

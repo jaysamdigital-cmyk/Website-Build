@@ -7,6 +7,7 @@ import { Proof } from "@/components/acts/proof/Proof";
 import { Process } from "@/components/acts/process/Process";
 import { Signal } from "@/components/acts/signal/Signal";
 import { SignalBackdrop } from "@/components/three/SignalBackdrop";
+import { Reveals } from "@/components/motion/Reveals";
 
 /* The journey: from dark to signal. */
 export default function Home() {
@@ -23,6 +24,7 @@ export default function Home() {
       <Proof />
       <Process />
       <Signal />
+      <Reveals />
     </>
   );
 }

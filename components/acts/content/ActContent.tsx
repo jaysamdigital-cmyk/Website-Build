@@ -2,19 +2,19 @@ import Image from "next/image";
 import { content } from "@/content/copy";
 import { reel } from "@/content/reel";
 
-/* Act 3: warm cinematic film reel. Static version is a native swipe carousel with scroll snap.
-   Phase 3 pins it and moves the track sideways on desktop. */
+/* Act 3: warm cinematic film reel. The signal winds into a film-strip spiral behind it.
+   Phones and reduced motion: a native swipe carousel with scroll snap. Wide screens: the reel pins and travels sideways. */
 export function ActContent() {
   return (
-    <section id="content" className="act act-content content" aria-labelledby="content-title">
+    <section id="content" className="act act-content content" aria-labelledby="content-title" data-act="03" data-act-name="Content" data-theme="dark" data-field="" data-form="9">
       <div className="wrap">
         <p className="label" style={{ color: "var(--accent)" }}>{content.service}</p>
-        <h2 id="content-title" style={{ marginTop: 16 }}>{content.title}</h2>
-        <p className="content-sub">{content.sub}</p>
-        <p className="content-body muted">{content.body}</p>
+        <h2 id="content-title" style={{ marginTop: 16 }} data-reveal="lines">{content.title}</h2>
+        <p className="content-sub" data-reveal="up">{content.sub}</p>
+        <p className="content-body muted" data-reveal="up">{content.body}</p>
       </div>
 
-      <div className="reel" role="region" aria-label={content.reelLabel}>
+      <div className="reel" role="region" aria-label={content.reelLabel} data-hscroll="">
         <ol className="reel-track" style={{ listStyle: "none", margin: 0 }} tabIndex={0}>
           {reel.map((f, i) => (
             <li key={f.id}>
@@ -22,7 +22,7 @@ export function ActContent() {
                 <div className="frame-media">
                   {f.video ? (
                     // decorative, muted, plays only in view (Phase 3); poster until then
-                    <video aria-hidden="true" muted loop playsInline preload="none" poster={f.poster} width={f.width} height={f.height}>
+                    <video aria-hidden="true" muted loop playsInline preload="none" data-autoplay="" poster={f.poster} width={f.width} height={f.height}>
                       <source src={f.video.webm} type="video/webm" />
                       <source src={f.video.mp4} type="video/mp4" />
                     </video>
@@ -39,7 +39,7 @@ export function ActContent() {
 
       <div className="wrap">
         <p className="muted label reel-foot">{content.reelCredit}</p>
-        <div className="content-cols">
+        <div className="content-cols" data-reveal="up">
           <div />
           <div>
             <h3 className="get-title" style={{ color: "var(--accent)" }}>{content.getTitle}</h3>
