@@ -74,7 +74,7 @@ html.preload .preloader { display: block; position: fixed; inset: 0; z-index: 90
 /* mock-ups: surfaces use the cell's text colour, details use the cell's background */
 .mock { width: 74%; aspect-ratio: 1.25; display: grid; place-items: center; position: relative; }
 .mock svg { height: auto; }
-.mock-card svg, .sign-board svg, .avatar-ring svg, .jar-label svg { color: inherit; }
+.mock-card svg, .sign-board svg, .avatar-ring svg, .jar-label svg { color: inherit; --gem: currentColor; }
 .mock-card .mock-lines { justify-items: end; }
 .mock-lines { display: grid; gap: 6px; }
 .mock-lines i { display: block; height: 4px; width: 70px; max-width: 100%; background: currentColor; }
@@ -159,6 +159,8 @@ html.has-field .is-staged .w-main { opacity: 0; }
 .is-staged .applied { border-color: rgba(242,239,233,.25); }
 .is-staged .applied-cell { border-color: rgba(242,239,233,.18); will-change: transform; }
 .is-staged .cell-ink { --cbg: rgba(242,239,233,.06); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+/* the glass cell makes --a almost transparent; the bone board needs solid ink type and an ink-framed diamond */
+.is-staged .cell-ink:not(:hover) .sign-board { color: var(--ink); }
 .is-staged .brand-cols { position: relative; z-index: 1; }
 
 /* ---------- acts 2 to 7 over the field: one dark, continuous space ---------- */
