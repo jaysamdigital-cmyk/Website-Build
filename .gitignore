@@ -6,3 +6,6 @@ node_modules/
 out/
 next-env.d.ts
 *.tsbuildinfo
+
+# demo recordings (finished media stays out of git)
+/show/
