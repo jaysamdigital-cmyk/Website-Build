@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { legal } from "@/content/copy";
+import { PageHead } from "@/components/ui/PageHead";
 
 export const metadata: Metadata = { title: "Cookie policy", description: "Which cookies the JASPA Creative website uses and how to control them.", alternates: { canonical: "/cookies" } };
 
@@ -8,7 +9,7 @@ export default function Page() {
   return (
     <section className="act act-proof page">
       <div className="wrap" style={{ maxWidth: 820 }}>
-        <h1>Cookie policy</h1>
+        <PageHead kicker={legal.kicker} title="Cookie policy" />
         <p className="placeholder-flag" style={{ marginTop: 24 }}>{legal.placeholder}</p>
         <div className="prose muted">
           <h2>Who we are</h2>

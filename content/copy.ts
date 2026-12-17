@@ -178,6 +178,7 @@ export const footer = {
 };
 
 export const about = {
+  kicker: "About / The studio",
   title: "About JASPA",
   intro:
     "JASPA Creative is run by two founders who got tired of small brands being treated as small jobs. We work with a few clients at a time, so you always deal with us.",
@@ -189,6 +190,7 @@ export const about = {
 };
 
 export const contact = {
+  kicker: "Contact / Start here",
   title: "Contact",
   intro: "The quickest way to start is a free 30-minute call. If you would rather write, use the form or email us.",
   formTitle: "Send us a message",
@@ -212,5 +214,6 @@ export const notFound = {
 };
 
 export const legal = {
+  kicker: "Legal",
   placeholder: "Placeholder text. Replace with your real policy before launch.",
 };

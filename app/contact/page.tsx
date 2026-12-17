@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { contact, signal, cta, site } from "@/content/copy";
 import { ContactForm } from "./ContactForm";
+import { PageHead } from "@/components/ui/PageHead";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -12,9 +13,8 @@ export default function Contact() {
   return (
     <section className="act act-proof page">
       <div className="wrap">
-        <h1>{contact.title}</h1>
-        <p className="lead muted">{contact.intro}</p>
-        <div className="contact-grid">
+        <PageHead kicker={contact.kicker} title={contact.title} lead={contact.intro} />
+        <div className="contact-grid" data-reveal="tilt">
           <div id="book" className="book-box">
             <h2 style={{ fontFamily: "var(--font-serif)", fontSize: "var(--step-2)" }}>{signal.panelTitle}</h2>
             {site.bookingUrl ? (

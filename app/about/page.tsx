@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { about, cta } from "@/content/copy";
+import { PageHead } from "@/components/ui/PageHead";
 
 export const metadata: Metadata = {
   title: "About",
@@ -11,9 +12,8 @@ export default function About() {
   return (
     <section className="act act-proof page">
       <div className="wrap">
-        <h1>{about.title}</h1>
-        <p className="lead muted">{about.intro}</p>
-        <ul className="founders" style={{ listStyle: "none", padding: 0 }}>
+        <PageHead kicker={about.kicker} title={about.title} lead={about.intro} />
+        <ul className="founders" style={{ listStyle: "none", padding: 0 }} data-reveal="tilt">
           {about.founders.map((f, i) => (
             <li key={i}>
               {/* PLACEHOLDER photo: replace with a real portrait via next/image */}
@@ -24,7 +24,7 @@ export default function About() {
             </li>
           ))}
         </ul>
-        <p style={{ marginTop: 48 }}><a className="btn btn-volt" href="/#book" data-book>{cta.main}</a></p>
+        <p style={{ marginTop: 48 }} data-reveal="up"><a className="btn btn-volt" href="/#book" data-book>{cta.main}</a></p>
       </div>
     </section>
   );
