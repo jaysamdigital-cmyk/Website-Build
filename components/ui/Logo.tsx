@@ -1,11 +1,35 @@
-/* JASPA mark: the J with its signal diamond. Single paths, so the thread can draw it later (DrawSVG). */
+import { MARK, WORD, gemPath } from "./brand";
+
+const GEM = "var(--gem, var(--volt))";
+
+/* JASPA mark: the heavy J, its top bar reaching left, a small gap, then the diamond. */
 export function Mark({ className, title }: { className?: string; title?: string }) {
+  const [cx, cy, r] = MARK.gem;
   return (
-    <svg className={className} viewBox="52 34 152 182" role={title ? "img" : undefined} aria-hidden={title ? undefined : true}>
+    <svg className={className} viewBox="38 29 106 142" role={title ? "img" : undefined} aria-hidden={title ? undefined : true}>
       {title ? <title>{title}</title> : null}
-      <path className="mark-j" fill="none" stroke="currentColor" strokeWidth="18" strokeLinejoin="miter"
-        d="M113.5 59.5H181.5V159.5A44 44 0 0 1 93.5 159.5" />
-      <path className="mark-dot" fill="var(--volt)" d="M81.5 43.5L97.5 59.5L81.5 75.5L65.5 59.5Z" />
+      {MARK.rects.map(([x, y, w, h], i) => <rect key={i} x={x} y={y} width={w} height={h} fill="currentColor" />)}
+      <path d={MARK.bowl} fill="none" stroke="currentColor" strokeWidth={MARK.stroke} />
+      <path className="mark-dot" fill={GEM} d={gemPath(cx, cy, r)} />
+      <path fill="var(--volt)" d={gemPath(cx, cy, r * 0.45)} />
+    </svg>
+  );
+}
+
+/* JASPA wordmark: square letters whose top bars reach left like the J, and a diamond bridging each A.
+   stacked adds CREATIVE beneath, spaced to the full width. */
+export function Wordmark({ className, stacked = false, title }: { className?: string; stacked?: boolean; title?: string }) {
+  const h = stacked ? 156 : 108;
+  return (
+    <svg className={className} viewBox={`-10 -4 ${WORD.w + 12} ${h}`} role={title ? "img" : undefined} aria-hidden={title ? undefined : true}>
+      {title ? <title>{title}</title> : null}
+      {WORD.rects.map(([x, y, w, hh], i) => <rect key={i} x={x} y={y} width={w} height={hh} fill="currentColor" />)}
+      {WORD.strokes.map(([d, sw], i) => <path key={i} d={d} fill="none" stroke="currentColor" strokeWidth={sw} />)}
+      {WORD.frames.map(([cx, cy, r], i) => <path key={i} d={gemPath(cx, cy, r)} fill={GEM} />)}
+      {WORD.cores.map(([cx, cy, r], i) => <path key={i} d={gemPath(cx, cy, r)} fill="var(--volt)" />)}
+      {stacked ? (
+        <text x="0" y="146" textLength={WORD.w} lengthAdjust="spacing" fill="currentColor" style={{ font: "500 26px var(--font-body), sans-serif" }}>CREATIVE</text>
+      ) : null}
     </svg>
   );
 }
@@ -13,9 +37,8 @@ export function Mark({ className, title }: { className?: string; title?: string 
 export function Logo() {
   return (
     <a className="logo" href="/" aria-label="JASPA Creative, home">
-      <Mark />
-      <span aria-hidden="true" style={{ display: "grid", gap: 4 }}>
-        <span className="logo-word">JASPA</span>
+      <span aria-hidden="true" style={{ display: "grid", gap: 6 }}>
+        <Wordmark className="logo-svg" />
         <span className="logo-sub">CREATIVE</span>
       </span>
     </a>

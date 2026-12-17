@@ -20,9 +20,9 @@ const CELLS = [
   { id: "avatar", colour: "cobalt" },
   { id: "label", colour: "bone" },
 ];
-// lead-in from far left into the J's top bar (bar starts at x 113.5); 86.8 % of the path is lead-in
-const THREAD = "M-1900 59.5H181.5V159.5A44 44 0 0 1 93.5 159.5";
-const LEAD = 0.868;
+// lead-in from far left into the J's top bar (bar starts at x 90); the rest is bar, stem and bowl at stroke 34
+const THREAD = "M-1900 53H123V124A26 26 0 0 1 71 124";
+const LEAD = 1990 / (2023 + 71 + Math.PI * 26);
 
 function Mock({ id }: { id: string }) {
   if (id === "card") return (
@@ -95,7 +95,7 @@ export function ActBrand() {
       tl.fromTo(signal, { brand: 0 }, { brand: 1, duration: 1.2, ease: "sine.inOut" }, 0)
         .fromTo(el.querySelector(".stage-head"), { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: fluid }, 0.2)
         .to(thread, { drawSVG: `0% ${LEAD * 100}%`, duration: 0.5, ease: "power2.inOut" }, 0)
-        .to(thread, { drawSVG: "0% 100%", attr: { "stroke-width": 18 }, duration: 0.5, ease: "power3.inOut" }, 0.4)
+        .to(thread, { drawSVG: "0% 100%", attr: { "stroke-width": 34 }, duration: 0.5, ease: "power3.inOut" }, 0.4)
         .to(thread, { drawSVG: `${LEAD * 100}% 100%`, duration: 0.4, ease: "power3.inOut" }, 0.75)
         .to(el.querySelector(".mark-dot-big"), { scale: 1, rotation: 0, duration: 0.3, ease: fluid }, 0.95)
         .to({}, { duration: 0.4 });
@@ -160,9 +160,9 @@ export function ActBrand() {
         </div>
 
         <div className="mark-panel" aria-hidden="true">
-          <svg className="big-mark" viewBox="27 23 200 200">
-            <path className="thread-path" d={THREAD} fill="none" stroke="currentColor" strokeWidth="18" strokeLinejoin="miter" />
-            <path className="mark-dot-big" fill="var(--brand-accent)" d="M81.5 43.5L97.5 59.5L81.5 75.5L65.5 59.5Z" />
+          <svg className="big-mark" viewBox="-9 0 200 200">
+            <path className="thread-path" d={THREAD} fill="none" stroke="currentColor" strokeWidth="34" strokeLinejoin="miter" />
+            <path className="mark-dot-big" fill="var(--brand-accent)" d="M62.5 32.6L82.9 53L62.5 73.4L42.1 53Z" />
           </svg>
         </div>
 

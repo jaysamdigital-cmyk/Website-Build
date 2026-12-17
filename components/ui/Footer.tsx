@@ -1,4 +1,5 @@
 import { footer, site, nav } from "@/content/copy";
+import { Wordmark } from "./Logo";
 import { services } from "@/content/services";
 
 export function Footer() {
@@ -22,7 +23,7 @@ export function Footer() {
             <ul>{site.socials.map((s) => <li key={s.label}><a href={s.href} rel="noopener">{s.label}</a></li>)}</ul>
           </div>
         </div>
-        <p className="wordmark" aria-hidden="true">{footer.wordmark}</p>
+        <div className="wordmark" aria-hidden="true"><Wordmark stacked /></div>
         <div className="footer-legal">
           <p>{site.company}</p>
           <p style={{ display: "flex", gap: 24 }}>{footer.legal.map((l) => <a key={l.href} href={l.href}>{l.label}</a>)}</p>

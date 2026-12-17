@@ -153,22 +153,25 @@ function thread(out: Float32Array, n: number, halfW: number) {
   for (let i = 0; i < n; i++) out.set([(Math.random() * 2 - 1) * halfW * 1.15, gauss() * 0.01, (Math.random() - 0.5) * 0.05, Math.random() < 0.3 ? 1 : 0], i * 4);
 }
 
-// the J from the logo: bar, stem and bowl, stroke width 18 in a 200 unit box, plus the diamond
+// the J from the logo (16.8): stem, bar reaching left, heavy bowl, and the diamond, in a 200 unit box
 function mark(out: Float32Array, n: number) {
   const unit = (0.56 * 2 * HALF_H) / 200;
-  const cx = 127, cy = 123;
+  const cx = 91, cy = 100;
   const put = (i: number, x: number, y: number, accent: number) =>
     out.set([(x - cx) * unit, -(y - cy) * unit, (Math.random() - 0.5) * 0.08, accent], i * 4);
   for (let i = 0; i < n; i++) {
-    if (Math.random() < 0.12) {
+    const k = Math.random();
+    if (k < 0.12) {
+      // diamond centred at (62.5, 53), half-diagonal 20.4
       const u = Math.random() * 2 - 1, v = Math.random() * 2 - 1;
-      put(i, 81.5 + (u - v) * 8, 59.5 + (u + v) * 8, 1);
-      continue;
+      put(i, 62.5 + (u - v) * 10.2, 53 + (u + v) * 10.2, 1);
+    } else if (k < 0.2) put(i, 90 + Math.random() * 16, 36 + Math.random() * 34, 0);
+    else if (k < 0.58) put(i, 106 + Math.random() * 34, 36 + Math.random() * 88, 0);
+    else {
+      // lower half ring: centre (97, 124), radii 9 to 43
+      const th = Math.random() * Math.PI, r = Math.sqrt(81 + Math.random() * (1849 - 81));
+      put(i, 97 + r * Math.cos(th), 124 + r * Math.sin(th), 0);
     }
-    const L = Math.random() * 306, off = (Math.random() - 0.5) * 18;
-    if (L < 68) put(i, 113.5 + L, 59.5 + off, 0);
-    else if (L < 168) put(i, 181.5 + off, 59.5 + (L - 68), 0);
-    else { const th = (L - 168) / 44, r = 44 + off; put(i, 137.5 + r * Math.cos(th), 159.5 + r * Math.sin(th), 0); }
   }
 }
 
