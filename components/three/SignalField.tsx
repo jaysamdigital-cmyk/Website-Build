@@ -403,7 +403,15 @@ function Field({ count }: { count: number }) {
     // fade the field out as the last section that uses it leaves the screen
     let bottom = 0;
     document.querySelectorAll<HTMLElement>("[data-field]").forEach((el) => { bottom = Math.max(bottom, el.getBoundingClientRect().bottom); });
-    const want = Math.max(0, Math.min(1, bottom / innerHeight));
+    // sections with their own scene (data-scene) take over: the field dissolves while they fill the screen
+    let cover = 0;
+    document.querySelectorAll<HTMLElement>("[data-scene]").forEach((el) => {
+      const r = el.getBoundingClientRect();
+      const inn = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight * 0.6)));
+      const out = Math.min(1, Math.max(0, r.bottom / (innerHeight * 0.6)));
+      cover = Math.max(cover, Math.min(inn, out));
+    });
+    const want = Math.max(0, Math.min(1, bottom / innerHeight)) * (1 - 0.94 * cover);
     s.opacity += (want - s.opacity) * (1 - Math.exp(-dt * 6));
     u.uOpacity.value = s.opacity;
 

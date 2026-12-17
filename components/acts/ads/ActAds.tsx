@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { ads } from "@/content/copy";
+import { LiquidScene } from "@/components/three/LiquidScene";
 
 const fmt = (n: number) => n.toLocaleString("en-GB");
 const FEED = [
@@ -15,10 +16,12 @@ const WALL_ALT: Record<string, string> = {
 };
 
 /* Act 2: retro neon tech. A dark control room: feed, dashboard, creative wall.
-   Behind it the signal rises into neon columns; panels swing in and lean toward the cursor. */
+   Behind it a glossy black liquid rises, reaches for the cursor and writhes (LiquidScene);
+   the particle field steps aside while it is on screen. Panels swing in and lean toward the cursor. */
 export function ActAds() {
   return (
-    <section id="ads" className="act act-ads ads" aria-labelledby="ads-title" data-act="02" data-act-name="Paid social and ads" data-theme="dark" data-field="" data-form="8">
+    <section id="ads" className="act act-ads ads" aria-labelledby="ads-title" data-act="02" data-act-name="Paid social and ads" data-theme="dark" data-field="" data-form="8" data-scene="liquid">
+      <LiquidScene />
       <div className="ads-floor" aria-hidden="true" />
       <div className="wrap">
         <div className="ads-head">
