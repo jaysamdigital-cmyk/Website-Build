@@ -1,8 +1,7 @@
 "use client";
 /* Act 0: dark cinematic. The JASPA Creative wordmark is the centrepiece; the headline under it is
    real HTML and names the studio for screen readers. WebGL fades in behind once loaded.
-   Scroll: line 2 rises in, the wordmark melts and drips (HeroMelt), the melted
-   wordmark dissolves, the light gathers into the thread, then Act 1 is underneath. */
+   Scroll: line 2 rises in, the wordmark dissolves, the light gathers into the thread, then Act 1 is underneath. */
 import { useRef } from "react";
 import { gsap, SplitText, useGSAP } from "@/lib/gsap";
 import { motionTokens } from "@/lib/motion";
@@ -10,7 +9,6 @@ import { useReducedMotion } from "@/lib/useReducedMotion";
 import { signal } from "@/lib/signal";
 import { hero } from "@/content/copy";
 import { Wordmark } from "@/components/ui/Logo";
-import { HeroMelt } from "@/components/three/HeroMelt";
 
 export const introReady = () => new Promise<void>((resolve) => {
   const w = window as Window & { __jaspaIntro?: boolean };
@@ -24,7 +22,7 @@ export function Hero() {
   const reduced = useReducedMotion();
 
   useGSAP(() => {
-    if (reduced) { signal.hero = 0; signal.drip = 0; return; }
+    if (reduced) { signal.hero = 0; return; }
     const el = root.current!;
     const { ease, duration } = motionTokens.cinematic;
     const mm = gsap.matchMedia();
@@ -51,9 +49,9 @@ export function Hero() {
         defaults: { ease: "none" },
         scrollTrigger: {
           trigger: el, start: "top top", end: desktop ? "+=170%" : "+=90%", pin: true, scrub: 1,
-          onUpdate: (self) => { signal.hero = Math.min(1, self.progress / 0.8); signal.drip = Math.min(1, self.progress / 0.65); },
-          onLeave: () => { signal.hero = 1; signal.drip = 1; },
-          onLeaveBack: () => { signal.hero = 0; signal.drip = 0; },
+          onUpdate: (self) => { signal.hero = Math.min(1, self.progress / 0.8); },
+          onLeave: () => { signal.hero = 1; },
+          onLeaveBack: () => { signal.hero = 0; },
         },
       });
       tl.to(s2.lines, { yPercent: 0, duration: 0.16, ease: "power3.out" }, 0)
@@ -67,7 +65,7 @@ export function Hero() {
       // phones have no Act 1 stage, so the thread opens straight into the bone page
       if (!desktop) tl.fromTo(el.querySelector(".hero-wipe"), { clipPath: "inset(50% 0% 50% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.2, ease: "expo.in" }, 0.8);
 
-      return () => { s1.revert(); s2.revert(); signal.hero = 0; signal.drip = 0; };
+      return () => { s1.revert(); s2.revert(); signal.hero = 0; };
     });
     return () => mm.revert();
   }, { scope: root, dependencies: [reduced], revertOnUpdate: true });
@@ -79,7 +77,6 @@ export function Hero() {
       <div className="hero-stage" aria-hidden="true">
         <div className="hero-stage-in">
           <div className="hero-mark" ref={mark}><Wordmark stacked /></div>
-          <HeroMelt markRef={mark} />
         </div>
       </div>
       <div className="wrap hero-inner">

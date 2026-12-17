@@ -236,11 +236,8 @@ html:has(.page) .nav { color: var(--bone); --gem: var(--volt); }
 html:has(.page) .nav::before { background: rgba(11,11,12,.86); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(242,239,233,.08); }
 html:has(.page) .motion-toggle, html:has(.page) .nav-menu summary { color: var(--bone); border-color: rgba(242,239,233,.35); background: transparent; }
 
-/* Act 2 liquid scene: the canvas sticks to the screen while the section passes, under the copy and panels */
-.liquid { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
-.liquid canvas { position: sticky; top: 0; display: block; width: 100%; height: 100svh; }
 
-/* ---------- act 0: the wordmark, which melts on scroll ---------- */
+/* ---------- act 0: the wordmark ---------- */
 .hero { --hero-low: 430px; }
 .hero-stage { position: absolute; inset: 0; z-index: 1; pointer-events: none; transform-origin: 50% 38%; }
 /* no translate here: HeroDrip reads the box with offsetLeft and offsetTop */
@@ -249,11 +246,7 @@ html:has(.page) .motion-toggle, html:has(.page) .nav-menu summary { color: var(-
   top: calc(88px + (100svh - 88px - var(--hero-low)) / 2 - var(--mw) * .1674); color: var(--bone); --gem: var(--volt); }
 .hero-mark svg { display: block; width: 100%; height: auto; }
 .hero-stage-in { position: absolute; inset: 0; }
-.hero-mark.is-melt :is(rect, path) { opacity: 0; }   /* the liquid canvas draws the letters then */
-.hero-drip { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .hero .hero-title { font-size: clamp(1.9rem, 1.2rem + 2.2vw, 3.4rem); max-width: 24ch; }
 .hero .hero-intro { max-width: 52ch; }
 .hero .scroll-cue { margin-top: var(--s-2); }
 @media (max-width: 767px) { .hero { --hero-low: 440px; } }
-/* the liquid shows through the panels; keep them dark enough for their text */
-html.has-field .ads[data-scene] .panel { background: rgba(5,6,10,.84); }
