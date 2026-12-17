@@ -213,3 +213,19 @@ html.has-field .steps li p { color: color-mix(in srgb, var(--bone) 82%, var(--in
 .signal-dot-target .btn-volt { margin-top: 0; box-shadow: 0 0 40px rgba(212,255,58,.45), 0 0 120px rgba(212,255,58,.25); }
 .steps-wrap .steps::before { display: none; }
 .footer { position: relative; z-index: 1; }
+
+/* ---------- mobile polish ---------- */
+@media (max-width: 899px) {
+  /* a solid, blurred bar so headings never sit under the logo */
+  .nav::before { background: rgba(11,11,12,.86); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(242,239,233,.08); }
+  html[data-theme="light"] .nav::before { background: rgba(242,239,233,.9); border-bottom-color: rgba(11,11,12,.08); }
+  /* copy stays readable when a formation passes behind it */
+  html.has-field .act[data-field] :is(p, li):not(:is(.case-card, .panel, .glass) *) { text-shadow: 0 0 14px rgba(11,11,12,.95), 0 0 3px rgba(11,11,12,.9); }
+  /* close the dead space between the final call and the footer */
+  .signal[data-finale] { min-height: 86svh; padding-bottom: var(--s-4); }
+  .footer { padding-top: var(--s-6); }
+}
+@media (max-width: 767px) {
+  /* the act counter sat on top of cards and copy; the corners carry the frame on phones */
+  .hud-right { display: none; }
+}
