@@ -1,7 +1,8 @@
 "use client";
-/* Act 2 scene: glossy black liquid, symbiote-like. A raymarched pool with blobs that rise as the
+/* Act 2 scene: the hero's melting liquid, in 3D. A raymarched mass of blobs that rise as the
    section enters, a tendril that reaches for the cursor, and smaller tendrils that writhe; the skin shivers near the cursor.
-   Lit like a studio: neon strips in the reflections and a volt rim. Plain WebGL2, one full-screen
+   Drops neck off its underside and fall. Shaded as the hero's glossy paint, dimmed to a pearl so the
+   copy over it keeps its contrast, with neon strips in the reflections and volt near the cursor. Plain WebGL2, one full-screen
    triangle, rendered at a reduced resolution that adapts to the device. Skipped under reduced motion
    or without WebGL2; the section keeps its CSS look then. */
 import { useEffect, useRef, useState } from "react";
@@ -39,13 +40,25 @@ float map(vec3 p) {
   float t = uTime * .55;
   float rise = mix(-3.4, 0., uRise);
   vec3 c = vec3(uSide, rise, 0.);
-  // the pool
-  float d = p.y - (-1.55 + rise * .35 + .07 * sin(p.x * 1.8 + t * 2.) * cos(p.z * 2.2 - t));
+  float d = 1e3;
   // the mass: blobs that roll and merge
   for (int i = 0; i < 5; i++) {
     float fi = float(i);
     vec3 bp = c + vec3(sin(t * .7 + fi * 1.7) * 1.05, sin(t * .9 + fi * 2.3) * .55 - .25 + .2 * fi / 4., cos(t * .6 + fi * 1.3) * .55);
     d = smin(d, length(p - bp) - (.4 + .12 * sin(fi * 3.1 + t)), .6);
+  }
+  // drops gather under the mass, stretch on a neck, let go and fall (the same melt as the hero)
+  for (int i = 0; i < 3; i++) {
+    float fi = float(i);
+    float ph = fract(t * (.42 + .07 * fi) + fi * .37);
+    float x = c.x + (fi - 1.) * .62 + .1 * sin(t + fi);
+    float y0 = c.y - .72 + .12 * sin(t * .9 + fi * 2.);
+    float dy = y0 - .15 - 5.5 * ph * ph;
+    float st = 1. + 1.6 * ph;
+    float drop = length((p - vec3(x, dy, 0.)) / vec3(1. / sqrt(st), st, 1. / sqrt(st))) * mix(1., .55, ph) - .15;
+    d = smin(d, drop, .12);
+    float neck = smoothstep(.3, 0., ph);
+    if (neck > 0.) d = smin(d, sdRoundCone(p, vec3(x, y0 + .25, 0.), vec3(x, dy, 0.), .22 * neck + .02, .07 * neck + .01), .2);
   }
   // tendrils: three writhe out of the mass, each in two segments so they curve
   for (int i = 0; i < 3; i++) {
@@ -93,18 +106,21 @@ void main() {
   vec3 n = nor(p);
   float mag = gMag;
   vec3 v = -rd;
-  float fre = pow(1. - max(dot(n, v), 0.), 3.);
   vec3 r = reflect(rd, n);
-  // studio reflections: a soft top strip, magenta and cyan panels, all on black
-  float top = smoothstep(.09, .0, abs(r.y - .62)) * smoothstep(-.9, .2, r.z);
-  float magenta = smoothstep(.2, 0., abs(r.x + .72)) * smoothstep(-.3, .5, r.y);
-  float cyan = smoothstep(.2, 0., abs(r.x - .78)) * smoothstep(-.3, .5, r.y);
-  vec3 env = vec3(.01) + top * vec3(.92, .95, .88) + magenta * vec3(1., .17, .84) * .75 + cyan * vec3(0., .94, 1.) * .75;
-  vec3 col = vec3(.006, .006, .008) + env * (.12 + .88 * fre);
-  col += vec3(.83, 1., .23) * pow(fre, 1.5) * (.015 + .5 * mag);  // volt rim, mostly near the cursor
-  col += pow(max(dot(r, normalize(vec3(.35, .85, .5))), 0.), 70.) * .9; // key light highlight
-  col = col / (1. + col);                                          // gentle tone map
-  col = pow(col, vec3(.85));
+  // the hero's liquid paint, as a dimmer pearl so the copy over it keeps its contrast; volt near the cursor
+  vec3 L = normalize(vec3(-.45, .6, .66));
+  float diff = max(dot(n, L), 0.);
+  float fre = pow(1. - max(dot(n, v), 0.), 2.);
+  vec3 base = vec3(.3, .3, .31);
+  vec3 col = base * (.35 + .65 * diff) * mix(1., .55, fre);
+  float top = smoothstep(.18, .0, abs(r.y - .55));
+  float magenta = smoothstep(.25, 0., abs(r.x + .62)) * smoothstep(-.4, .3, r.y);
+  float cyan = smoothstep(.25, 0., abs(r.x - .7)) * smoothstep(-.4, .3, r.y);
+  col += (top * vec3(1.) + magenta * vec3(1., .17, .84) + cyan * vec3(0., .94, 1.)) * fre * .4;
+  col += pow(max(dot(r, normalize(vec3(-.35, .5, .8))), 0.), 60.) * .75;
+  col += pow(max(dot(r, normalize(vec3(.5, .35, .8))), 0.), 140.) * .45;
+  col += vec3(.83, 1., .23) * fre * smoothstep(.2, .9, mag) * .4;  // a volt edge where the cursor is
+  col = min(col, vec3(1.));
   float fade = smoothstep(11., 7., t);
   o = vec4(col * fade, fade);
 }`;

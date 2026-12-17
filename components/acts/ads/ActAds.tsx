@@ -16,7 +16,7 @@ const WALL_ALT: Record<string, string> = {
 };
 
 /* Act 2: retro neon tech. A dark control room: feed, dashboard, creative wall.
-   Behind it a glossy black liquid rises, reaches for the cursor and writhes (LiquidScene);
+   Behind it the hero's liquid rises as a pearl mass, drips, and reaches for the cursor (LiquidScene);
    the particle field steps aside while it is on screen. Panels swing in and lean toward the cursor. */
 export function ActAds() {
   return (
