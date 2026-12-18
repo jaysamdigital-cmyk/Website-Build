@@ -54,14 +54,21 @@ export function Hero() {
         if (skip) signal.bangAt = signal.bangAt || -1;
         else {
           banged = true;
-          // a point of light gathers, then detonates: flash, two shockwave rings, the stars rush into place
-          intro.fromTo(".bang-core", { scale: 0.1, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.5, ease: "power3.in" }, 0.15)
-            .to(".bang-core", { scale: 1.35, duration: 0.12, ease: "sine.inOut", yoyo: true, repeat: 1 }, ">")
+          // a point of light gathers, swells, collapses and trembles, then detonates:
+          // a white-out, a shake, three shockwave rings, and the stars rush into place
+          const shake = [el.querySelector(".hero-bang"), stars, document.querySelector(".signal-layer")].filter(Boolean);
+          intro.fromTo(".bang-core", { scale: 0.1, autoAlpha: 0 }, { scale: 1.6, autoAlpha: 1, duration: 0.55, ease: "power2.in" }, 0.15)
+            .to(".bang-core", { scale: 0.35, duration: 0.22, ease: "power4.in" }, ">")
+            .to(".bang-core", { x: "random(-3, 3)", y: "random(-3, 3)", duration: 0.03, repeat: 5, yoyo: true, ease: "none" }, "<")
             .call(() => { signal.bangAt = performance.now(); }, [], ">")
-            .fromTo(".bang-flash", { scale: 0.04, autoAlpha: 1 }, { scale: 2.6, autoAlpha: 0, duration: 1.3, ease: "expo.out" }, "<")
-            .to(".bang-core", { scale: 5, autoAlpha: 0, duration: 0.6, ease: "expo.out" }, "<")
-            .fromTo(".bang-ring", { scale: 0.02, autoAlpha: 0.95 }, { scale: (i) => (i ? 2.2 : 3.4), autoAlpha: 0, duration: (i) => (i ? 2 : 1.6), ease: "expo.out", stagger: 0.14 }, "<")
-            .to(stars, { autoAlpha: 1, scale: 1, duration: 2.6, ease: "expo.out" }, "<");
+            .fromTo(".bang-white", { autoAlpha: 0 }, { autoAlpha: 0.85, duration: 0.05, ease: "none" }, "<")
+            .to(".bang-white", { autoAlpha: 0, duration: 0.9, ease: "power2.out" }, ">")
+            .fromTo(".bang-flash", { scale: 0.04, autoAlpha: 1 }, { scale: 3.4, autoAlpha: 0, duration: 1.1, ease: "expo.out" }, "<-0.05")
+            .to(".bang-core", { scale: 9, autoAlpha: 0, duration: 0.5, ease: "expo.out" }, "<")
+            .fromTo(".bang-ring", { scale: 0.02, autoAlpha: 1 }, { scale: (i) => [4.2, 3, 2][i], autoAlpha: 0, duration: (i) => [1.1, 1.5, 1.9][i], ease: "expo.out", stagger: 0.09 }, "<")
+            .fromTo(shake, { x: 0, y: 0 }, { x: "random(-16, 16)", y: "random(-11, 11)", duration: 0.045, repeat: 11, yoyo: true, ease: "none", repeatRefresh: true }, "<")
+            .set(shake, { x: 0, y: 0 }, ">")
+            .to(stars, { autoAlpha: 1, scale: 1, duration: 2.4, ease: "expo.out" }, "<-0.45");
           at = intro.duration() - 2.2;
         }
         intro.to(el.querySelector(".hero-stage-in"), { autoAlpha: 1, scale: 1, filter: "blur(0px)", duration: duration + 0.6, ease: "expo.out" }, at)
@@ -101,7 +108,8 @@ export function Hero() {
       <div className="hero-poster" aria-hidden="true" />
       <div className="hero-grid" aria-hidden="true" />
       <div className="hero-stars" aria-hidden="true"><div className="hero-warp"><i /><i /><i /></div></div>
-      <div className="hero-bang" aria-hidden="true"><span className="bang-flash" /><span className="bang-ring" /><span className="bang-ring" /><span className="bang-core" /></div>
+      <div className="hero-bang" aria-hidden="true"><span className="bang-flash" /><span className="bang-ring" /><span className="bang-ring" /><span className="bang-ring" /><span className="bang-core" /></div>
+      <div className="bang-white" aria-hidden="true"></div>
       <div className="hero-stage" aria-hidden="true">
         <div className="hero-stage-in">
           <div className="hero-mark" ref={mark}><Wordmark stacked /></div>

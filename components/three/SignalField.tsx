@@ -105,9 +105,10 @@ const vertex = /* glsl */ `
     // the big bang: everything starts as one point, detonates, overshoots and settles into the galaxy.
     // uBang is seconds since the bang (negative while waiting); heat runs white-hot to the formation colour.
     float bt = max(uBang, 0.0);
-    float spd = 1.6 + aRand * 2.6;
+    float spd = 3.2 + aRand * 4.5;
     float grow = 1.0 - exp(-bt * spd);
-    float kick = 0.85 * aRand * aRand * bt * spd * exp(-bt * spd * 0.55);
+    // the fastest particles fly past the edges of the screen, then gravity pulls them back
+    float kick = 2.6 * aRand * bt * spd * exp(-bt * spd * 0.42);
     float bang = uBang < 0.0 ? 0.0 : (bt > 8.0 ? 1.0 : grow + kick);
     p *= bang;
     float heat = uBang < 0.0 ? 1.0 : exp(-bt * (0.9 + aRand * 0.8));
@@ -123,8 +124,8 @@ const vertex = /* glsl */ `
 
     float tw = 0.6 + 0.4 * sin(uTime * 1.9 + aRand * 91.0);
     float wait = uBang < 0.0 ? 0.04 : 1.0; // only a faint glint while it waits
-    vAlpha = mix(uAlphaFrom, uAlphaTo, m) * tw * (1.0 + near * 1.4) * uOpacity * (1.0 + heat * 2.2) * wait;
-    float size = mix(uSizeFrom, uSizeTo, m) * (1.0 + bloom * 0.6) * (1.0 + heat * 0.9);
+    vAlpha = mix(uAlphaFrom, uAlphaTo, m) * tw * (1.0 + near * 1.4) * uOpacity * (1.0 + heat * 3.2) * wait;
+    float size = mix(uSizeFrom, uSizeTo, m) * (1.0 + bloom * 0.6) * (1.0 + heat * 1.8);
     gl_PointSize = size * uPR * (0.55 + aRand * 1.1) * (1.0 + near * 0.7) / max(0.6, -mv.z);
 
     vec3 ca = mix(uFromA, uFromB, A.w);

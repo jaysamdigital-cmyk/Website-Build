@@ -273,3 +273,6 @@ html:has(.page) .motion-toggle, html:has(.page) .nav-menu summary { color: var(-
 .bang-ring { width: 40vmax; height: 40vmax; border: 1.5px solid rgba(242,239,233,.85); box-shadow: 0 0 28px rgba(212,255,58,.35), inset 0 0 28px rgba(212,255,58,.22); }
 @media (prefers-reduced-motion: reduce) { html:not([data-motion="full"]) .hero-warp i { animation: none; } }
 html[data-motion="reduce"] .hero-warp i { animation: none; }
+.bang-white { position: absolute; inset: 0; z-index: 3; pointer-events: none; opacity: 0; visibility: hidden;
+  background: radial-gradient(70% 70% at 50% 50%, #fff 0, #fbfaf6 35%, rgba(242,239,233,.75) 70%, rgba(242,239,233,.45) 100%); }
+.bang-ring:nth-of-type(2) { border-width: 3px; border-color: rgba(212,255,58,.9); }
