@@ -17,7 +17,7 @@ export function SignalBackdrop() {
     const ok = !reduced && canRunWebGL();
     setOn(ok);
     if (!ok) { document.documentElement.classList.remove("has-field"); setReady(false); return; }
-    const move = (e: PointerEvent) => signal.mouse.set((e.clientX / innerWidth) * 2 - 1, -((e.clientY / innerHeight) * 2 - 1));
+    const move = (e: PointerEvent) => (signal.moved = true) && signal.mouse.set((e.clientX / innerWidth) * 2 - 1, -((e.clientY / innerHeight) * 2 - 1));
     window.addEventListener("pointermove", move, { passive: true });
     return () => window.removeEventListener("pointermove", move);
   }, [reduced]);

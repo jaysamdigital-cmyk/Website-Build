@@ -19,7 +19,7 @@ type RGB = [number, number, number];
 // rot: 1 galaxy, 2 spin about y, 3 float, 5 spin about z. wave: 1 horizon, 2 bars, 4 helix.
 type Look = { a: RGB; b: RGB; alpha: number; size: number; rot: number; wave: number };
 const LOOKS: Look[] = [
-  { a: [1, 0.36, 0.13], b: [0.95, 0.93, 0.89], alpha: 0.32, size: 30, rot: 1, wave: 0 }, // galaxy
+  { a: [0.72, 0.77, 0.9], b: [0.95, 0.93, 0.89], alpha: 0.32, size: 30, rot: 1, wave: 0 }, // galaxy: cool starlight and bone
   { a: [1, 0.86, 0.7], b: [1, 0.5, 0.25], alpha: 0.95, size: 15, rot: 0, wave: 0 }, // thread
   { a: [0.95, 0.93, 0.89], b: [0.83, 1, 0.23], alpha: 1.0, size: 21, rot: 0, wave: 0 }, // J
   { a: [1, 0.3, 0.14], b: [1, 0.78, 0.55], alpha: 1.1, size: 25, rot: 0, wave: 0 }, // strategy
@@ -40,7 +40,7 @@ const PIVOTS: [number, number][] = Array.from({ length: 15 }, () => [0, 0]);
 
 const vertex = /* glsl */ `
   uniform sampler2D uFrom, uTo;
-  uniform float uMix, uTime, uPR, uVel, uOpacity;
+  uniform float uMix, uTime, uPR, uVel, uOpacity, uBang;
   uniform float uRotFrom, uRotTo, uWaveFrom, uWaveTo, uSizeFrom, uSizeTo, uAlphaFrom, uAlphaTo;
   uniform vec3 uFromA, uFromB, uToA, uToB;
   uniform vec2 uMouse, uPivotFrom, uPivotTo;
@@ -102,6 +102,16 @@ const vertex = /* glsl */ `
     );
     p += flow * (0.022 + bloom * 0.5 + min(abs(uVel), 3.0) * 0.12);
 
+    // the big bang: everything starts as one point, detonates, overshoots and settles into the galaxy.
+    // uBang is seconds since the bang (negative while waiting); heat runs white-hot to the formation colour.
+    float bt = max(uBang, 0.0);
+    float spd = 1.6 + aRand * 2.6;
+    float grow = 1.0 - exp(-bt * spd);
+    float kick = 0.85 * aRand * aRand * bt * spd * exp(-bt * spd * 0.55);
+    float bang = uBang < 0.0 ? 0.0 : (bt > 8.0 ? 1.0 : grow + kick);
+    p *= bang;
+    float heat = uBang < 0.0 ? 1.0 : exp(-bt * (0.9 + aRand * 0.8));
+
     // the cursor parts the particles
     vec2 d = p.xy - uMouse;
     float near = smoothstep(1.35, 0.0, length(d));
@@ -112,13 +122,14 @@ const vertex = /* glsl */ `
     gl_Position = projectionMatrix * mv;
 
     float tw = 0.6 + 0.4 * sin(uTime * 1.9 + aRand * 91.0);
-    vAlpha = mix(uAlphaFrom, uAlphaTo, m) * tw * (1.0 + near * 1.4) * uOpacity;
-    float size = mix(uSizeFrom, uSizeTo, m) * (1.0 + bloom * 0.6);
+    float wait = uBang < 0.0 ? 0.04 : 1.0; // only a faint glint while it waits
+    vAlpha = mix(uAlphaFrom, uAlphaTo, m) * tw * (1.0 + near * 1.4) * uOpacity * (1.0 + heat * 2.2) * wait;
+    float size = mix(uSizeFrom, uSizeTo, m) * (1.0 + bloom * 0.6) * (1.0 + heat * 0.9);
     gl_PointSize = size * uPR * (0.55 + aRand * 1.1) * (1.0 + near * 0.7) / max(0.6, -mv.z);
 
     vec3 ca = mix(uFromA, uFromB, A.w);
     vec3 cb = mix(uToA, uToB, B.w);
-    vColor = mix(ca, cb, m) + near * 0.15;
+    vColor = mix(mix(ca, cb, m), vec3(1.0, 0.98, 0.92), heat) + near * 0.15;
   }
 `;
 
@@ -356,7 +367,7 @@ function Field({ count }: { count: number }) {
 
   const uniforms = useMemo(() => ({
     uFrom: { value: textures[0] }, uTo: { value: textures[1] }, uMix: { value: 0 }, uTime: { value: 0 }, uPR: { value: 1 },
-    uVel: { value: 0 }, uOpacity: { value: 0 }, uMouse: { value: new THREE.Vector2() },
+    uVel: { value: 0 }, uOpacity: { value: 0 }, uBang: { value: -1 }, uMouse: { value: new THREE.Vector2() },
     uPivotFrom: { value: new THREE.Vector2() }, uPivotTo: { value: new THREE.Vector2() },
     uRotFrom: { value: 1 }, uRotTo: { value: 0 }, uWaveFrom: { value: 0 }, uWaveTo: { value: 0 },
     uSizeFrom: { value: 30 }, uSizeTo: { value: 15 }, uAlphaFrom: { value: 0.3 }, uAlphaTo: { value: 0.9 },
@@ -369,6 +380,7 @@ function Field({ count }: { count: number }) {
     const dt = Math.min(rawDt, 0.05);
     const s = st.current;
     u.uTime.value += dt;
+    u.uBang.value = signal.bangAt === 0 ? -1 : signal.bangAt < 0 ? 99 : (performance.now() - signal.bangAt) / 1000;
 
     // where the scroll says we are, eased so the field glides rather than jumps
     // acts below Act 1 mark their formation with data-form; each one flows in as its section rises
@@ -417,7 +429,9 @@ function Field({ count }: { count: number }) {
 
     const aspect = size.width / size.height;
     s.mouse.lerp(signal.mouse, 1 - Math.exp(-dt * 6));
-    u.uMouse.value.set(s.mouse.x * HALF_H * aspect, s.mouse.y * HALF_H);
+    // no parting until there is a real cursor, or it would punch a hole in the centre of the bang
+    if (signal.moved) u.uMouse.value.set(s.mouse.x * HALF_H * aspect, s.mouse.y * HALF_H);
+    else u.uMouse.value.set(999, 999);
     u.uPR.value = gl.getPixelRatio();
 
     // camera: pushes into the galaxy then pulls back as the thread forms; dips toward the horizon at the end
