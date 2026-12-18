@@ -211,7 +211,7 @@ p { max-width: 65ch; }
 .case-card .services { font-size: var(--step--1); }
 .case-brutalist { background: var(--brand-bg); color: var(--brand-fg); border: 1px solid var(--brand-fg); }
 .case-brutalist h3 { font-family: var(--font-display); text-transform: uppercase; }
-.case-brutalist::after { content: ""; position: absolute; right: 0; bottom: 0; width: 38%; aspect-ratio: 1; background: var(--brand-accent); }
+.case-brutalist::after { content: ""; position: absolute; right: 0; bottom: 0; width: 38%; aspect-ratio: 1; background: var(--ink); }
 .case-neon { background: var(--ads-bg); color: var(--ads-fg); border: 1px solid var(--ads-accent); }
 .case-neon h3 { font-family: var(--font-mono); font-weight: 700; letter-spacing: -.03em; }
 .case-neon::after { content: ""; position: absolute; inset: auto -20% -30% -20%; height: 60%; transform: perspective(500px) rotateX(60deg); background-image: linear-gradient(rgba(0,240,255,.35) 1px, transparent 1px), linear-gradient(90deg, rgba(255,43,214,.35) 1px, transparent 1px); background-size: 40px 40px; }

@@ -65,8 +65,8 @@ html.preload .preloader { display: block; position: fixed; inset: 0; z-index: 90
 /* applied cells: colour pairs that swap instantly on hover */
 .applied-cell { --a: var(--cbg); --b: var(--cfg); background: var(--a); color: var(--b); transition: none; }
 .applied-cell:hover { --a: var(--cfg); --b: var(--cbg); }
-.cell-red { --cbg: var(--brand-accent); --cfg: var(--ink); }
-.cell-cobalt { --cbg: var(--brand-accent-2); --cfg: var(--bone); }
+.cell-volt { --cbg: var(--volt); --cfg: var(--ink); }
+.cell-graphite { --cbg: #232326; --cfg: var(--bone); }
 .cell-ink { --cbg: var(--ink); --cfg: var(--bone); }
 .cell-bone { --cbg: var(--bone); --cfg: var(--ink); }
 .applied-cell > svg { display: none; }
@@ -96,7 +96,7 @@ html.preload .preloader { display: block; position: fixed; inset: 0; z-index: 90
 .mock-jar { aspect-ratio: .9; width: 56%; align-content: end; }
 .jar-lid { width: 62%; height: 12%; background: currentColor; border-radius: 4px 4px 0 0; }
 .jar-body { width: 100%; height: 78%; border: 3px solid currentColor; border-radius: 16% 16% 12% 12%; display: grid; place-items: center; }
-.jar-label { width: 100%; display: grid; justify-items: center; gap: 6px; padding: 12% 0; background: var(--brand-accent); color: var(--ink); }
+.jar-label { width: 100%; display: grid; justify-items: center; gap: 6px; padding: 12% 0; background: var(--ink); color: var(--bone); }
 .jar-label svg { width: 34%; }
 .jar-label b { font: 400 14px/1 var(--font-display); letter-spacing: .08em; }
 

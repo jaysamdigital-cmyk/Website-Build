@@ -15,9 +15,9 @@ import { signal } from "@/lib/signal";
 
 const PANELS = ["red", "cobalt", "ink", "bone"] as const;
 const CELLS = [
-  { id: "card", colour: "red" },
+  { id: "card", colour: "volt" },
   { id: "sign", colour: "ink" },
-  { id: "avatar", colour: "cobalt" },
+  { id: "avatar", colour: "graphite" },
   { id: "label", colour: "bone" },
 ];
 // lead-in from far left into the J's top bar (bar starts at x 90); the rest is bar, stem and bowl at stroke 34
@@ -77,7 +77,7 @@ export function ActBrand() {
       const applied = el.querySelector(".applied-panel")!;
       const cells = gsap.utils.toArray<HTMLElement>(".applied-cell", el);
       const glow = el.querySelector<HTMLElement>(".brand-glow")!;
-      const glows = ["rgba(255,77,36,.22)", "rgba(70,90,255,.3)", "rgba(212,255,58,.14)", "rgba(0,240,255,.16)"];
+      const glows = ["rgba(212,255,58,.12)", "rgba(242,239,233,.08)", "rgba(212,255,58,.14)", "rgba(242,239,233,.1)"];
       const fluid = "expo.out";
 
       gsap.set(panels, { autoAlpha: 0 });
