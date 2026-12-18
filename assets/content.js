@@ -2,7 +2,8 @@
    Motion reel and stills: Jason. Other sample work: made by the studio's own skills for Northfield Coffee, a fictional test brand. */
 window.JASPA = {
   name: "Jaspa Creative",
-  email: "hello@jaspacreative.com",
+  email: "hello@jaspacreative.com", // confirm this inbox works before launch
+  formEndpoint: "", // paste the Formspree form URL here (https://formspree.io/f/...); empty = the form opens the visitor's email app
   sampleNote: "Motion and 3D work by Jason. The other samples were made in testing for Northfield Coffee, a fictional brand.",
   reel: [
     { t: "Laser grid reveal", s: "Motion", video: "assets/vid/laser-grid.mp4", poster: "assets/vid/laser-grid.jpg", w: 864, h: 1080, alt: "Logo revealed by a sweeping laser grid" },

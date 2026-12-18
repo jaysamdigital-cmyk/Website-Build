@@ -122,7 +122,8 @@ dialog.sr .x{position:fixed;top:18px;right:18px;width:52px;height:52px;border-ra
 .reel .st{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:5vh}
 .reel .t{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:18px}
 .reel h2{font-size:clamp(48px,7.6vw,128px)}
-.reel .t p{max-width:36ch;opacity:.8}
+.reel .t p{max-width:36ch;color:rgb(244 241 234/.82)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .reel .t b{color:var(--gilt);font-weight:600}
 .track{display:flex;gap:2.4vw;padding:0 max(4vw,16px);will-change:transform;width:max-content}
 .track figure{margin:0;flex:none;height:56vh;position:relative;border-radius:22px;overflow:hidden;background:#000}
@@ -186,7 +187,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
 <a class="skip" href="#main">Skip to content</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><path id="ringp" d="M100 100 m-68 0 a68 68 0 1 1 136 0 a68 68 0 1 1 -136 0"/></defs></svg>
 <header class="nav"><div class="wrap">
- <a class="logo" href="#top" aria-label="Jaspa Creative, home"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="96" fill="#161512"/><text x="100" y="140" text-anchor="middle" font-family="Cormorant Garamond,serif" font-style="italic" font-size="120" fill="#B08D57">J</text></svg>Jaspa</a>
+ <a class="logo" href="#top"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="96" fill="#161512"/><text x="100" y="140" text-anchor="middle" font-family="Cormorant Garamond,serif" font-style="italic" font-size="120" fill="#B08D57">J</text></svg>Jaspa</a>
  <nav class="pill" aria-label="Main"><a href="#services">Services</a><a href="#reel">Reel</a><a href="#projects">Projects</a><a href="#work">Work</a><a href="#process">Process</a><a class="go" href="#contact">Start a project</a></nav>
 </div></header>
 
@@ -248,6 +249,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
     <label for="o-email">Email<input id="o-email" type="email" required autocomplete="email"></label>
     <label class="full" for="o-need">What do you need?<select id="o-need"></select></label>
     <label class="full" for="o-msg">Tell us more<textarea id="o-msg" rows="3"></textarea></label>
+    <label class="hp" aria-hidden="true">Leave this empty<input name="_gotcha" tabindex="-1" autocomplete="off"></label>
     <div class="full"><button class="btn" type="submit">Send it</button></div>
     <p class="msg full" id="msg" role="status"></p>
    </form>
@@ -258,11 +260,11 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
 <dialog class="sr" id="sr" aria-label="Jaspa Creative showreel"><div class="fr" id="srf"></div><button class="x" type="button" id="srx" aria-label="Close showreel">×</button></dialog>
 <footer><div class="wrap"><span>© 2026 Jaspa Creative</span><span>Brand · Design · 3D · Motion · Web · Marketing</span></div></footer>
 
-<script src="assets/content.js?v=7"></script>
+<script src="assets/content.js?v=8"></script>
 <script src="assets/lib/gsap.min.js"></script>
 <script src="assets/lib/ScrollTrigger.min.js"></script>
 <script src="assets/lib/lenis.min.js"></script>
-<script src="assets/kit.js?v=7"></script>
+<script src="assets/kit.js?v=8"></script>
 <script>
 {
 const J=window.JASPA,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -280,13 +282,14 @@ $("#srx").addEventListener("click",()=>sr.close());
 sr.addEventListener("click",e=>{if(e.target===sr)sr.close()});
 sr.addEventListener("close",()=>{srf.innerHTML=""});
 const FILM=["idea","samurai","design","sneaker","grillz","kingz","graffiti","nightwire","studio","profile","matrix","glass","kingz-glitch","build","topo","gold-case","train","marble","hand","scan","optical","ascii","geometry","graffiti-close","xray"];
-$("#film").innerHTML=[0,1].map(()=>FILM.map(n=>`<img src="assets/img/jason/sm/${n}.jpg" alt="" loading="lazy" decoding="async">`).join("")).join("");
+const SM={"ascii":[720,404],"build":[720,404],"design":[720,404],"geometry":[720,404],"glass":[720,404],"gold-case":[315,520],"graffiti":[720,410],"graffiti-close":[720,404],"grillz":[720,410],"hand":[720,410],"idea":[720,404],"kingz":[720,410],"kingz-glitch":[720,410],"marble":[720,405],"matrix":[720,405],"nightwire":[720,410],"optical":[720,404],"pixel-type":[720,404],"profile":[720,410],"samurai":[720,410],"scan":[720,404],"sneaker":[720,410],"studio":[720,404],"topo":[720,404],"train":[720,410],"tv":[720,405],"xray":[720,404]},wh=n=>SM[n]?`width="${SM[n][0]}" height="${SM[n][1]}"`:"";
+$("#film").innerHTML=[0,1].map(()=>FILM.map(n=>`<img src="assets/img/jason/sm/${n}.jpg" ${wh(n)} alt="" loading="lazy" decoding="async">`).join("")).join("");
 const P=J.projects,src=n=>`assets/img/jason/${n}.jpg`;
 $("#pjs").innerHTML=P.map((p,i)=>`<article class="pj" aria-labelledby="pj${i}">
  <figure class="lead" data-view style="margin:0"><img src="${src(p.frames[0][0])}" alt="${K.esc(p.frames[0][2])}" loading="lazy" decoding="async"><figcaption class="cap">${K.esc(p.frames[0][1])}</figcaption></figure>
  <div><span class="no">${String(i+1).padStart(2,"0")} / ${String(P.length).padStart(2,"0")}</span><h3 id="pj${i}">${K.esc(p.t)}</h3><span class="kind">${K.esc(p.s)}</span>
   <p class="line">${K.esc(p.line)}</p><ul class="tags">${p.tags.map(t=>`<li>${K.esc(t)}</li>`).join("")}</ul>
-  <div class="thumbs" role="group" aria-label="${K.esc(p.t)} frames">${p.frames.map((f,j)=>`<button type="button" aria-pressed="${j===0}" aria-label="Show ${K.esc(f[1])}" data-f="${j}"><img src="assets/img/jason/sm/${f[0]}.jpg" alt="" loading="lazy" decoding="async"></button>`).join("")}</div></div></article>`).join("");
+  <div class="thumbs" role="group" aria-label="${K.esc(p.t)} frames">${p.frames.map((f,j)=>`<button type="button" aria-pressed="${j===0}" aria-label="Show ${K.esc(f[1])}" data-f="${j}"><img src="assets/img/jason/sm/${f[0]}.jpg" ${wh(f[0])} alt="" loading="lazy" decoding="async"></button>`).join("")}</div></div></article>`).join("");
 $$(".pj").forEach((el,i)=>{const im=el.querySelector(".lead img"),cap=el.querySelector(".cap");
  el.querySelectorAll(".thumbs button").forEach(b=>b.addEventListener("click",()=>{const f=P[i].frames[+b.dataset.f];
   el.querySelectorAll(".thumbs button").forEach(x=>x.setAttribute("aria-pressed",x===b));

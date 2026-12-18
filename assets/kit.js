@@ -77,13 +77,35 @@ window.K = (() => {
   }
 
   function form(f, msg) {
-    f.addEventListener("submit", e => {
+    f.addEventListener("submit", async e => {
       e.preventDefault();
       if (!f.reportValidity()) return;
-      // No server yet: open the visitor's email app with the enquiry filled in.
       const v = n => (f.querySelector(n) || {}).value || "";
-      const body = `Name: ${v("input")}\nEmail: ${v("input[type=email]")}\nService: ${v("select")}\n\n${v("textarea")}`;
       const to = (window.JASPA && JASPA.email) || "";
+      const endpoint = (window.JASPA && JASPA.formEndpoint) || "";
+      if (v("[name=_gotcha]")) return; // bots fill the hidden field
+      if (endpoint) {
+        // Send straight to the form service (Formspree), so no email app is needed.
+        const btn = f.querySelector("button[type=submit]");
+        btn.disabled = true;
+        msg.textContent = "Sending…";
+        try {
+          const r = await fetch(endpoint, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify({ name: v("#o-name"), email: v("#o-email"), service: v("select"), message: v("textarea"), _subject: "Project enquiry: " + v("select") })
+          });
+          if (!r.ok) throw new Error(r.status);
+          f.reset();
+          msg.textContent = "Thanks, it's sent. We'll reply within two working days.";
+        } catch (err) {
+          msg.textContent = `Sorry, that didn't send. Please email ${to} instead.`;
+        }
+        btn.disabled = false;
+        return;
+      }
+      // No form service yet: open the visitor's email app with the enquiry filled in.
+      const body = `Name: ${v("#o-name")}\nEmail: ${v("#o-email")}\nService: ${v("select")}\n\n${v("textarea")}`;
       location.href = `mailto:${to}?subject=${encodeURIComponent("Project enquiry: " + v("select"))}&body=${encodeURIComponent(body)}`;
       msg.textContent = `Your email app should open with the enquiry ready to send. If it doesn't, email ${to} directly.`;
     });
