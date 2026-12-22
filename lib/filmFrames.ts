@@ -4,7 +4,7 @@
 export type FilmSet = { dir: string; count: number; w: number; h: number };
 
 export const FILM = {
-  wide: { dir: "/media/film/wide", count: 264, w: 1280, h: 720 } as FilmSet,
+  wide: { dir: "/media/film/wide", count: 264, w: 1600, h: 900 } as FilmSet,
   tall: { dir: "/media/film/tall", count: 264, w: 540, h: 960 } as FilmSet,
   fps: 12,
   introEnd: 38, // the opening plays by itself up to here: the ember, the bang, into the plasma

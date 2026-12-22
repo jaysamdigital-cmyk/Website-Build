@@ -1,6 +1,6 @@
 "use client";
-/* Act 0: one continuous shot, from the big bang to the J. A pre-rendered film (real Hubble photographs
-   and particle simulation, see ASSETS.md) is drawn frame by frame on a canvas: the opening plays by itself,
+/* Act 0: one continuous shot, from the big bang to the J. A pre-rendered film (simulated in three.js:
+   plasma, debris, a supernova remnant, a spiral galaxy, stars and an atom; see ASSETS.md) is drawn frame by frame on a canvas: the opening plays by itself,
    then scroll drives the camera inward, both ways. When the J forms, the headline rises in under it.
    The headline is real HTML from the start, so it names the studio for screen readers and search. */
 import { useRef } from "react";
@@ -74,7 +74,7 @@ export function Hero() {
         intro = gsap.to(film, { f: FILM.introEnd, duration: FILM.introEnd / FILM.fps, ease: "none", onUpdate: draw });
       });
 
-      // scroll is the camera: inward through debris, the Crab Nebula, the Whirlpool, the stars, the atom, the J
+      // scroll is the camera: inward through debris, a supernova remnant, a spiral galaxy, the stars, the atom, the J
       const fromF = FILM.introEnd, toF = set.count - 1;
       const cam = { p: 0 };
       const tl = gsap.timeline({
@@ -100,7 +100,7 @@ export function Hero() {
         .to(copy, { autoAlpha: 1, y: 0, duration: 0.05, stagger: 0.012, ease: "power3.out" }, 0.79)
         .to({}, { duration: 0.08 }, 0.82)
         // then into the next act
-        .to([el.querySelector(".hero-inner"), el.querySelector(".hero-credit")], { autoAlpha: 0, y: -24, duration: 0.06, ease: "power2.in" }, 0.9)
+        .to(el.querySelector(".hero-inner"), { autoAlpha: 0, y: -24, duration: 0.06, ease: "power2.in" }, 0.9)
         .to(cv, { autoAlpha: 0, duration: 0.08 }, 0.92);
       if (!desktop) tl.fromTo(el.querySelector(".hero-wipe"), { clipPath: "inset(50% 0% 50% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.08, ease: "expo.in" }, 0.92);
 
@@ -123,7 +123,6 @@ export function Hero() {
         </h1>
         <p className="hero-intro hero-copy">{hero.intro}</p>
       </div>
-      <p className="hero-credit">Hubble imagery: NASA, ESA, J. Hester, A. Loll, S. Beckwith and the Hubble Heritage Team (STScI/AURA)</p>
       <div className="hero-wipe" aria-hidden="true" />
     </section>
   );

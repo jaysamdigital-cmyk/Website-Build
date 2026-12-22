@@ -28,11 +28,6 @@ export function Footer() {
           <p>{site.company}</p>
           <p style={{ display: "flex", gap: 24 }}>{footer.legal.map((l) => <a key={l.href} href={l.href}>{l.label}</a>)}</p>
         </div>
-        <p className="footer-credit">
-          Opening film includes Hubble images, CC BY 4.0: Crab Nebula, NASA, ESA and Allison Loll/Jeff Hester (Arizona State University), acknowledgement Davide De Martin (ESA/Hubble).
-          Whirlpool Galaxy, NASA, ESA, S. Beckwith (STScI) and The Hubble Heritage Team (STScI/AURA).
-          Omega Centauri, NASA, ESA and the Hubble Heritage Team (STScI/AURA), acknowledgement A. Cool (San Francisco State Univ.) and J. Anderson (STScI).
-        </p>
       </div>
     </footer>
   );

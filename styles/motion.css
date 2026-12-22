@@ -248,8 +248,5 @@ html.has-field .hero.hero-film { background: var(--ink); }
 .hero-film .hero-inner { position: relative; z-index: 2; gap: var(--s-3); }
 .hero .hero-title { font-size: clamp(1.9rem, 1.2rem + 2.2vw, 3.4rem); max-width: 24ch; }
 .hero .hero-intro { max-width: 52ch; }
-.hero-credit { position: absolute; right: 30px; bottom: 44px; z-index: 2; margin: 0; max-width: min(90vw, 560px); text-align: right;
-  font: 400 .66rem/1.4 var(--font-mono); letter-spacing: .02em; color: rgba(242,239,233,.62); }
-@media (max-width: 767px) { .hero-film .hero-kicker { top: 88px; } .hero-credit { left: 20px; right: 20px; text-align: center; bottom: 40px; } .hero-film .scroll-cue { bottom: 100px; } }
+@media (max-width: 767px) { .hero-film .hero-kicker { top: 88px; } .hero-film .scroll-cue { bottom: 100px; } }
 
-.footer-credit { margin-top: var(--s-3); font: 400 .7rem/1.5 var(--font-mono); opacity: .65; max-width: 110ch; }
