@@ -44,7 +44,7 @@ const rooms = [
   ['S1', 3, `<div class="strip">${[...c.work, ...c.work].map(im).join('')}</div>`], ['S2', 3, txt(c)],
   ['P1', 4, `<div class="scr" style="height:100%">${w.work.map(im).join('')}</div>`], ['P2', 4, txt(w)],
   ['W1', 5, `<div class="pics" style="height:100%">${['Brand launch', 'Ad campaign', 'Online store'].map(t => `<div class="slot">${mk}<b>${t}</b>Placeholder for a client project</div>`).join('')}</div>`],
-  ['Z1', 6, `<div class="end"><h2>Ready to be seen?</h2><p>Tell us about your business on a free 30-minute call. You will leave with honest advice, whether you work with us or not.</p><a class="go" href="mailto:${J.mail}">Book a free call</a><p>${J.mail}<br>Motion and 3D: Phillips Digital</p></div>`]];
+  ['Z1', 6, `<div class="end"><h2>Ready to be seen?</h2><p>Tell us about your business on a free 30-minute call. You will leave with honest advice, whether you work with us or not.</p><a class="go" href="mailto:hello@jaspacreative.com">Book a free call</a><p>hello@jaspacreative.com<br>Motion and 3D: Phillips Digital</p></div>`]];
 $('.rooms').innerHTML = rooms.map(([k, , h]) => `<section class="room ${k === 'hero' ? 'hero' : ''}" data-k="${k}">${h}</section>`).join('');
 const el = Object.fromEntries([...document.querySelectorAll('.room')].map(e => [e.dataset.k, e])), sv = $('#sv'), links = [...document.querySelectorAll('.nav a')];
 sv.innerHTML = '<path id="ink"/><path id="fr"/><path id="vo" fill="#d4ff3a"/>';

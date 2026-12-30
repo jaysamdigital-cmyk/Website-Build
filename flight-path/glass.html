@@ -41,7 +41,7 @@ $('.top').innerHTML = `<a class="logo" href="#top" data-y="0">${word()}</a>` + p
 $('.band').innerHTML = [`<div class="item"><h1><span class="sr">JASPA. </span>Look closer.</h1><p>JASPA Creative builds brands, ads, content and websites for small businesses that are ready to grow.</p></div>`,
   ...pillars.map(p => `<section class="item" aria-label="${p.name}"><h2>${p.title}</h2><p>${p.body}</p><ul class="list">${p.work.slice(0, 3).map(w => `<li>${w[1]}</li>`).join('')}</ul></section>`),
   `<section class="item"><h2>Client projects</h2><p>Behind the glass for now. These three spaces are placeholders for the first client case studies.</p><ul class="list"><li>Brand launch</li><li>Ad campaign</li><li>Online store</li></ul></section>`,
-  `<section class="item end"><h2>Ready to be seen?</h2><p>Tell us about your business on a free 30-minute call. You will leave with honest advice, whether you work with us or not.</p><div><a class="go" href="mailto:${J.mail}">Book a free call</a><p>${J.mail}</p><p style="font-size:14px">Motion and 3D: Phillips Digital</p></div></section>`].join('');
+  `<section class="item end"><h2>Ready to be seen?</h2><p>Tell us about your business on a free 30-minute call. You will leave with honest advice, whether you work with us or not.</p><div><a class="go" href="mailto:hello@jaspacreative.com">Book a free call</a><p>hello@jaspacreative.com</p><p style="font-size:14px">Motion and 3D: Phillips Digital</p></div></section>`].join('');
 const items = [...document.querySelectorAll('.item')], root = document.documentElement;
 
 const cv = $('#gl'), g = cv.getContext('webgl', { antialias: false, alpha: false });

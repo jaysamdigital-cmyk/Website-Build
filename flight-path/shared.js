@@ -43,7 +43,6 @@ window.J = (() => {
       get: ['Shopify and custom sites', 'Landing pages', 'Technical and local SEO', 'Speed and upkeep'],
       work: [['ascii', 'File 07', 'Car rendered as green ASCII and dither blocks'], ['topo', 'Vector terrain', 'White contour lines over a dark landscape'], ['studio', 'At the desk', 'Flat illustration of a designer at a monitor on red']] }
   ];
-  const mail = 'hello@jaspacreative.com';
 
   /* Files are fetched to blobs so WebGL may read them inside the preview frame. */
   const cache = {};
@@ -83,5 +82,5 @@ window.J = (() => {
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
     document.querySelectorAll(sel).forEach(el => { el.classList.add('will-in'); io.observe(el); });
   };
-  return { still, clamp, lerp, map, smooth, out, inOut, LETTERS, GEMS, MARK, MARKGEM, gem, word, pillars, mail, image, video, blob, pointer, state, run, reveal };
+  return { still, clamp, lerp, map, smooth, out, inOut, LETTERS, GEMS, MARK, MARKGEM, gem, word, pillars, image, video, blob, pointer, state, run, reveal };
 })();
