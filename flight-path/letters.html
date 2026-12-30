@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>JASPA route, Five letters</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..110,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+body{background:#fff;color:#0b0b0c;font:400 17px/1.5 Archivo,system-ui,sans-serif;color-scheme:light}
+.stage{position:sticky;top:0;height:100svh;overflow:clip;background:var(--g,#fff)}
+#sv{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+.nav{position:absolute;inset:0;z-index:4;pointer-events:none}.nav a{position:absolute;top:0;bottom:0;pointer-events:auto;cursor:pointer}
+.nav span{position:absolute;left:0;font-weight:600;font-size:clamp(11px,1.15vw,17px);line-height:1.2;white-space:nowrap;transition:opacity .4s}
+.room{position:absolute;z-index:3;overflow:hidden;visibility:hidden}
+h2{font-weight:600;font-stretch:88%;font-size:var(--fs);line-height:.98;letter-spacing:-.03em;text-wrap:balance}
+.txt{display:flex;gap:clamp(20px,3vw,56px);align-items:start;padding:4px}
+.txt h2{flex:0 1 11em}.txt p{max-width:44ch;flex:1 1 0}
+.name{font-weight:600;padding-bottom:.6em}
+.pics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
+.pics>*{overflow:hidden;position:relative;height:100%}
+.pics img,.pics video{width:100%;height:100%;object-fit:cover}
+.strip{display:flex;gap:var(--gap);width:max-content;height:100%;will-change:transform}.strip>*{height:100%;aspect-ratio:16/9;object-fit:cover;flex:none}
+.scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero p{font-size:clamp(17px,1.5vw,23px);line-height:1.35;max-width:30ch}
+.slot{background:#ececea;display:flex;flex-direction:column;justify-content:end;padding:18px}.slot svg{position:absolute;inset:18% 30%;width:40%;height:52%;color:#fff}.slot b{font-weight:600}
+.end h2{font-size:clamp(34px,6.4vw,112px);max-width:8em}
+.end p{max-width:40ch;margin:18px 0}
+.go{display:inline-flex;align-items:center;min-height:54px;padding:0 28px;background:#0b0b0c;color:#d4ff3a;text-decoration:none;font-weight:600;border-radius:99px}
+@media(max-width:760px){.txt{flex-direction:column;gap:10px}.txt h2,.txt p{flex:none}.txt p{font-size:15px;line-height:1.4}.pics{grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(3,minmax(0,1fr))}.slot svg{inset:12% 6% 12% auto;width:22%;height:76%}}
+</style></head><body>
+<main class="track"><div class="stage"><h1 style="position:absolute;clip-path:inset(50%)">JASPA Creative</h1><svg id="sv" aria-hidden="true"></svg><div class="rooms"></div><nav class="nav" aria-label="Sections"></nav></div></main>
+<script src="lib/lenis.min.js"></script><script src="shared.js"></script>
+<script>
+{
+const { pillars, clamp, lerp, map, smooth, inOut, still, pointer } = J, $ = s => document.querySelector(s);
+/* Seven scenes: logo, then J brand, A ads, S content, P web, all five for client work, last A to ask. */
+const STEP = 1.55, at = [0, 1, 2, 3, 4, 5, 6].map(i => i * STEP); $('.track').style.height = `calc(100svh + ${at[6] * 100}vh)`;
+const names = ['Brand', 'Ads', 'Content', 'Web', 'Ask us'], goto = [1, 2, 3, 4, 6];
+$('.nav').innerHTML = names.map((n, i) => `<a href="#s${i}" data-y="${at[goto[i]]}" title="${n}"><span>${n}</span></a>`).join('');
+const im = w => w[3] ? `<video src="img/${w[3]}" poster="img/${w[0]}.webp" muted loop playsinline ${still ? '' : 'autoplay'} aria-label="${w[2]}"></video>` : `<img src="img/${w[0]}.webp" alt="${w[2]}">`;
+const txt = p => `<div class="txt"><h2>${p.title}</h2><p><b class="name">${p.name}.</b> ${p.body}</p></div>`;
+const [b, a, c, w] = pillars, mk = `<svg viewBox="38 29 106 142"><path d="${J.MARK}" fill="currentColor"/><path d="${J.gem(...J.MARKGEM)}" fill="#d4ff3a"/></svg>`;
+const rooms = [
+  ['hero', 0, `<p>Brands, ads, content and websites for small businesses ready to grow.</p>`],
+  ['J1', 1, `<div class="pics" style="height:100%">${b.work.map(x => `<div>${im(x)}</div>`).join('')}</div>`], ['J2', 1, txt(b)],
+  ['A1', 2, `<div class="pics" style="height:100%">${a.work.map(x => `<div>${im(x)}</div>`).join('')}</div>`], ['A2', 2, txt(a)],
+  ['S1', 3, `<div class="strip">${[...c.work, ...c.work].map(im).join('')}</div>`], ['S2', 3, txt(c)],
+  ['P1', 4, `<div class="scr" style="height:100%">${w.work.map(im).join('')}</div>`], ['P2', 4, txt(w)],
+  ['W1', 5, `<div class="pics" style="height:100%">${['Brand launch', 'Ad campaign', 'Online store'].map(t => `<div class="slot">${mk}<b>${t}</b>Placeholder for a client project</div>`).join('')}</div>`],
+  ['Z1', 6, `<div class="end"><h2>Ready to be seen?</h2><p>Tell us about your business on a free 30-minute call. You will leave with honest advice, whether you work with us or not.</p><a class="go" href="mailto:${J.mail}">Book a free call</a><p>${J.mail}<br>Motion and 3D: Phillips Digital</p></div>`]];
+$('.rooms').innerHTML = rooms.map(([k, , h]) => `<section class="room ${k === 'hero' ? 'hero' : ''}" data-k="${k}">${h}</section>`).join('');
+const el = Object.fromEntries([...document.querySelectorAll('.room')].map(e => [e.dataset.k, e])), sv = $('#sv'), links = [...document.querySelectorAll('.nav a')];
+sv.innerHTML = '<path id="ink"/><path id="fr"/><path id="vo" fill="#d4ff3a"/>';
+let W, H, m, sl, gp, tk, small;
+const size = () => { W = innerWidth; H = innerHeight; small = W < 760; m = small ? 12 : Math.round(W * .016); gp = small ? 6 : Math.round(W * .009); sl = small ? 15 : Math.round(W * .036); tk = small ? 15 : Math.round(Math.min(W * .034, H * .07)); sv.setAttribute('viewBox', `0 0 ${W} ${H}`); document.body.style.setProperty('--gap', (small ? 6 : 12) + 'px'); document.body.style.setProperty('--fs', `clamp(${small ? 25 : 28}px,${Math.min(3.7, H / W * 6.4)}vw,64px)`); };
+size(); addEventListener('resize', size);
+/* A letter is six numbers: x, y, w, h, upright thickness, bar thickness. Uprights keep their weight while the letter stretches. */
+const LX = [[0, 66], [75, 91], [186, 72], [267, 87], [363, 91]], bot = () => H - (small ? 70 : 76);
+const logo = (x, y, s) => LX.map(([a, w], i) => [x + a * s, y, w * s, 100 * s, (i ? 24 : 26) * s, (i ? 24 : 26) * s, 1]);
+const cols = (ws, y, h, t) => { let x = m; return ws.map((w, i) => { const o = [x, y, w, h, Math.min(t, w * .3), t, 0]; x += w + gp; return o; }); };
+const scene = n => { const s = Math.min((W - 2 * m) / 470, H * .5 / 100);
+  if (n === 0) return logo((W - 454 * s) / 2 + 4 * s, (H - 100 * s) / 2 - H * .03, s);
+  if (n === 5) { const f = (W - 2 * m - 4 * gp) / 5; return cols([f, f, f, f, f], m, small ? H * .16 : H * .3, small ? 13 : tk); }
+  const k = [0, 0, 1, 2, 3, 0, 4][n], big = W - 2 * m - 4 * sl - 4 * gp; return cols([0, 1, 2, 3, 4].map(i => i === k ? big : sl), m, bot() - m, tk).map((o, i) => (i !== k && (o[4] = sl * .27, o[5] = tk), o)); };
+const tall = () => { const f = (W - 2 * m - 4 * gp) / 5; return cols([f, f, f, f, f], m, bot() - m, f * .28).map(o => (o[5] = f * .28, o)); };
+const over = (w, h, t) => Math.min(w * .121, t * .458);
+const draw = (i, [x, y, w, h, t, b]) => { const r = x + w, B = y + h;
+  if (i === 1 || i === 4) { const o = over(w, h, t); return `M${x} ${y}H${r}V${B}H${r - t}V${y + b}H${x + o + t}V${B}H${x + o}V${y + b}H${x}Z`; }
+  if (i === 0) { const o = w * .421, R = Rj(w, h, t), q = Math.max(1, R - t), R2 = R, yb = B - R, bar = w > t * 6 ? w * .055 + t : o; return `M${x + bar} ${y}H${r}V${yb}A${R} ${R2} 0 0 1 ${r - R} ${B}H${x + R}A${R} ${R2} 0 0 1 ${x} ${yb}H${x + t}A${q} ${q} 0 0 0 ${x + t + q} ${yb + q}H${r - t - q}A${q} ${q} 0 0 0 ${r - t} ${yb}V${y + b}H${x + bar}Z`; }
+  if (i === 2) { const a = y + h * S1(w, t, h), e = a + b; return `M${x} ${y}H${r}V${y + b}H${x + t}V${a}H${r}V${B}H${x}V${B - b}H${r - t}V${e}H${x}Z`; }
+  const o = over(w, h, t), a = y + h * P1(w, t, h); return `M${x} ${y}H${r}V${a}H${x + o + t}V${B}H${x + o}V${y + b}H${x}ZM${x + o + t} ${y + b}V${a - b}H${r - t}V${y + b}Z`; };
+const Rj = (w, h, t) => lerp(Math.min(w / 2, h * .33), Math.min(w / 2, h * .33, t * 4.4), wide(w, t));
+const wide = (w, t) => smooth(clamp((w / t - 4) / 8)), S1 = (w, t) => lerp(.38, .53, wide(w, t)), P1 = (w, t) => lerp(.7, .66, wide(w, t));
+const gemAt = (i, [x, y, w, h, t, b]) => { if (i === 0) { const k = w / 66, r = Math.min(15.6 * k, t * .6, b * .6); const f = wide(w, t); return [lerp(x + 6.5 * k, x + r, f), y + lerp(.13 * h, b / 2, f) * 1, r]; }
+  const o = over(w, h, t), r = Math.min(16 / 24 * t, (w - o - 2 * t) / 2), f = wide(w, t); return [lerp((x + o + t + x + w - t) / 2, x + o + t + r, f), lerp(y + h * .62, y + h - r, f), r]; };
+const put = (k, x, y, w, h, o, dy = 0) => { const e = el[k]; e.style.visibility = o > .002 ? 'visible' : 'hidden'; if (o <= .002) return; e.style.left = x + 'px'; e.style.top = y + 'px'; e.style.width = Math.max(0, w) + 'px'; e.style.height = Math.max(0, h) + 'px'; e.style.opacity = Math.min(1, o * 1.4); e.style.clipPath = still ? 'none' : `inset(0 0 ${(1 - o) * 100}% 0)`; };
+let hov = [0, 0, 0, 0, 0], t0 = 0;
+J.run((st, dt) => { t0 += dt; const f = clamp(st.y / H / STEP, 0, 6), i = Math.min(5, Math.floor(f)), q = f - i, t = still ? (q < .5 ? 0 : 1) : inOut(map(q, .3, .86));
+  let A = scene(i), Bq = scene(i + 1), geo = A.map((o, n) => o.map((v, k) => lerp(v, Bq[n][k], t)));
+  if (t0 < 3 && !still) { const T0 = tall(); geo = geo.map((o, n) => { const e = inOut(clamp((t0 - .7 - n * .09) / 1.5)); const T1 = T0[n].slice(), g = J.out(clamp((t0 - n * .07) / .8)); T1[3] *= g; return o.map((v, k) => lerp(T1[k], v, e)); }); }
+  /* at rest, letters lean towards the pointer: one grows, the rest make room */
+  const live = (1 - map(f, 0, .2)) * (t0 > 3 && !still ? 1 : 0), aim = geo.map(o => pointer.px > o[0] - gp && pointer.px < o[0] + o[2] + gp && pointer.py > o[1] - 60 && pointer.py < o[1] + o[3] + 60 ? 1 : 0), any = aim.some(Boolean); hov = hov.map((h, n) => lerp(h, any && live ? (aim[n] ? 1 : -.25) : 0, .07));
+  if (live) { const tot = geo[4][0] + geo[4][2] - geo[0][0], x0 = geo[0][0], gaps = geo.slice(1).map((o, n) => o[0] - geo[n][0] - geo[n][2]), ws = geo.map((o, n) => o[2] * (1 + hov[n] * .55 * live)), k = (tot - gaps.reduce((a, b) => a + b, 0)) / ws.reduce((a, b) => a + b, 0); let x = x0; geo.forEach((o, n) => { o[0] = x; o[2] = ws[n] * k; const g = Math.max(0, hov[n]) * live * o[3] * .16; o[1] -= g; o[3] += 2 * g; o[4] = Math.min(o[4], o[2] * .4); x += o[2] + (gaps[n] || 0); }); }
+  $('#ink').setAttribute('d', geo.map((o, n) => draw(n, o)).join('')); const gs = [0, 1, 4].map(n => gemAt(n, geo[n]).map(Number)); const last = smooth(map(f, 5.4, 5.85));
+  $('#fr').setAttribute('d', gs.map(g => J.gem(...g)).join('')); $('#vo').setAttribute('d', gs.map(([x, y, r]) => J.gem(x, y, r * .42)).join(''));
+  $('.stage').style.setProperty('--g', `rgb(${[lerp(255, 212, last), 255, lerp(255, 58, last)].map(Math.round)})`);
+  links.forEach((l, n) => { l.style.left = geo[n][0] + 'px'; l.style.width = geo[n][2] + 'px'; l.firstChild.style.top = geo[n][1] + geo[n][3] + 14 + 'px'; l.firstChild.style.opacity = t0 > 2.6 || still ? 1 - map(f, .02, .16) : 0; l.style.pointerEvents = Math.round(f) === goto[n] ? 'none' : 'auto'; });
+  const on = n => still ? (Math.round(f) === n ? 1 : 0) : n > f ? smooth(map(f, n - .34, n - .06)) : n === 6 ? 1 : 1 - smooth(map(f, n + .1, n + .34));
+  const g2 = small ? 10 : Math.max(14, W * .014), tx = small ? H * .3 : Math.max(150, H * .24);
+  { const o = geo[0]; put('hero', small ? 16 : geo[0][0], o[1] + o[3] + (small ? 60 : H * .11), W - 32, 120, t0 < 2.2 && !still ? 0 : 1 - map(f, .02, .2)); }
+  { const [x, y, w, h, t, b] = geo[0], R = Rj(w, h, t) - t, o = on(1), ih = h - b - t - 2 * g2 - tx; put('J1', x + t + w * .055, y + b + g2, w * .945 - 2 * t - g2, ih, o); put('J2', x + t + g2 + R * .3, y + b + g2 * 2 + ih, w - 2 * t - 2 * g2 - R * .6, tx - g2, o); }
+  { const [x, y, w, h, t, b] = geo[1], v = over(w, h, t), o = on(2), ih = h - b - 2 * g2 - tx; put('A1', x + v + t + g2, y + b + g2, w - v - 2 * t - 2 * g2, ih, o); put('A2', x + v + t * 2.6 + g2, y + b + g2 * 2.4 + ih, w - v - 3.6 * t - 2 * g2, tx, o); }
+  { const [x, y, w, h, t, b] = geo[2], a = y + h * S1(w, t), o = on(3); put('S1', x + t + g2, y + b + g2, w - t - g2, a - y - b - 2 * g2, o); const e = el.S1.firstElementChild, half = e.scrollWidth / 2; e.style.transform = `translateX(${-((st.y * .9 + st.t * 46) % (half || 1))}px)`; put('S2', x, a + b + g2, w - t - g2, y + h - b - a - b - 2 * g2, o); }
+  { const [x, y, w, h, t, b] = geo[3], v = over(w, h, t), a = y + h * P1(w, t), o = on(4); put('P1', x + v + t + g2, y + b + g2, w - v - 2 * t - 2 * g2, a - y - 2 * b - 2 * g2, o); put('P2', x + v + t + g2 * 2, a + g2 * 1.4, w - v - t - g2 * 2, y + h - a - g2, o);
+    const p = still ? 0 : (st.t / 3.4) % 3; [...el.P1.firstElementChild.children].forEach((s, n) => { const k = ((p - n) % 3 + 3) % 3; s.style.zIndex = k < 1 ? 2 : k > 2 ? 1 : k < 2 ? 1 : 0; s.style.zIndex = k < 1 ? 3 : k < 2 ? 2 : 1; s.style.clipPath = k < 1 && !still ? `inset(${(1 - inOut(clamp(k * 3))) * 100}% 0 0 0)` : 'none'; s.style.transform = k < 1 ? `scale(${1.12 - .08 * k})` : `scale(${1.04 - .02 * (k - 1)})`; }); }
+  { const y = geo[0][1] + geo[0][3] + g2 * 1.6; put('W1', m, y, W - 2 * m, bot() - y, on(5)); }
+  { const [x, y, w, h, t, b] = geo[4], v = over(w, h, t); put('Z1', x + v + t + g2 * 2.4, y + b + g2 * 2.4, w - v - 2 * t - g2 * 4, h - b - g2 * 3, on(6)); } });
+}
+</script></body></html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>JASPA route, Silk</title>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+body{background:#d3d0da;color:#17151c;font:400 18px/1.6 Jost,system-ui,sans-serif;color-scheme:light}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0}#gt{position:fixed;inset:0;width:100%;height:100%;z-index:5;pointer-events:none}
+main,footer{position:relative}
+.top{mix-blend-mode:difference;color:#fff}.book{border:1px solid #fff}
+.pad{padding-inline:clamp(16px,7vw,120px)}
+.hero{height:168vh}
+.hero p{position:fixed;z-index:6;left:clamp(16px,7vw,120px);bottom:clamp(84px,12svh,120px);max-width:30ch;font-size:clamp(18px,1.5vw,23px);line-height:1.4;color:#f2efe9}
+h2{font:400 clamp(42px,6.6vw,112px)/.98 "Bodoni Moda",Georgia,serif;letter-spacing:-.025em;text-wrap:balance}
+.pillar{padding-block:clamp(90px,17vh,200px)}
+.lead{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:28px;align-items:end}
+.lead h2{grid-column:1/9}.lead div{grid-column:9/13}
+.pillar:nth-of-type(even) .lead h2{grid-column:5/13;order:2}.pillar:nth-of-type(even) .lead div{grid-column:1/5}
+.name{font-weight:500;margin-bottom:10px}
+.work{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(60px,12vh,150px) clamp(18px,3vw,48px);margin-top:clamp(60px,11vh,130px);align-items:start}
+.work figure:nth-child(1){grid-column:1/8}.work figure:nth-child(2){grid-column:9/13;margin-top:24%}.work figure:nth-child(3){grid-column:3/12}
+.pillar:nth-of-type(even) .work figure:nth-child(1){grid-column:6/13}.pillar:nth-of-type(even) .work figure:nth-child(2){grid-column:1/5;grid-row:1;margin-top:34%}.pillar:nth-of-type(even) .work figure:nth-child(3){grid-column:2/11}
+.cl{aspect-ratio:16/10.5}.work figure:nth-child(2) .cl{aspect-ratio:3/4.1}
+.cl img{width:100%;height:100%;object-fit:cover;opacity:0}.nogl .cl img{opacity:1}
+figcaption{padding-top:46px;font-size:16px;font-weight:500}figcaption span{display:block;font-weight:400}
+.pillar.soon.pad .work figure:nth-child(n){grid-column:auto/span 4;margin-top:0;grid-row:auto}.pillar.soon .work figure:nth-child(n) .cl{aspect-ratio:3/4}
+.end{height:190vh}.end>div{position:sticky;top:0;height:100svh;z-index:7;display:grid;align-content:center;justify-items:center;text-align:center;gap:24px;color:#f2efe9}
+footer.end{z-index:7}
+.end p{max-width:44ch}.go{display:inline-flex;align-items:center;min-height:56px;padding:0 32px;border-radius:99px;background:#d4ff3a;color:#0b0b0c;text-decoration:none;font-weight:500}
+.nogl .hero,.nogl .end{background:#0b0b0c}
+@media(max-width:760px){.lead{display:block}.lead h2{margin-bottom:22px}.work figure:nth-child(n),.pillar:nth-of-type(even) .work figure:nth-child(n){grid-column:1/-1;grid-row:auto;margin-top:0}.work figure:nth-child(2) .cl{aspect-ratio:1}.work figure:nth-child(even){padding-left:16%}.pillar.soon.pad .work figure:nth-child(n){grid-column:1/-1;padding:0}.pillar.soon .work figure:nth-child(n) .cl{aspect-ratio:16/11}}
+</style></head><body>
+<canvas id="gl" aria-hidden="true"></canvas><canvas id="gt" aria-hidden="true"></canvas>
+<header class="top"></header>
+<main><section class="hero"><h1 style="position:absolute;clip-path:inset(50%)">JASPA</h1><p>Brands, ads, content and websites for small businesses ready to grow.</p></section><div id="p"></div>
+<section class="pillar soon pad" id="work"><h2 data-in>Client projects</h2><div class="work"></div></section></main>
+<footer class="end" id="book"><div class="pad"><h2>Ready to be seen?</h2><p>Tell us about your business on a free 30-minute call. You will leave with honest advice, whether you work with us or not.</p><a class="go" href="mailto:hello@jaspacreative.com">Book a free call</a><p>hello@jaspacreative.com</p><p style="font-size:15px">Motion and 3D shown here: Phillips Digital.</p></div></footer>
+<script src="lib/lenis.min.js"></script><script src="lib/three.min.js"></script><script src="shared.js"></script>
+<script>
+{
+const { pillars, word, clamp, lerp, map, smooth, out, still, pointer } = J, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const bottom = () => (document.documentElement.scrollHeight - innerHeight) / innerHeight;
+$('.top').innerHTML = `<a class="logo" href="#top" data-y="0">${word('#fff').replaceAll('#d4ff3a', '#fff')}</a>` + pillars.map((p, i) => `<a href="#${p.id}">${['Brand', 'Ads', 'Content', 'Web'][i]}</a>`).join('') + '<a class="book" href="#end">Book a call</a>';
+$('.book').addEventListener('pointerdown', e => e.currentTarget.dataset.y = bottom()); $('.book').addEventListener('focus', e => e.currentTarget.dataset.y = bottom());
+$('#p').innerHTML = pillars.map(p => `<section class="pillar pad" id="${p.id}"><div class="lead"><h2 data-in>${p.title}</h2><div data-in><p class="name">${p.name}</p><p>${p.body}</p></div></div><div class="work">${p.work.slice(0, 3).map(w => `<figure><div class="cl" data-img="${w[0]}" ${w[3] ? `data-vid="${w[3]}"` : ''}><img src="img/${w[0]}.webp" alt="${w[2]}" loading="lazy"></div><figcaption>${w[1]}</figcaption></figure>`).join('')}</div></section>`).join('');
+$('.soon .work').innerHTML = ['Brand launch', 'Ad campaign', 'Online store'].map(t => `<figure><div class="cl" data-blank></div><figcaption>${t}<span>Placeholder for a client project</span></figcaption></figure>`).join('');
+J.reveal();
+const T = THREE; let r1, r2; try { r1 = new T.WebGLRenderer({ canvas: $('#gl'), antialias: true, alpha: true }); r2 = new T.WebGLRenderer({ canvas: $('#gt'), antialias: true, alpha: true }); } catch { document.body.classList.add('nogl'); }
+if (r1 && r2) {
+  const VS = `uniform float t,amp,vel,lift,drop,phase,hold;uniform vec2 S,P;varying vec2 u;varying vec3 n;varying float dz;
+  float f(vec2 p){ // folds: long uprights that wander, with a slow swell travelling through
+    float w=sin(p.y*2.1+t*.55+phase)*.34+sin(p.y*4.7-t*.4+p.x*1.7)*.12;float x=p.x+w*.35;
+    return sin(x*5.2+t*.5+phase)*.46+sin(x*10.7-t*.36+p.y*1.3+phase*2.)*.23+sin(x*19.+p.y*2.6+t*.62)*.075+sin(p.y*3.1-t*.9+p.x*1.2)*.3;}
+  vec3 pos(vec2 q){float hang=1.-q.y;float asp=S.x/S.y;vec2 p=vec2(q.x*asp,q.y);
+    float loose=mix(hold,1.,smoothstep(0.,.55,hang));float z=f(p*max(1.35,1.5/asp))*amp*loose*(1.+lift*1.7);
+    float wind=vel*hang*hang;z+=sin(p.x*3.+t*2.6+hang*3.)*abs(vel)*.5*loose;
+    float dm=length((q-P)*vec2(asp,1.));z-=exp(-dm*dm*16.)*amp*1.1;
+    float up=lift*(1.+.10*sin(q.x*7.+phase)+.05*sin(q.x*17.));float y=q.y+hang*up*1.12;y-=wind*.16;
+    float x=q.x+cos(p.x*7.+t*.5)*lift*.012+(q.x-.5)*-.03*lift*hang*4.;
+    return vec3((x-.5)*S.x+z*.12,(y-.5+drop)*S.y+sin(p.x*4.6+t*.8)*amp*.10*hang,z);}
+  void main(){u=uv;float e=.004;vec3 a=pos(uv),b=pos(uv+vec2(e,0.)),c=pos(uv+vec2(0.,e));n=normalize(cross(b-a,c-a));dz=a.z/max(amp,1.);gl_Position=projectionMatrix*modelViewMatrix*vec4(a,1.);}`;
+  const FS = `uniform sampler2D map;uniform vec2 K;uniform float sat,has,thread;uniform vec3 base;varying vec2 u;varying vec3 n;varying float dz;
+  void main(){vec3 N=normalize(n);if(!gl_FrontFacing)N=-N;vec2 q=(u-.5)*K+.5;vec3 c=has>.5?texture2D(map,q).rgb:base;
+    vec3 L=normalize(vec3(-.55,.5,.67)),V=vec3(0.,0.,1.),h=normalize(L+V),L2=normalize(vec3(.8,-.1,.45));float d=dot(N,L);
+    float lit=.5+.62*max(d,0.)/.67*.82;
+    float s1=pow(max(dot(N,h),0.),mix(14.,26.,sat)),s2=pow(max(dot(N,normalize(L2+V)),0.),18.),rim=pow(1.-max(N.z,0.),2.5);
+    vec3 col=c*mix(lit,.35+.65*lit,sat);col+=vec3(.93,.92,1.)*(s1*mix(.08,.42,sat)+s2*mix(.03,.2,sat)+rim*mix(.02,.3,sat));col*=1.-smoothstep(.1,-1.1,dz)*.28;
+    gl_FragColor=vec4(pow(clamp(col,0.,1.),vec3(1.)),1.);}`;
+  const SF = `uniform vec2 B;uniform float o;varying vec2 u;void main(){vec2 p=abs(u-.5)*B-(B*.5-90.);float d=length(max(p,0.))+min(max(p.x,p.y),0.);gl_FragColor=vec4(.13,.11,.2,o*pow(1.-smoothstep(-46.,88.,d),1.6));}`;
+  const mat = (o = {}) => new T.ShaderMaterial({ vertexShader: VS, fragmentShader: FS, side: T.DoubleSide, uniforms: { t: { value: 0 }, amp: { value: 20 }, vel: { value: 0 }, lift: { value: 0 }, drop: { value: 0 }, phase: { value: 0 }, hold: { value: .22 }, S: { value: new T.Vector2(1, 1) }, P: { value: new T.Vector2(9, 9) }, map: { value: null }, K: { value: new T.Vector2(1, 1) }, sat: { value: 0 }, has: { value: 0 }, thread: { value: 900 }, base: { value: new T.Color(.95, .94, .92) }, ...o } });
+  const cam = new T.PerspectiveCamera(24, 1, 50, 9000), s1 = new T.Scene(), s2 = new T.Scene(), seg = innerWidth < 760 ? 70 : 110, geo = new T.PlaneGeometry(1, 1, seg, seg), quad = new T.PlaneGeometry(1, 1);
+  const tex = (s, v) => { const t = v ? new T.VideoTexture(s) : new T.Texture(s); t.minFilter = T.LinearFilter; t.generateMipmaps = false; t.needsUpdate = true; return t; };
+  let W, H;
+  const items = $$('.cl').map((el, i) => { const m = new T.Mesh(geo, mat()), sh = new T.Mesh(quad, new T.ShaderMaterial({ transparent: true, depthWrite: false, vertexShader: 'varying vec2 u;void main(){u=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: SF, uniforms: { B: { value: new T.Vector2() }, o: { value: .5 } } })); m.frustumCulled = sh.frustumCulled = false; m.material.uniforms.phase.value = i * 1.9; sh.renderOrder = -1; s1.add(sh, m);
+    const it = { el, m, sh, fit() { const im = it.im; if (!im) return; const a = (im.videoWidth || im.width) / (im.videoHeight || im.height), b = it.w / it.h; m.material.uniforms.K.value.set(a > b ? b / a : 1, a > b ? 1 : a / b); }, load() { it.load = null; const use = (s, v) => { it.im = s; m.material.uniforms.map.value = tex(s, v); m.material.uniforms.has.value = 1; it.fit(); };
+      if (el.dataset.blank != null) { const c = document.createElement('canvas'); c.width = 900; c.height = Math.round(900 * it.h / it.w); const x = c.getContext('2d'); x.fillStyle = '#f0eee9'; x.fillRect(0, 0, 900, c.height); const s = Math.min(900, c.height) / 330; x.translate(450 - 91 * s, c.height / 2 - 100 * s); x.scale(s, s); x.fillStyle = '#17151c'; x.fill(new Path2D(J.MARK)); x.fill(new Path2D(J.gem(...J.MARKGEM))); x.fillStyle = '#d4ff3a'; x.fill(new Path2D(J.gem(62.5, 53, 9.2))); use(c); }
+      else (el.dataset.vid ? J.video(el.dataset.vid) : J.image(el.dataset.img)).then(s => use(s, !!el.dataset.vid)).catch(() => {}); } }; return it; });
+  /* the curtain: one sheet of black satin that opens the page and closes it */
+  const cur = new T.Mesh(new T.PlaneGeometry(1, 1, seg * 2, Math.round(seg * 1.5)), mat()); cur.frustumCulled = false; const C = cur.material.uniforms; C.sat.value = 1; C.hold.value = .55; s2.add(cur); const pc = document.createElement('canvas'), ptex = new T.CanvasTexture(pc); ptex.minFilter = T.LinearFilter; ptex.generateMipmaps = false; C.map.value = ptex; C.has.value = 1;
+  let logoOn = true;
+  const print = () => { const d = Math.min(devicePixelRatio, 1.75) * 1.2; pc.width = Math.min(3200, W * 1.12 * d); pc.height = pc.width * (H * 1.14) / (W * 1.12); const x = pc.getContext('2d'); x.fillStyle = '#121116'; x.fillRect(0, 0, pc.width, pc.height); if (logoOn) { const k = pc.width / (W * 1.12), w = Math.min(W * .82, H * 1.55) * k, s = w / 454; x.translate((pc.width - w) / 2, pc.height * .47 - 50 * s); x.scale(s, s); x.fillStyle = '#f2efe9'; J.LETTERS.forEach(p => x.fill(new Path2D(p))); x.fillStyle = '#121116'; x.fillRect(302, 24, 28, 22); x.fillStyle = '#d4ff3a'; J.GEMS.forEach(([a, b, r]) => x.fill(new Path2D(J.gem(a, b, r)))); } ptex.dispose(); ptex.needsUpdate = true; };
+  let dh;
+  const size = () => { const w = innerWidth, h = innerHeight, ch = w !== W || h !== H; W = w; H = h; dh = document.documentElement.scrollHeight; [r1, r2].forEach(r => { r.setPixelRatio(Math.min(devicePixelRatio, 1.75)); r.setSize(W, H, false); }); cam.aspect = W / H; cam.position.z = H / 2 / Math.tan(12 * Math.PI / 180); cam.near = cam.position.z * .3; cam.far = cam.position.z * 2; cam.updateProjectionMatrix(); if (ch) print();
+    items.forEach(it => { const b = it.el.getBoundingClientRect(); it.x = b.left; it.y = b.top + scrollY; it.w = b.width; it.h = b.height; it.m.material.uniforms.S.value.set(it.w, it.h); it.m.material.uniforms.amp.value = Math.min(46, it.w * .05); const B = it.sh.material.uniforms.B.value.set(it.w + 180, it.h + 180); it.sh.scale.set(B.x, B.y, 1); it.fit(); }); C.S.value.set(W * 1.12, H * 1.14); C.amp.value = Math.max(16, Math.min(W, H) * .062); };
+  size(); addEventListener('resize', size); document.fonts?.ready.then(size); new ResizeObserver(() => { if (Math.abs(document.documentElement.scrollHeight - dh) > 2) size(); }).observe(document.body);
+  const hp = $('.hero p'); let t0 = 0, v = 0;
+  J.run((st, dt) => { t0 += dt; v = lerp(v, clamp(st.v / 3200, -1, 1), .07); if (still) v = 0;
+    items.forEach(it => { const y = it.y - st.y, on = y < H * 1.3 && y + it.h > -H * .35; if (y < H * 2.2 && y > -H * 2) it.load?.(); it.m.visible = it.sh.visible = on; if (!on) return; const u = it.m.material.uniforms, k = (H - y) / (H + it.h); u.t.value = st.t; u.vel.value = v * .9; u.lift.value = still ? 0 : (1 - smooth(map(k, -.06, .42))) * .5; const cx = it.x + it.w / 2 - W / 2, cy = H / 2 - y - it.h / 2; it.m.position.set(cx, cy, 0); it.sh.position.set(cx + 20, cy - 34 + u.lift.value * it.h * .4, -60); it.sh.material.uniforms.o.value = .42 * (1 - u.lift.value * 1.6); u.P.value.set((pointer.px - it.x) / it.w, 1 - (pointer.py - y) / it.h); });
+    const o = map(st.y, H * .12, H * 1.35), e = map(dh - H - st.y, H * 1.55, H * .2), show = o < 1 || e > 0; $('#gt').style.visibility = show ? 'visible' : 'hidden';
+    const want = e <= 0; if (want !== logoOn) { logoOn = want; print(); }
+    if (show) { C.t.value = st.t * .85; C.vel.value = v * .5; const l = e > 0 ? 1 - smooth(e) : smooth(o); C.lift.value = l * 1.06; C.P.value.set(pointer.px / W, 1 - pointer.py / H); cur.position.set(0, 0, 0); C.amp.value = Math.max(16, Math.min(W, H) * .062) * (still ? .6 : 1 + (1 - out(clamp(t0 / 3))) * 1.6); r2.render(s2, cam); }
+    hp.style.opacity = 1 - map(o, 0, .22); hp.style.visibility = o > .22 ? 'hidden' : 'visible'; $('.end>div').style.opacity = map(e, .72, .98);
+    r1.render(s1, cam); });
+  cam.position.x = cam.position.y = 0;
+} else { $('.hero p').style.position = 'absolute'; J.run(() => {}); }
+}
+</script></body></html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>JASPA route, Relief</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+body{background:#e6e5e2;color:#161514;font:400 17px/1.6 Manrope,system-ui,sans-serif;color-scheme:light}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+main,footer{position:relative;z-index:1}
+.book{background:#161514;color:#fff}
+.pad{padding-inline:clamp(16px,6vw,104px)}
+.hero{position:relative;height:100svh;min-height:560px;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.hero .w{width:min(86vw,152svh);aspect-ratio:454/100}
+.hero .w svg{width:100%;opacity:0}
+.hero .foot{position:absolute;inset:auto 0 clamp(84px,12svh,120px);display:flex;justify-content:space-between;gap:24px;align-items:end}
+.hero p{max-width:25ch;font-size:clamp(19px,1.7vw,25px);line-height:1.35;font-weight:400}
+h2{font-weight:300;font-size:clamp(38px,5.4vw,84px);line-height:1.04;letter-spacing:-.035em;text-wrap:balance}
+.pillar{padding-block:clamp(90px,17vh,190px)}
+.lead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,7vw,120px);align-items:center}
+.pillar:nth-of-type(odd) .lead .pins{order:-1}
+.pins{aspect-ratio:1;width:100%;max-width:640px;justify-self:center}
+.name{font-weight:600;margin-bottom:22px}
+.lead p.b{max-width:42ch;margin:26px 0 24px}
+.get{columns:2;column-gap:28px;max-width:470px;font-size:15px;font-weight:500}.get li{padding:7px 0;break-inside:avoid}
+.work{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(28px,5vw,76px) clamp(18px,4vw,64px);margin-top:clamp(70px,13vh,150px)}
+.work figure:nth-child(1){grid-column:1/8}.work figure:nth-child(2){grid-column:8/13;margin-top:18%}.work figure:nth-child(3){grid-column:3/11}.work figure:nth-child(4){display:none}
+.slab{aspect-ratio:16/10}.work figure:nth-child(2) .slab{aspect-ratio:4/5}
+.slab img{width:100%;height:100%;object-fit:cover;opacity:0}
+.nogl .slab img,.nogl .hero .w svg{opacity:1}
+figcaption{padding-top:34px;font-size:15px;font-weight:500}
+.soon .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,4vw,64px);margin-top:70px}
+.soon .slab{aspect-ratio:4/5}.soon figcaption span{display:block;font-weight:400}
+.end{min-height:100svh;display:grid;align-content:center;gap:34px;padding-bottom:120px}
+.end h2{font-size:clamp(46px,8vw,128px)}
+.end p{max-width:44ch}
+.go{display:inline-flex;align-items:center;min-height:56px;padding:0 30px;border-radius:99px;background:#161514;color:#fff;text-decoration:none;font-weight:500}
+.row{display:flex;flex-wrap:wrap;gap:18px 28px;align-items:center}
+.small{font-size:14px}
+@media(max-width:760px){.lead{grid-template-columns:minmax(0,1fr)}.pillar .lead .pins{order:-1;max-width:78vw}.work figure:nth-child(n){grid-column:1/-1;margin-top:0}.work figure:nth-child(2) .slab{aspect-ratio:1}.soon .grid{grid-template-columns:minmax(0,1fr)}.soon .slab{aspect-ratio:16/10}.hero .foot{flex-direction:column;align-items:start}}
+</style></head><body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<header class="top"></header>
+<main>
+<section class="hero pad"><h1 class="w" data-word></h1><div class="foot pad"><p>Brands, ads, content and websites for small businesses ready to grow.</p></div></section>
+<div id="p"></div>
+<section class="pillar soon pad" id="work"><h2 data-in>Client projects</h2><div class="grid"></div></section>
+</main>
+<footer class="end pad" id="book"><h2 data-in>Ready to be seen?</h2><p data-in>Tell us about your business on a free 30-minute call. You will leave with honest advice, whether you work with us or not.</p><div class="row" data-in><a class="go" href="mailto:hello@jaspacreative.com">Book a free call</a><span>hello@jaspacreative.com</span></div><p class="small" data-in>Motion and 3D shown here: Phillips Digital.</p></footer>
+<script src="lib/lenis.min.js"></script><script src="lib/three.min.js"></script><script src="shared.js"></script>
+<script>
+{
+const { pillars, word, clamp, lerp, map, smooth, out, pointer, still } = J;
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+$('.top').innerHTML = `<a class="logo" href="#top" data-y="0">${word('#161514')}</a>` + pillars.map(p => `<a href="#${p.id}">${p.name.split(' ')[0] === 'Paid' ? 'Ads' : p.name.split(' ')[0]}</a>`).join('') + '<a class="book" href="#book">Book a call</a>';
+$('[data-word]').innerHTML = word('#161514');
+$('#p').innerHTML = pillars.map(p => `<section class="pillar pad" id="${p.id}"><div class="lead"><div><p class="name" data-in>${p.name}</p><h2 data-in>${p.title}</h2><p class="b" data-in>${p.body}</p><ul class="get" data-in>${p.get.map(g => `<li>${g}</li>`).join('')}</ul></div><div class="pins" data-pins="${p.id}"></div></div>
+<div class="work">${p.work.slice(0, 3).map(w => `<figure><div class="slab" data-img="${w[0]}" ${w[3] ? `data-vid="${w[3]}"` : ''}><img src="img/${w[0]}.webp" alt="${w[2]}" loading="lazy"></div><figcaption>${w[1]}</figcaption></figure>`).join('')}</div></section>`).join('');
+$('.soon .grid').innerHTML = ['Brand launch', 'Ad campaign', 'Online store'].map(t => `<figure><div class="slab" data-blank></div><figcaption>${t}<span>Placeholder for a client project</span></figcaption></figure>`).join('');
+J.reveal();
+
+/* One page pixel is one world unit at the wall, so every 3D form sits exactly where CSS puts it. */
+const T = THREE;
+let gl; try { gl = new T.WebGLRenderer({ canvas: $('#gl'), antialias: true, powerPreference: 'high-performance' }); } catch { document.body.classList.add('nogl'); }
+if (gl) {
+  /* Contact-hardening shadows: crisp where a form touches the wall, soft where it stands away from it. */
+  T.ShaderChunk.shadowmap_pars_fragment = T.ShaderChunk.shadowmap_pars_fragment
+    .replace('#ifdef USE_SHADOWMAP', `#ifdef USE_SHADOWMAP
+    float ign(vec2 p){return fract(52.9829189*fract(dot(p,vec2(.06711056,.00583715))));}
+    vec2 vog(int i,float n,float a){float r=sqrt((float(i)+.5)/n);float t=float(i)*2.3999632+a;return r*vec2(cos(t),sin(t));}
+    float soft(sampler2D m,vec4 c){float a=ign(gl_FragCoord.xy)*6.2831;float b=0.,k=0.;
+      for(int i=0;i<12;i++){float d=unpackRGBAToDepth(texture2D(m,c.xy+vog(i,12.,a)*.018));if(d<c.z-.0004){b+=d;k+=1.;}}
+      if(k<1.)return 1.; float r=clamp((c.z-b/k)*4.*.10,.0006,.03);float s=0.;
+      for(int i=0;i<24;i++)s+=step(c.z-.0003,unpackRGBAToDepth(texture2D(m,c.xy+vog(i,24.,a)*r)));return s/24.;}`)
+    .replace('#if defined( SHADOWMAP_TYPE_PCF )', 'if(frustumTest){return soft(shadowMap,shadowCoord);}return 1.;\n#if defined( SHADOWMAP_TYPE_PCF )');
+  gl.shadowMap.enabled = true; gl.shadowMap.type = T.PCFShadowMap;
+  const scene = new T.Scene(), cam = new T.PerspectiveCamera(24, 1, 100, 12000);
+  const sun = new T.DirectionalLight(0xffffff, 2.5), sky = new T.HemisphereLight(0xffffff, 0xf6f7fa, 1.5);
+  sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.normalBias = 1.2; scene.add(sun, sun.target, sky);
+  const grain = (() => { const c = document.createElement('canvas'); c.width = c.height = 512; const x = c.getContext('2d'); x.fillStyle = '#808080'; x.fillRect(0, 0, 512, 512);
+    for (let o = 0; o < 4; o++) { const n = 512 >> (o * 2), s = document.createElement('canvas'); s.width = s.height = n; const y = s.getContext('2d'), d = y.createImageData(n, n); for (let i = 0; i < d.data.length; i += 4) { const v = Math.random() * 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; } y.putImageData(d, 0, 0); x.globalAlpha = .28; const f = document.createElement('canvas'); f.width = f.height = 512; const z = f.getContext('2d'), k = 512 / n; z.fillStyle = z.createPattern(s, 'repeat'); z.imageSmoothingEnabled = true; const w3 = document.createElement('canvas'); w3.width = w3.height = n * 3; const q = w3.getContext('2d'); q.fillStyle = q.createPattern(s, 'repeat'); q.fillRect(0, 0, n * 3, n * 3); z.drawImage(w3, n, n, n, n, 0, 0, 512, 512); if (n < 512) z.drawImage(w3, n - 1, n - 1, n + 2, n + 2, -k, -k, 512 + 2 * k, 512 + 2 * k); x.drawImage(f, 0, 0); }
+    const t = new T.CanvasTexture(c); t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = 4; return t; })();
+  const plaster = new T.MeshStandardMaterial({ color: 0xe9e8e6, roughness: 1, bumpMap: grain, bumpScale: 1.1 });
+  const smoothP = new T.MeshStandardMaterial({ color: 0xf6f5f3, roughness: .95 });
+  const ink = new T.MeshStandardMaterial({ color: 0x1b1a19, roughness: .6 }), volt = new T.MeshStandardMaterial({ color: 0xd4ff3a, roughness: .5, emissive: 0xd4ff3a, emissiveIntensity: .28 });
+  const wall = new T.Mesh(new T.PlaneGeometry(1, 1), plaster.clone()); wall.material.bumpMap = grain.clone(); wall.receiveShadow = true; scene.add(wall);
+
+  const shapeOf = d => { // small M/H/V/L/A path reader, y flipped
+    const sub = []; let s, x = 0, y = 0;
+    d.replace(/([MHVLAZ])([^MHVLAZ]*)/g, (_, c, a) => { const n = a.trim().split(/[ ,]+/).filter(Boolean).map(Number);
+      if (c === 'M') { s = new T.Path(); sub.push(s);[x, y] = n; s.moveTo(x, -y); } else if (c === 'H') { x = n[0]; s.lineTo(x, -y); } else if (c === 'V') { y = n[0]; s.lineTo(x, -y); } else if (c === 'L') { [x, y] = n; s.lineTo(x, -y); }
+      else if (c === 'A') { const r = n[0], nx = n[5], cx = (x + nx) / 2; s.absarc(cx, -y, r, x > nx ? 0 : Math.PI, x > nx ? Math.PI : 2 * Math.PI, x > nx); x = nx; } });
+    const shape = new T.Shape(sub[0].getPoints(40)); sub.slice(1).forEach(h => shape.holes.push(new T.Path(h.getPoints(2)))); return shape; };
+  const solid = (d, depth, bevel = 1) => { const g = new T.ExtrudeGeometry(shapeOf(d), { depth, bevelEnabled: true, bevelSize: bevel, bevelOffset: -bevel, bevelThickness: bevel, bevelSegments: 3, curveSegments: 30 }); return g; };
+
+  const items = [], add = (el, o) => { items.push({ el, ...o }); return items.at(-1); };
+  /* wordmark */
+  { const g = new T.Group(), parts = [];
+    J.LETTERS.forEach((d, i) => { const m = new T.Mesh(solid(d, 14, .6), smoothP); m.castShadow = m.receiveShadow = true; g.add(m); parts.push([m, i * .11]); });
+    J.GEMS.forEach(([x, y, r, c], i) => { const a = new T.Mesh(solid(J.gem(x, y, r), 12, .5), ink), b = new T.Mesh(solid(J.gem(x, y, c), 15, .4), volt); [a, b].forEach(m => { m.castShadow = m.receiveShadow = true; g.add(m); parts.push([m, .75 + i * .12]); }); });
+    scene.add(g);
+    add($('[data-word]'), { g, place(r) { const s = r.w / 454; g.scale.set(s, s, s); g.position.set(r.x, -r.y, 0); }, tick(st, k, t0) { parts.forEach(([m, d]) => { const p = still ? 1 : out(clamp((t0 - .25 - d) / 1.9)); const sink = map(J.state.y, innerHeight * .25, innerHeight * .95); m.scale.z = Math.max(.001, p * (1 - sink * .85)); }); } });
+  }
+  /* slabs that rise from the wall */
+  const box = new T.BoxGeometry(1, 1, 1), white = new T.Texture();
+  $$('.slab').forEach((el, i) => {
+    const face = smoothP.clone(); const m = new T.Mesh(box, [smoothP, smoothP, smoothP, smoothP, face, smoothP]); m.castShadow = m.receiveShadow = true; scene.add(m);
+    const it = add(el, { g: m, near: 1.8, place(r) { it.r = r; m.position.set(r.x + r.w / 2, -(r.y + r.h / 2), 0); it.fit?.(); },
+      tick(st, k) { const e = smooth(map(k, .02, .55)) * (1 - smooth(map(k, .86, 1.05)) * .7); const d = Math.max(2, e * (el.dataset.blank != null ? 46 : 64)); m.scale.set(it.r.w, it.r.h, d); m.position.z = d / 2; m.rotation.set(0, 0, 0); } });
+    if (el.dataset.blank != null) { const g = new T.Group(), a = new T.Mesh(solid(J.MARK, 10, .5), smoothP), b = new T.Mesh(solid(J.gem(...J.MARKGEM), 10, .5), volt); [a, b].forEach(o => { o.castShadow = o.receiveShadow = true; g.add(o); }); g.visible = false; it.extra = g; scene.add(g); const tick = it.tick; it.tick = (st, k) => { tick(st, k); const s = Math.min(it.r.w, it.r.h) / 260; g.scale.set(s, s, s); g.position.set(it.r.x + it.r.w / 2 - 91 * s, -(it.r.y + it.r.h / 2) + 100 * s, m.scale.z); }; }
+    if (el.dataset.img) { const use = tex => { tex.colorSpace = T.SRGBColorSpace; tex.anisotropy = 8; face.map = face.emissiveMap = tex; face.color.set(0xffffff); face.emissive.set(0xffffff); face.emissiveIntensity = .34; face.bumpMap = null; face.needsUpdate = true; it.fit = () => { const im = tex.image, a = (im.videoWidth || im.width) / (im.videoHeight || im.height), b = it.r.w / it.r.h; a > b ? tex.repeat.set(b / a, 1) : tex.repeat.set(1, a / b); tex.offset.set((1 - tex.repeat.x) / 2, (1 - tex.repeat.y) / 2); }; it.fit(); };
+      it.load = () => { it.load = null; (el.dataset.vid ? J.video(el.dataset.vid).then(v => new T.VideoTexture(v)) : J.image(el.dataset.img).then(i => { const t = new T.Texture(i); t.needsUpdate = true; return t; })).then(use).catch(() => {}); }; }
+  });
+  /* pin walls: a grid of plaster pins acting out each service */
+  const N = innerWidth < 760 ? 26 : 34;
+  const mask = draw => { const c = document.createElement('canvas'); c.width = c.height = N * 4; const x = c.getContext('2d', { willReadFrequently: true }); x.scale(N * 4 / 100, N * 4 / 100); x.fillStyle = '#fff'; draw(x); const d = x.getImageData(0, 0, N * 4, N * 4).data, o = new Float32Array(N * N);
+    for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { let s = 0; for (let b = 0; b < 4; b++) for (let a = 0; a < 4; a++) s += d[((j * 4 + b) * N * 4 + i * 4 + a) * 4 + 3] / 4080; o[j * N + i] = s; } return o; };
+  const jm = mask(x => { x.translate(-22, -24); x.scale(.74, .74); x.fill(new Path2D(J.MARK)); }), jg = mask(x => { x.translate(-22, -24); x.scale(.74, .74); x.fill(new Path2D(J.gem(...J.MARKGEM))); });
+  const play = mask(x => { x.beginPath(); x.moveTo(38, 30); x.lineTo(72, 50); x.lineTo(38, 70); x.fill(); });
+  const R = (u, v, a, b, c, d) => u > a && u < c && v > b && v < d ? 1 : 0;
+  const pages = [(u, v) => R(u, v, .14, .3, .56, .58) + R(u, v, .62, .3, .86, .4) * .5 + R(u, v, .62, .46, .86, .5) * .4 + R(u, v, .14, .66, .34, .84) * .7 + R(u, v, .4, .66, .6, .84) * .7 + R(u, v, .66, .66, .86, .84) * .7,
+    (u, v) => R(u, v, .14, .3, .86, .62) + R(u, v, .14, .7, .5, .76) * .5 + R(u, v, .14, .8, .4, .84) * .4 + R(u, v, .66, .7, .86, .84) * .9,
+    (u, v) => R(u, v, .14, .3, .34, .84) * .6 + R(u, v, .42, .3, .86, .5) + R(u, v, .42, .57, .61, .84) * .8 + R(u, v, .67, .57, .86, .84) * .8];
+  const act = {
+    brand: (u, v, i, t) => { const d = Math.hypot(u - .5, v - .5), w = .1 + .07 * Math.sin(d * 16 - t * 1.4); return [Math.max(w * (1 - jm[i]), jm[i] * .9, jg[i] * 1.15), jg[i]]; },
+    ads: (u, v, i, t) => { const c = Math.floor(u * 6.999), q = (u * 7) % 1, h = [.22, .34, .3, .48, .56, .7, .86][c] + .05 * Math.sin(t * .9 + c * 1.7); const on = q > .16 && q < .9 && 1 - v < h; return [on ? .35 + .65 * h : .06 + .03 * Math.sin(u * 9 + v * 5 + t), on && c === 6 ? 1 : 0]; },
+    content: (u, v, i, t) => { const d = Math.hypot(u - .5, v - .5), r = .5 + .5 * Math.sin(d * 34 - t * 2.4); return [d < .47 ? Math.max(r * .42 * smooth(map(d, .47, .3)), play[i] * 1.05) : .05, play[i]]; },
+    web: (u, v, i, t) => { const s = t / 3.2, a = Math.floor(s) % 3, f = J.inOut(clamp((s % 1) * 2.4 - 1.3 - (u + v) * .1)); const frame = R(u, v, .05, .1, .95, .92); const bar = R(u, v, .05, .1, .95, .2); const p = lerp(pages[a](u, v), pages[(a + 1) % 3](u, v), f); const dot = R(u, v, .08, .13, .12, .17); return [frame * (.2 + bar * .25 + p * .6) + .03, dot]; }
+  };
+  const M = new T.Matrix4(), cA = new T.Color(0xf3f2f0), cB = new T.Color(0xc9f72a), cc = new T.Color();
+  $$('.pins').forEach(el => { const mesh = new T.InstancedMesh(box, new T.MeshStandardMaterial({ roughness: .95 }), N * N); mesh.castShadow = mesh.receiveShadow = true; mesh.frustumCulled = false; scene.add(mesh); const h = new Float32Array(N * N), vv = new Float32Array(N * N), f = act[el.dataset.pins]; for (let i = 0; i < N * N; i++) mesh.setColorAt(i, cA);
+    const it = add(el, { g: mesh, place(r) { it.r = r; }, tick(st, k) { const r = it.r, s = r.w / N, en = map(k, .05, .5), my = pointer.py + st.y;
+      for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const q = j * N + i, u = (i + .5) / N, v = (j + .5) / N; const [z, c] = f(u, v, q, st.t); const e = smooth(clamp(en * 2.2 - (Math.abs(u - .5) + (1 - v)) * .8)); const x = r.x + u * r.w, y = r.y + v * r.h; const md = Math.hypot(x - pointer.px, y - my), push = Math.exp(-((md / (r.w * .13)) ** 2)); const goal = z * e * (1 - push * .8); h[q] = still ? goal : lerp(h[q], goal, .11);
+        const d = 3 + h[q] * r.w * .15; M.makeScale(s * .9, s * .9, d); M.setPosition(x, -y, d / 2); mesh.setMatrixAt(q, M); vv[q] = lerp(vv[q], c * e, .12); mesh.setColorAt(q, cc.copy(cA).lerp(cB, vv[q])); }
+      mesh.instanceMatrix.needsUpdate = true; mesh.instanceColor.needsUpdate = true; } }); });
+
+  let W, H, docH, S;
+  const size = () => { W = innerWidth; H = innerHeight; docH = document.documentElement.scrollHeight; gl.setPixelRatio(Math.min(devicePixelRatio, 1.75)); gl.setSize(W, H, false); cam.aspect = W / H; cam.position.z = H / 2 / Math.tan(12 * Math.PI / 180); cam.near = cam.position.z * .4; cam.far = cam.position.z * 1.5; cam.updateProjectionMatrix();
+    S = Math.max(W, H) * .72; const c = sun.shadow.camera; c.left = c.bottom = -S; c.right = c.top = S; c.near = 1; c.far = S * 8; c.updateProjectionMatrix();
+    wall.scale.set(W * 1.6, docH + H * 2, 1); wall.position.set(W / 2, -docH / 2, 0); wall.material.bumpMap.repeat.set(W * 1.6 / 420, (docH + H * 2) / 420); wall.material.bumpMap.needsUpdate = true;
+    items.forEach(it => { const b = it.el.getBoundingClientRect(); it.box = { x: b.left, y: b.top + scrollY, w: b.width, h: b.height }; it.place(it.box); }); };
+  size(); addEventListener('resize', size); new ResizeObserver(() => { if (Math.abs(document.documentElement.scrollHeight - docH) > 2) size(); }).observe(document.body); document.fonts?.ready.then(size);
+
+  /* the page is one day: the sun crosses the wall as you scroll */
+  const A = new T.Color(0xfff9f3), B = new T.Color(0xffffff), C = new T.Color(0xfff0e4), tint = new T.Color(); let t0 = 0;
+  J.run((st, dt) => { t0 += dt; const p = clamp(st.y / Math.max(1, docH - H)); const intro = still ? 1 : out(clamp(t0 / 3));
+    const az = lerp(2.62, .42, p) + pointer.sx * -.32 + Math.sin(st.t * .16) * .07 + (1 - intro) * .5, el = (.42 + .34 * Math.sin(p * Math.PI)) * lerp(.35, 1, intro) + pointer.sy * -.07;
+    cam.position.set(W / 2, -(st.y + H / 2), cam.position.z);
+    sun.target.position.set(W / 2, cam.position.y, 0); sun.position.set(W / 2 + Math.cos(az) * Math.cos(el) * S * 2, cam.position.y + Math.abs(Math.sin(az)) * Math.cos(el) * S * 2, Math.sin(el) * S * 2);
+    tint.copy(A).lerp(B, clamp(p * 2.4)); if (p > .7) tint.lerp(C, smooth(map(p, .7, 1))); sun.color.copy(tint); sun.intensity = lerp(3, 2.7, p) * (1.25 - el * .35); sky.intensity = lerp(1.62, 1.5, p);
+    items.forEach(it => { const k = (st.y + H - it.box.y) / (H + it.box.h); const on = k > -.25 && k < 1.25; it.g.visible = on; if (it.extra) it.extra.visible = on; if (k > -.8 && k < 1.6) it.load?.(); if (on) it.tick(st, k, t0); });
+    gl.render(scene, cam); });
+} else J.run(() => {});
+}
+</script></body></html>

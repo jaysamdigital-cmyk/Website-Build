@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><title>JASPA design routes</title>
+<meta name="claude:search" content="Six working design routes for the JASPA Creative website, each a full scrolling page you can open and compare: Flight path, Relief, Reeded glass, One line, Five letters and Silk. All keep the JASPA wordmark and show brand, ads, content and web work by Phillips Digital. An overview with large pictures leads into each live prototype, with a switcher to move between them.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+:root{color-scheme:light}
+body{background:#fff;color:#0b0b0c;font:400 17px/1.55 "Hanken Grotesk",system-ui,sans-serif}
+.in{padding-inline:max(5vw,16px)}
+.head{display:flex;flex-wrap:wrap;gap:20px 60px;align-items:end;justify-content:space-between;padding-block:clamp(28px,5vw,64px)}
+.head svg{width:clamp(120px,14vw,200px);margin-bottom:26px}
+h1{font-weight:500;font-size:clamp(34px,4.6vw,64px);line-height:1.02;letter-spacing:-.03em}
+.head p{max-width:46ch}
+.r{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);background:var(--b);color:var(--f);width:100%;border:0;padding:0;text-align:left;font:inherit;cursor:pointer}
+.r .im{position:relative;aspect-ratio:16/10;overflow:hidden}
+.r img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:cy 12s infinite}
+.r img:first-child{opacity:1;animation:none}.r img:nth-child(3){animation-delay:4.2s}
+@keyframes cy{0%,30%{opacity:0}37%,64%{opacity:1}71%,100%{opacity:0}}
+.r .tx{padding:clamp(22px,3vw,48px);display:flex;flex-direction:column;justify-content:space-between;gap:26px}
+h2{font-weight:500;font-size:clamp(32px,3.8vw,56px);line-height:1;letter-spacing:-.03em;margin-bottom:16px}
+.r p{max-width:44ch}.r p+p{margin-top:12px}
+.open{display:inline-flex;align-self:start;align-items:center;min-height:50px;padding:0 24px;border-radius:99px;background:var(--f);color:var(--b);font-weight:600;transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.r:hover .open{transform:translateX(8px)}.r:focus-visible{outline:3px solid #0b0b0c;outline-offset:-6px}
+.foot{padding-block:40px 60px}
+#view{position:fixed;inset:0;background:#0b0b0c;z-index:50}#view[hidden]{display:none}
+#view iframe{width:100%;height:100%;border:0;display:block}
+.sw{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);display:flex;background:#0b0b0c;color:#fff;border-radius:99px;padding:4px;box-shadow:0 0 0 1px #ffffff2e;font-size:14px;max-width:calc(100% - 24px)}
+.sw button{all:unset;box-sizing:border-box;min-height:44px;padding:0 15px;display:flex;align-items:center;border-radius:99px;cursor:pointer;white-space:nowrap}
+.sw button:hover{background:#ffffff1f}.sw button:focus-visible{box-shadow:0 0 0 2px #d4ff3a}.sw button[aria-current=true]{background:#d4ff3a;color:#0b0b0c;font-weight:600}
+@media(max-width:760px){.r{grid-template-columns:minmax(0,1fr)}.sw .n:not([aria-current=true]){display:none}}
+@media(min-width:761px){.sw .st{display:none}}
+@media(prefers-reduced-motion:reduce){.r img{animation:none}}
+</style></head><body>
+<header class="head in"><div><div id="lg"></div><h1>Flight path, and the five routes before it</h1></div><p>Each one is a working page: open it and scroll. The four services are the same, and the example work is Phillips Digital's. Client projects are placeholders.</p></header>
+<main id="list"></main>
+<p class="foot in">Best judged full screen on a laptop, scrolling slowly. Phones work too.</p>
+<div id="view" hidden><iframe id="fr" title="Route preview" allow="autoplay"></iframe><nav class="sw" aria-label="Routes"></nav></div>
+<script src="shared.js"></script>
+<script>
+{
+const routes = [
+  ['orbit', 'Flight path', '#090c12', '#d6dfec', 'Your combination: the Five letters hero, One line for the journey, set in space. The letters stretch until you fly through the last A, and its diamond becomes the craft that draws the line.', 'One trip, always forward: leave Earth, then a ringed planet for brand, a star for ads, a storm world for content and a connected world for web. Then through a black hole to sunrise.', 'New: half the length, work first, a different journey to every stop, and a short booking form at the end.'],
+  ['relief', 'Relief', '#e9e8e5', '#161514', 'JASPA is cut from white plaster and lit by a sun that crosses the wall as you scroll.', 'Walls of moving pins act out each service: a J, a chart, a play button, a web page.', 'The calmest of the five.'],
+  ['glass', 'Reeded glass', '#141516', '#f4f3ef', 'One window. A pane of ribbed glass slides across it and leaves the next piece of work behind.', 'The page takes its colour from whatever is on show.', 'Puts the work first, with the fewest parts.'],
+  ['line', 'One line', '#0f2b24', '#f2efe9', 'A ribbon of lines leaves the last A and never stops: it draws every service and leads you round every picture.', 'It moves at the speed you scroll.', 'The friendliest, and the lightest to load.'],
+  ['letters', 'Five letters', '#d4ff3a', '#0b0b0c', 'The logo is the whole website. J opens for brand, A for ads, S for content, P for web, and the last A asks for the call.', 'Letters stretch to hold the work, then close again.', 'The boldest, and the hardest for anyone else to copy.'],
+  ['silk', 'Silk', '#d3d0da', '#17151c', 'A sheet of black satin carries the logo, lifts to open the page, and falls again at the end.', 'Every piece of work hangs as printed cloth that moves with your scroll and cursor.', 'The most luxurious, closest to fashion.']];
+const $ = s => document.querySelector(s), view = $('#view'), fr = $('#fr'), sw = $('.sw');
+$('#lg').innerHTML = J.word('#0b0b0c');
+$('#list').innerHTML = routes.map(([k, n, b, f, a, c, d]) => `<button class="r" id="card-${k}" data-k="${k}" style="--b:${b};--f:${f}"><span class="im">${[0, 1, 2].map(i => `<img src="shots/${k}-${i}.webp" alt="${i ? '' : n + ' route, opening screen'}">`).join('')}</span><span class="tx"><span><h2>${n}</h2><p>${a}</p><p>${c}</p></span><span><p style="margin-bottom:18px;font-weight:600">${d}</p><span class="open">Open ${n}</span></span></span></button>`).join('');
+sw.innerHTML = `<button data-k="">All</button><button class="st" data-step="-1" aria-label="Previous route">&larr;</button>` + routes.map(([k, n]) => `<button class="n" data-k="${k}">${n}</button>`).join('') + `<button class="st" data-step="1" aria-label="Next route">&rarr;</button>`;
+let cur = null, from = '';
+const show = () => { const [k, c] = location.hash.slice(1).split(':'), r = routes.find(r => r[0] === k); if ((r ? k : '') === cur) return; const old = cur; cur = r ? k : ''; view.hidden = !r; document.body.style.overflow = r ? 'hidden' : ''; if (r) { from = c ? 'col-' + c : 'card-' + k; fr.src = k + '.html' + (c ? '#c=' + c : ''); fr.title = r[1] + ' route'; } else { fr.src = 'about:blank'; if (old) document.getElementById(from)?.focus({ preventScroll: true }); } sw.querySelectorAll('.n').forEach(b => b.setAttribute('aria-current', b.dataset.k === k)); };
+const go = k => { location.hash = k || 'all'; show(); };
+document.addEventListener('click', e => { const b = e.target.closest('[data-k],[data-step]'); if (!b) return; if (b.dataset.step) { const i = routes.findIndex(r => r[0] === cur); go(routes[(i + +b.dataset.step + routes.length) % routes.length][0]); } else go(b.dataset.k); });
+addEventListener('hashchange', show); show();
+}
+</script></body></html>
